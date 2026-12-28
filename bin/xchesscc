@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""xchesscc: AMD XDNA-2 compiler (Peano-backed, open-source replacement
+for Synopsys xchesscc). Produces HW-functional xclbins for AIE2P.
+
+Usage:
+    xchesscc <design.mlir> [--xclbin-name NAME]
+    xchesscc build <design.mlir> [--xclbin-name NAME]
+
+Env:
+    PEANO_INSTALL_DIR  (default: $HOME/.venvs/mlir-aie/.../llvm-aie)
+    AIECC              (default: aiecc from mlir-aie venv)
+"""
+import sys, os, subprocess, shutil
+from pathlib import Path
+
+PEANO = os.environ.get("PEANO_INSTALL_DIR",
+    f"{os.environ['HOME']}/.venvs/mlir-aie/lib/python3.13/site-packages/llvm-aie")
+AIECC = os.environ.get("AIECC",
+    f"{os.environ['HOME']}/.venvs/mlir-aie/bin/aiecc")
+
+def main():
+    args = sys.argv[1:]
+    if not args or args[0] in ("-h", "--help"):
+        print(__doc__); return 0
+    
+    # Skip "build" subcommand if given
+    if args and args[0] == "build":
+        args = args[1:]
+    
+    # Find input .mlir
+    mlir = None
+    extra = []
+    for a in args:
+        if a.endswith(".mlir") and mlir is None:
+            mlir = a
+        else:
+            extra.append(a)
+    
+    if not mlir:
+        print("xchesscc: need a .mlir input", file=sys.stderr)
+        return 2
+    
+    if "--xclbin-name" not in extra and "--xclbin-name=" not in " ".join(extra):
+        extra += ["--xclbin-name", Path(mlir).stem + ".xclbin"]
+    if "--get-xclbin" not in extra:
+        extra += ["--get-xclbin"]
+    if "--get-npu-insts" not in extra:
+        extra += ["--get-npu-insts"]
+    
+    cmd = [AIECC, "--peano", PEANO] + extra + [mlir]
+    print(f"xchesscc (peano-backed): {' '.join(cmd)}", file=sys.stderr)
+    return subprocess.call(cmd)
+
+if __name__ == "__main__":
+    sys.exit(main())

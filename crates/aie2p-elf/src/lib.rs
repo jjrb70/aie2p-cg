@@ -26,6 +26,7 @@ pub const E_MACHINE_AIE2P_PLACEHOLDER: u16 = 0x0108;
 
 /// Golden empty-packet byte pattern, duplicated here from aie2p-enc so
 /// the length-compression helper stays local to the ELF emitter.
+#[allow(dead_code)]
 const EMPTY_PACKET_BYTES: [u8; 16] = [
     0xe1, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x00, 0x5b, 0x01, 0x20, 0x00, 0x00, 0x00, 0x00,
@@ -89,6 +90,16 @@ pub fn emit_compressed(
 pub struct ElfReloc {
     pub offset: u64,
     pub symbol: String,
+    /// ELF r_type value. Defaults to 1 (R_AIE_32 placeholder) if left 0.
+    /// Peano uses 41 (R_AIE_41) for load addresses, 42 (R_AIE_42) for stores.
+    pub r_type: u32,
+    pub addend: i64,
+}
+
+impl ElfReloc {
+    pub fn new(offset: u64, symbol: impl Into<String>) -> Self {
+        Self { offset, symbol: symbol.into(), r_type: 1, addend: 0 }
+    }
 }
 
 pub fn emit_with_relocs(
@@ -96,8 +107,8 @@ pub fn emit_with_relocs(
     entry_symbol: &str,
     relocs: &[ElfReloc],
 ) -> Result<Vec<u8>, ElfError> {
-    use object::write::{Relocation, StandardSection};
-    use object::{RelocationFlags, RelocationKind, RelocationEncoding};
+    use object::write::Relocation;
+    use object::RelocationFlags;
     let mut obj = Object::new(BinaryFormat::Elf, Architecture::Riscv32, Endianness::Little);
     let mut bytes = Vec::with_capacity(packets.len() * 16);
     for p in packets { bytes.extend_from_slice(&p.to_le_bytes()); }
@@ -117,7 +128,6 @@ pub fn emit_with_relocs(
     });
 
     let _ = entry_sym;
-    let _ = StandardSection::Text;
 
     for r in relocs {
         let sym_id = obj.add_symbol(Symbol {
@@ -130,13 +140,14 @@ pub fn emit_with_relocs(
             section: SymbolSection::Undefined,
             flags: SymbolFlags::None,
         });
+        let r_type = if r.r_type == 0 { 1 } else { r.r_type };
         obj.add_relocation(
             section,
             Relocation {
                 offset: offset + r.offset,
                 symbol: sym_id,
-                addend: 0,
-                flags: RelocationFlags::Elf { r_type: 1 /* R_AIE_32 placeholder */ },
+                addend: r.addend,
+                flags: RelocationFlags::Elf { r_type },
             },
         )?;
     }

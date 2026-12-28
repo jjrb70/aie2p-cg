@@ -3,3 +3,9 @@ reference/peano_bulk/
 reference/peano_asm/
 *.o
 *.asm
+
+# Example build outputs
+examples/**/*.xclbin
+examples/**/*.prj/
+examples/**/*.o
+examples/**/*.elf

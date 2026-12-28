@@ -1,0 +1,56 @@
+{
+  "arity": 5,
+  "positions": [
+    {
+      "pos": 0,
+      "tokens": {
+        "dm1": {
+          "always_set": 28,
+          "count": 2,
+          "never_set": 76
+        }
+      }
+    },
+    {
+      "pos": 1,
+      "tokens": {
+        "dm1": {
+          "always_set": 28,
+          "count": 2,
+          "never_set": 76
+        }
+      }
+    },
+    {
+      "pos": 2,
+      "tokens": {
+        "x4": {
+          "always_set": 20,
+          "count": 3,
+          "never_set": 69
+        }
+      }
+    },
+    {
+      "pos": 3,
+      "tokens": {
+        "x3": {
+          "always_set": 28,
+          "count": 2,
+          "never_set": 76
+        }
+      }
+    },
+    {
+      "pos": 4,
+      "tokens": {
+        "r3": {
+          "always_set": 16,
+          "count": 4,
+          "never_set": 61
+        }
+      }
+    }
+  ],
+  "total_samples": 4
+}
