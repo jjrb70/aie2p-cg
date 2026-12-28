@@ -1,0 +1,382 @@
+{
+  "acq": {
+    "latency": 1,
+    "samples": 778,
+    "slot": "S"
+  },
+  "add": {
+    "latency": 1,
+    "samples": 1584,
+    "slot": "A"
+  },
+  "add.nc": {
+    "latency": 1,
+    "samples": 116,
+    "slot": "X"
+  },
+  "and": {
+    "latency": 1,
+    "samples": 153,
+    "slot": "B"
+  },
+  "ashl": {
+    "latency": 4,
+    "samples": 48,
+    "slot": "B"
+  },
+  "eq": {
+    "latency": 4,
+    "samples": 37,
+    "slot": "B"
+  },
+  "eqz": {
+    "latency": 1,
+    "samples": 32,
+    "slot": "A"
+  },
+  "event": {
+    "latency": 1,
+    "samples": 180,
+    "slot": "S"
+  },
+  "ge": {
+    "latency": 1,
+    "samples": 352,
+    "slot": "A"
+  },
+  "j": {
+    "latency": 1,
+    "samples": 465,
+    "slot": "A"
+  },
+  "jl": {
+    "latency": 1,
+    "samples": 466,
+    "slot": "S"
+  },
+  "jnz": {
+    "latency": 1,
+    "samples": 656,
+    "slot": "A"
+  },
+  "jz": {
+    "latency": 1,
+    "samples": 230,
+    "slot": "A"
+  },
+  "lda": {
+    "latency": 4,
+    "samples": 1548,
+    "slot": "A"
+  },
+  "lda.s16": {
+    "latency": 1,
+    "samples": 16,
+    "slot": "A"
+  },
+  "lda.s8": {
+    "latency": 1,
+    "samples": 984,
+    "slot": "A"
+  },
+  "lshl": {
+    "latency": 1,
+    "samples": 425,
+    "slot": "B"
+  },
+  "lt": {
+    "latency": 1,
+    "samples": 102,
+    "slot": "A"
+  },
+  "ltu": {
+    "latency": 1,
+    "samples": 187,
+    "slot": "S"
+  },
+  "mac": {
+    "latency": 4,
+    "samples": 477,
+    "slot": "A"
+  },
+  "mov": {
+    "latency": 1,
+    "samples": 3162,
+    "slot": "B"
+  },
+  "mova": {
+    "latency": 1,
+    "samples": 1696,
+    "slot": "A"
+  },
+  "movs": {
+    "latency": 1,
+    "samples": 1992,
+    "slot": "A"
+  },
+  "movx": {
+    "latency": 1,
+    "samples": 317,
+    "slot": "S"
+  },
+  "movxm": {
+    "latency": 1,
+    "samples": 1672,
+    "slot": "A"
+  },
+  "mul": {
+    "latency": 4,
+    "samples": 11,
+    "slot": "B"
+  },
+  "ne": {
+    "latency": 1,
+    "samples": 61,
+    "slot": "S"
+  },
+  "nez": {
+    "latency": 1,
+    "samples": 32,
+    "slot": "A"
+  },
+  "nop": {
+    "latency": 1,
+    "samples": 7028,
+    "slot": "A"
+  },
+  "or": {
+    "latency": 1,
+    "samples": 625,
+    "slot": "A"
+  },
+  "padda": {
+    "latency": 1,
+    "samples": 168,
+    "slot": "A"
+  },
+  "paddb": {
+    "latency": 4,
+    "samples": 169,
+    "slot": "B"
+  },
+  "padds": {
+    "latency": 1,
+    "samples": 4,
+    "slot": "S"
+  },
+  "paddxm": {
+    "latency": 4,
+    "samples": 395,
+    "slot": "B"
+  },
+  "rel": {
+    "latency": 1,
+    "samples": 778,
+    "slot": "A"
+  },
+  "ret": {
+    "latency": 1,
+    "samples": 178,
+    "slot": "A"
+  },
+  "sel.eqz": {
+    "latency": 1,
+    "samples": 21,
+    "slot": "A"
+  },
+  "sel.nez": {
+    "latency": 4,
+    "samples": 220,
+    "slot": "B"
+  },
+  "st": {
+    "latency": 2,
+    "samples": 2905,
+    "slot": "B"
+  },
+  "st.s16": {
+    "latency": 1,
+    "samples": 1,
+    "slot": "A"
+  },
+  "st.s8": {
+    "latency": 1,
+    "samples": 30,
+    "slot": "A"
+  },
+  "sub": {
+    "latency": 1,
+    "samples": 106,
+    "slot": "S"
+  },
+  "vadd.32": {
+    "latency": 1,
+    "samples": 2,
+    "slot": "M"
+  },
+  "vadd.8": {
+    "latency": 1,
+    "samples": 7,
+    "slot": "A"
+  },
+  "vadd.f": {
+    "latency": 1,
+    "samples": 9,
+    "slot": "B"
+  },
+  "vaddmac": {
+    "latency": 1,
+    "samples": 84,
+    "slot": "S"
+  },
+  "vbcst.16": {
+    "latency": 1,
+    "samples": 16,
+    "slot": "A"
+  },
+  "vbcst.32": {
+    "latency": 1,
+    "samples": 63,
+    "slot": "S"
+  },
+  "vbcst.64": {
+    "latency": 1,
+    "samples": 2,
+    "slot": "A"
+  },
+  "vbcst.8": {
+    "latency": 1,
+    "samples": 6,
+    "slot": "S"
+  },
+  "vclr": {
+    "latency": 2,
+    "samples": 3,
+    "slot": "X"
+  },
+  "vconv.bf16.fp32": {
+    "latency": 1,
+    "samples": 8,
+    "slot": "A"
+  },
+  "vextbcst.128": {
+    "latency": 4,
+    "samples": 32,
+    "slot": "B"
+  },
+  "vextbcstshfl.64": {
+    "latency": 4,
+    "samples": 32,
+    "slot": "B"
+  },
+  "vextract.16": {
+    "latency": 1,
+    "samples": 8,
+    "slot": "S"
+  },
+  "vextract.32": {
+    "latency": 1,
+    "samples": 3,
+    "slot": "A"
+  },
+  "vinsert.32": {
+    "latency": 1,
+    "samples": 11,
+    "slot": "A"
+  },
+  "vlda": {
+    "latency": 4,
+    "samples": 795,
+    "slot": "A"
+  },
+  "vldb": {
+    "latency": 4,
+    "samples": 813,
+    "slot": "B"
+  },
+  "vldb.unpack": {
+    "latency": 1,
+    "samples": 2,
+    "slot": "A"
+  },
+  "vmac": {
+    "latency": 4,
+    "samples": 735,
+    "slot": "V"
+  },
+  "vmac.f": {
+    "latency": 4,
+    "samples": 65,
+    "slot": "B"
+  },
+  "vmov": {
+    "latency": 1,
+    "samples": 383,
+    "slot": "S"
+  },
+  "vmov.d": {
+    "latency": 2,
+    "samples": 10,
+    "slot": "V"
+  },
+  "vmul": {
+    "latency": 2,
+    "samples": 88,
+    "slot": "M"
+  },
+  "vmul.f": {
+    "latency": 2,
+    "samples": 8,
+    "slot": "S"
+  },
+  "vsel.16": {
+    "latency": 1,
+    "samples": 3,
+    "slot": "A"
+  },
+  "vsel.8": {
+    "latency": 1,
+    "samples": 28,
+    "slot": "A"
+  },
+  "vshuffle": {
+    "latency": 1,
+    "samples": 165,
+    "slot": "A"
+  },
+  "vsrs.4x": {
+    "latency": 1,
+    "samples": 12,
+    "slot": "A"
+  },
+  "vst": {
+    "latency": 2,
+    "samples": 817,
+    "slot": "S"
+  },
+  "vst.128": {
+    "latency": 2,
+    "samples": 32,
+    "slot": "X"
+  },
+  "vst.conv.bf16.fp32": {
+    "latency": 1,
+    "samples": 1,
+    "slot": "A"
+  },
+  "vst.srs.2x": {
+    "latency": 1,
+    "samples": 1,
+    "slot": "A"
+  },
+  "vst.srs.4x": {
+    "latency": 1,
+    "samples": 4,
+    "slot": "A"
+  },
+  "xor": {
+    "latency": 1,
+    "samples": 38,
+    "slot": "B"
+  }
+}

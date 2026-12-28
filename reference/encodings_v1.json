@@ -1,0 +1,2998 @@
+{
+  "add": {
+    "constant_bits": "00000000000000000000000000000000",
+    "constant_mask": "000000000000800000004011fe0fd3ff",
+    "delta_from_empty": "7920c610000000000000000000000000",
+    "sample_count": 22,
+    "samples": [
+      {
+        "args": "r3, r3, r2",
+        "bytes_hex": "9820c61000000000005b012000000000",
+        "offset": 34,
+        "pkt_len": "L4",
+        "source": "aiec_kernel.o.asm"
+      },
+      {
+        "args": "r0, r0, #0x10",
+        "bytes_hex": "5c86006061040000005b012000000000",
+        "offset": 38,
+        "pkt_len": "L6",
+        "source": "aiec_kernel.o.asm"
+      },
+      {
+        "args": "r3, r3, r2",
+        "bytes_hex": "e1000078a50104310693012200f02c00",
+        "offset": 112,
+        "pkt_len": "L16",
+        "source": "aiec_kernel.o.asm"
+      },
+      {
+        "args": "r0, r0, #0x10",
+        "bytes_hex": "e1000078a5011802000b232000f02c00",
+        "offset": 128,
+        "pkt_len": "L16",
+        "source": "aiec_kernel.o.asm"
+      },
+      {
+        "args": "r3, r3, #0x20",
+        "bytes_hex": "2c068df12c000000005b012000000000",
+        "offset": 48,
+        "pkt_len": "L6",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "r4, r3, #0x2",
+        "bytes_hex": "24fee46a01190000005b012000000000",
+        "offset": 16,
+        "pkt_len": "L6",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "r3, r3, #0x3",
+        "bytes_hex": "7a0fc600000b20504020012000000000",
+        "offset": 34,
+        "pkt_len": "L10",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "r5, r0, #0x20",
+        "bytes_hex": "52830a4800606104005b012000000000",
+        "offset": 44,
+        "pkt_len": "L8",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "r7, r4, #0x2",
+        "bytes_hex": "ba784980587008000208012000000000",
+        "offset": 74,
+        "pkt_len": "L10",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "r6, r0, r2",
+        "bytes_hex": "3a7949a004610060e104012000000000",
+        "offset": 84,
+        "pkt_len": "L10",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "r5, r4, #0x3",
+        "bytes_hex": "7a0f0a01000b26501020012000000000",
+        "offset": 94,
+        "pkt_len": "L10",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "r17, r6, #0x20",
+        "bytes_hex": "3678450219140dc80360a10400000000",
+        "offset": 104,
+        "pkt_len": "L12",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "r17, r7, #0x3",
+        "bytes_hex": "e100007849137a100f5b01c801f02c00",
+        "offset": 128,
+        "pkt_len": "L16",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "r7, r7, #0x2",
+        "bytes_hex": "ba78396058700ef02c00012000000000",
+        "offset": 144,
+        "pkt_len": "L10",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "r6, r6, r2",
+        "bytes_hex": "7678394605610c0b3150102000000000",
+        "offset": 158,
+        "pkt_len": "L12",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "r17, r6, #0x20",
+        "bytes_hex": "2621400afa922e30289a3c0000000000",
+        "offset": 180,
+        "pkt_len": "L12",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "r4, r4, r0",
+        "bytes_hex": "2c0110f22c000000005b012000000000",
+        "offset": 32,
+        "pkt_len": "L6",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "r3, r3, #0x20",
+        "bytes_hex": "2c068df12c000000005b012000000000",
+        "offset": 48,
+        "pkt_len": "L6",
+        "source": "kernel_bf16.o.asm"
+      },
+      {
+        "args": "r4, r4, r0",
+        "bytes_hex": "ba78a501044008f02c00012000000000",
+        "offset": 32,
+        "pkt_len": "L10",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "r4, r4, r0",
+        "bytes_hex": "ba78a501044008f02c00012000000000",
+        "offset": 32,
+        "pkt_len": "L10",
+        "source": "kernel_mmul.o.asm"
+      },
+      {
+        "args": "r4, r4, r0",
+        "bytes_hex": "2c0110f22c000000005b012000000000",
+        "offset": 32,
+        "pkt_len": "L6",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "r4, r4, r0",
+        "bytes_hex": "ba78a501044008f02c00012000000000",
+        "offset": 32,
+        "pkt_len": "L10",
+        "source": "kernel_quad.o.asm"
+      }
+    ],
+    "slot": "A"
+  },
+  "add.nc": {
+    "constant_bits": "00000008000000000000010000000000",
+    "constant_mask": "0001000d3440c1dfffa4bf97d409d3ff",
+    "delta_from_empty": "57c87fb80a063e20005b402000000000",
+    "sample_count": 11,
+    "samples": [
+      {
+        "args": "lc, r1, #-0x1",
+        "bytes_hex": "b6c87fb80a063e200000410000000000",
+        "offset": 16,
+        "pkt_len": "L12",
+        "source": "aiec_kernel.o.asm"
+      },
+      {
+        "args": "lc, r0, #0x0",
+        "bytes_hex": "e100000800b80200005b012000f02c00",
+        "offset": 80,
+        "pkt_len": "L16",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "lc, r4, #-0x2",
+        "bytes_hex": "24fee46a01190000005b012000000000",
+        "offset": 16,
+        "pkt_len": "L6",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "lc, r2, #0x0",
+        "bytes_hex": "e100000880b80200005b012000f02c00",
+        "offset": 64,
+        "pkt_len": "L16",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "lc, r0, #0x0",
+        "bytes_hex": "e100000800b80200005b012000f02c00",
+        "offset": 80,
+        "pkt_len": "L16",
+        "source": "kernel_bf16.o.asm"
+      },
+      {
+        "args": "lc, r1, #0x0",
+        "bytes_hex": "e100000840b80200005b012000f02c00",
+        "offset": 64,
+        "pkt_len": "L16",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "lc, r2, #0x0",
+        "bytes_hex": "4960070880b80200005b012000f02c00",
+        "offset": 64,
+        "pkt_len": "L16",
+        "source": "kernel_i8i4.o.asm"
+      },
+      {
+        "args": "lc, r2, #0x0",
+        "bytes_hex": "e100000880b80200005b012000f02c00",
+        "offset": 64,
+        "pkt_len": "L16",
+        "source": "kernel_mmul.o.asm"
+      },
+      {
+        "args": "lc, r2, #0x0",
+        "bytes_hex": "e100000880b80200005b012000f02c00",
+        "offset": 64,
+        "pkt_len": "L16",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "lc, r1, #0x0",
+        "bytes_hex": "e900180840b80200005b012000f02c00",
+        "offset": 64,
+        "pkt_len": "L16",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "lc, r0, #0x0",
+        "bytes_hex": "e100000800b80200005b01682bf62c00",
+        "offset": 80,
+        "pkt_len": "L16",
+        "source": "kernel_wide.o.asm"
+      }
+    ],
+    "slot": "X"
+  },
+  "jnz": {
+    "constant_bits": "80000000000000000000012000000000",
+    "constant_mask": "c19ebfefffc7fb0fd3a4ffffffffffff",
+    "delta_from_empty": "65014000003000000000000000000000",
+    "sample_count": 8,
+    "samples": [
+      {
+        "args": "r6, #0x0",
+        "bytes_hex": "8401400000300000005b012000000000",
+        "offset": 222,
+        "pkt_len": "L6",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "r5, #0x0",
+        "bytes_hex": "8401400000280000005b012000000000",
+        "offset": 222,
+        "pkt_len": "L6",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "r6, #0x0",
+        "bytes_hex": "8401400000300000005b012000000000",
+        "offset": 222,
+        "pkt_len": "L6",
+        "source": "kernel_bf16.o.asm"
+      },
+      {
+        "args": "r5, #0x0",
+        "bytes_hex": "8401400000280000005b012000000000",
+        "offset": 222,
+        "pkt_len": "L6",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "r5, #0x0",
+        "bytes_hex": "8401400000280000005b012000000000",
+        "offset": 208,
+        "pkt_len": "L6",
+        "source": "kernel_mmul.o.asm"
+      },
+      {
+        "args": "r5, #0x0",
+        "bytes_hex": "8401400000280000005b012000000000",
+        "offset": 222,
+        "pkt_len": "L6",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "r5, #0x0",
+        "bytes_hex": "8401400000280000005b012000000000",
+        "offset": 218,
+        "pkt_len": "L6",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "r2, #0x0",
+        "bytes_hex": "ba600010000004f02c00012000000000",
+        "offset": 208,
+        "pkt_len": "L10",
+        "source": "kernel_wide.o.asm"
+      }
+    ],
+    "slot": "A"
+  },
+  "lda.s8": {
+    "constant_bits": "32000000000000000000002000000000",
+    "constant_mask": "33800000d280c0a48a8fe2ffffffffff",
+    "delta_from_empty": "9b0fc600000b2050407b000000000000",
+    "sample_count": 6,
+    "samples": [
+      {
+        "args": "r16, [p1, dj0]",
+        "bytes_hex": "7a0fc600000b20504020012000000000",
+        "offset": 34,
+        "pkt_len": "L10",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "r3, [p1, dj0]",
+        "bytes_hex": "761000b80100000b25500c2000000000",
+        "offset": 52,
+        "pkt_len": "L12",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "r4, [p1, dj0]",
+        "bytes_hex": "7a0f0a01000b26501020012000000000",
+        "offset": 94,
+        "pkt_len": "L10",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "r5, [p1, dj0]",
+        "bytes_hex": "767845820915180b3150142000000000",
+        "offset": 116,
+        "pkt_len": "L12",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "r4, [p1, dj0]",
+        "bytes_hex": "7678394605610c0b3150102000000000",
+        "offset": 158,
+        "pkt_len": "L12",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "r5, [p1, dj0]",
+        "bytes_hex": "ba7890412c0209501420012000000000",
+        "offset": 170,
+        "pkt_len": "L10",
+        "source": "gemv_kernel.o.asm"
+      }
+    ],
+    "slot": "A"
+  },
+  "lshl": {
+    "constant_bits": "0000000000000000005b012000000000",
+    "constant_mask": "0280318758f613cfffffffffff0fd3ff",
+    "delta_from_empty": "cd3b0c00020800000000000000000000",
+    "sample_count": 4,
+    "samples": [
+      {
+        "args": "r3, r0, r1",
+        "bytes_hex": "2c3b0c0002080000005b012000000000",
+        "offset": 28,
+        "pkt_len": "L6",
+        "source": "aiec_kernel.o.asm"
+      },
+      {
+        "args": "r3, r0, r1",
+        "bytes_hex": "e1000078a501ec30005b012000f02c00",
+        "offset": 96,
+        "pkt_len": "L16",
+        "source": "aiec_kernel.o.asm"
+      },
+      {
+        "args": "r5, r3, r4",
+        "bytes_hex": "984dca1000000000005b012000000000",
+        "offset": 54,
+        "pkt_len": "L4",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "r5, r3, r4",
+        "bytes_hex": "984dca1000000000005b012000000000",
+        "offset": 54,
+        "pkt_len": "L4",
+        "source": "kernel_bf16.o.asm"
+      }
+    ],
+    "slot": "B"
+  },
+  "ltu": {
+    "constant_bits": "40000000840000000000002000000000",
+    "constant_mask": "4086c005c4821b823384fe2fd30fd3ff",
+    "delta_from_empty": "9f602b00af34802ccc7b01d02c000000",
+    "sample_count": 7,
+    "samples": [
+      {
+        "args": "r6, r3, r2",
+        "bytes_hex": "7e602b00af34802ccc2000f02c000000",
+        "offset": 208,
+        "pkt_len": "L14",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "r5, r4, r3",
+        "bytes_hex": "5c7914c2a42c0000005b012000000000",
+        "offset": 216,
+        "pkt_len": "L6",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "r6, r3, r2",
+        "bytes_hex": "7e602b00af34802ccc2000f02c000000",
+        "offset": 208,
+        "pkt_len": "L14",
+        "source": "kernel_bf16.o.asm"
+      },
+      {
+        "args": "r5, r4, r3",
+        "bytes_hex": "5c7914c2b42c0000005b012000000000",
+        "offset": 216,
+        "pkt_len": "L6",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "r5, r4, r3",
+        "bytes_hex": "e1000078a501e451085b012000f02c00",
+        "offset": 192,
+        "pkt_len": "L16",
+        "source": "kernel_mmul.o.asm"
+      },
+      {
+        "args": "r5, r4, r3",
+        "bytes_hex": "5c7914c2a42c0000005b012000000000",
+        "offset": 216,
+        "pkt_len": "L6",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "r5, r4, r3",
+        "bytes_hex": "5c7914c2946c0000005b012000000000",
+        "offset": 212,
+        "pkt_len": "L6",
+        "source": "kernel_quad.o.asm"
+      }
+    ],
+    "slot": "S"
+  },
+  "mov": {
+    "constant_bits": "00000000000000000000000000000000",
+    "constant_mask": "00020000008810882000fa07ff0fd3ff",
+    "delta_from_empty": "b501e008060000000000000000000000",
+    "sample_count": 26,
+    "samples": [
+      {
+        "args": "crsrsmode, #0x0",
+        "bytes_hex": "5401e00806000000005b012000000000",
+        "offset": 12,
+        "pkt_len": "L6",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "s0, r6",
+        "bytes_hex": "e441c6b1cc310000005b012000000000",
+        "offset": 18,
+        "pkt_len": "L6",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "dj0, r5",
+        "bytes_hex": "f8a0821800000000005b012000000000",
+        "offset": 234,
+        "pkt_len": "L4",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "r1, r0",
+        "bytes_hex": "f441a0801c000000005b012000000000",
+        "offset": 64,
+        "pkt_len": "L6",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "dj0, r7",
+        "bytes_hex": "f8a0831800000000005b012000000000",
+        "offset": 154,
+        "pkt_len": "L4",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "dj0, r6",
+        "bytes_hex": "ba7890412c0209501420012000000000",
+        "offset": 170,
+        "pkt_len": "L10",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "dj0, r17",
+        "bytes_hex": "09855b785044ac320a5b012000f02c00",
+        "offset": 192,
+        "pkt_len": "L16",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "crsrsmode, #0x0",
+        "bytes_hex": "b800701c00000000005b012000000000",
+        "offset": 252,
+        "pkt_len": "L4",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "s0, r0",
+        "bytes_hex": "f820e01800000000005b012000000000",
+        "offset": 256,
+        "pkt_len": "L4",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "s0, #0x0",
+        "bytes_hex": "ba580070080002000161012000000000",
+        "offset": 12,
+        "pkt_len": "L10",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "crsrsmode, #0x0",
+        "bytes_hex": "ba5800380a30060004f8012000000000",
+        "offset": 22,
+        "pkt_len": "L10",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "dj0, r5",
+        "bytes_hex": "f8a0821800000000005b012000000000",
+        "offset": 234,
+        "pkt_len": "L4",
+        "source": "kernel_bf16.o.asm"
+      },
+      {
+        "args": "s0, #0x0",
+        "bytes_hex": "ba580070080002000265012000000000",
+        "offset": 10,
+        "pkt_len": "L10",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "crsrsmode, #0x0",
+        "bytes_hex": "061de0000b004701c60004f800000000",
+        "offset": 20,
+        "pkt_len": "L12",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "crunpacksize, #0x0",
+        "bytes_hex": "5401e00240060000005b012000000000",
+        "offset": 40,
+        "pkt_len": "L6",
+        "source": "kernel_i8i4.o.asm"
+      },
+      {
+        "args": "crsrsmode, #0x0",
+        "bytes_hex": "6401e00800050000005b012000000000",
+        "offset": 204,
+        "pkt_len": "L6",
+        "source": "kernel_i8i4.o.asm"
+      },
+      {
+        "args": "s0, r1",
+        "bytes_hex": "f8a0e01800000000005b012000000000",
+        "offset": 210,
+        "pkt_len": "L4",
+        "source": "kernel_i8i4.o.asm"
+      },
+      {
+        "args": "s0, #0x0",
+        "bytes_hex": "ba580070080002000161012000000000",
+        "offset": 12,
+        "pkt_len": "L10",
+        "source": "kernel_mmul.o.asm"
+      },
+      {
+        "args": "crsrsmode, #0x0",
+        "bytes_hex": "ba5800380a30060004f8012000000000",
+        "offset": 22,
+        "pkt_len": "L10",
+        "source": "kernel_mmul.o.asm"
+      },
+      {
+        "args": "s0, #0x0",
+        "bytes_hex": "ba580070080002000161012000000000",
+        "offset": 12,
+        "pkt_len": "L10",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "crsrsmode, #0x0",
+        "bytes_hex": "ba5800380a30060004f8012000000000",
+        "offset": 22,
+        "pkt_len": "L10",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "s0, #0x0",
+        "bytes_hex": "ba580070080002000265012000000000",
+        "offset": 10,
+        "pkt_len": "L10",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "crsrsmode, #0x0",
+        "bytes_hex": "061de0000b004701c60004f800000000",
+        "offset": 20,
+        "pkt_len": "L12",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "crsrsmode, #0x0",
+        "bytes_hex": "ba5800380a2000000165012000000000",
+        "offset": 10,
+        "pkt_len": "L10",
+        "source": "kernel_wide.o.asm"
+      },
+      {
+        "args": "s0, r2",
+        "bytes_hex": "061de0000f120e050680000000000000",
+        "offset": 20,
+        "pkt_len": "L12",
+        "source": "kernel_wide.o.asm"
+      },
+      {
+        "args": "p3, p2",
+        "bytes_hex": "f8c0641b00000000005b012000000000",
+        "offset": 220,
+        "pkt_len": "L4",
+        "source": "kernel_wide.o.asm"
+      }
+    ],
+    "slot": "B"
+  },
+  "mova": {
+    "constant_bits": "00000000000000000000000000000000",
+    "constant_mask": "00000005000080100800ba07ffff3c00",
+    "delta_from_empty": "00000000000000000000000000000102",
+    "sample_count": 28,
+    "samples": [
+      {
+        "args": "r1, #0x10",
+        "bytes_hex": "e100000000000000005b012000000102",
+        "offset": 0,
+        "pkt_len": "L16",
+        "source": "aiec_kernel.o.asm"
+      },
+      {
+        "args": "r1, #0x2",
+        "bytes_hex": "b6c87fb80a063e200000410000000000",
+        "offset": 16,
+        "pkt_len": "L12",
+        "source": "aiec_kernel.o.asm"
+      },
+      {
+        "args": "r2, #0x40",
+        "bytes_hex": "2c3b0c0002080000005b012000000000",
+        "offset": 28,
+        "pkt_len": "L6",
+        "source": "aiec_kernel.o.asm"
+      },
+      {
+        "args": "r6, #0x0",
+        "bytes_hex": "5401e00806000000005b012000000000",
+        "offset": 12,
+        "pkt_len": "L6",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "r2, #0xe0",
+        "bytes_hex": "ba78490008171800021c012000000000",
+        "offset": 28,
+        "pkt_len": "L10",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "r4, #0x1",
+        "bytes_hex": "ba78492008343e002400012000000000",
+        "offset": 38,
+        "pkt_len": "L10",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "r3, #-0x2",
+        "bytes_hex": "e1000078a5010840105b01200000c3ff",
+        "offset": 0,
+        "pkt_len": "L16",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "r0, #0x0",
+        "bytes_hex": "761000780000000b2400000000000000",
+        "offset": 22,
+        "pkt_len": "L12",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "r2, #0x40",
+        "bytes_hex": "ba784980587008000208012000000000",
+        "offset": 74,
+        "pkt_len": "L10",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "r1, #0x308",
+        "bytes_hex": "ba580070080002000161012000000000",
+        "offset": 12,
+        "pkt_len": "L10",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "r4, #-0x40",
+        "bytes_hex": "ba5800380a30060004f8012000000000",
+        "offset": 22,
+        "pkt_len": "L10",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "r0, #0x0",
+        "bytes_hex": "e100000000000000005b012000000000",
+        "offset": 0,
+        "pkt_len": "L16",
+        "source": "kernel_bf16.o.asm"
+      },
+      {
+        "args": "r2, #0xe0",
+        "bytes_hex": "ba78490088171800021c012000000000",
+        "offset": 28,
+        "pkt_len": "L10",
+        "source": "kernel_bf16.o.asm"
+      },
+      {
+        "args": "r4, #0x1",
+        "bytes_hex": "ba78492008343e002400012000000000",
+        "offset": 38,
+        "pkt_len": "L10",
+        "source": "kernel_bf16.o.asm"
+      },
+      {
+        "args": "r2, #0x328",
+        "bytes_hex": "ba580070080002000265012000000000",
+        "offset": 10,
+        "pkt_len": "L10",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "r4, #-0x40",
+        "bytes_hex": "061de0000b004701c60004f800000000",
+        "offset": 20,
+        "pkt_len": "L12",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "r0, #0x32",
+        "bytes_hex": "5401e00240060000005b012000000000",
+        "offset": 40,
+        "pkt_len": "L6",
+        "source": "kernel_i8i4.o.asm"
+      },
+      {
+        "args": "r0, #0x3c8",
+        "bytes_hex": "ba1000b8010000000079012000000000",
+        "offset": 54,
+        "pkt_len": "L10",
+        "source": "kernel_i8i4.o.asm"
+      },
+      {
+        "args": "r1, #0x0",
+        "bytes_hex": "e100000000000000005b012000000100",
+        "offset": 112,
+        "pkt_len": "L16",
+        "source": "kernel_i8i4.o.asm"
+      },
+      {
+        "args": "r1, #0x308",
+        "bytes_hex": "ba580070080002000161012000000000",
+        "offset": 12,
+        "pkt_len": "L10",
+        "source": "kernel_mmul.o.asm"
+      },
+      {
+        "args": "r4, #-0x40",
+        "bytes_hex": "ba5800380a30060004f8012000000000",
+        "offset": 22,
+        "pkt_len": "L10",
+        "source": "kernel_mmul.o.asm"
+      },
+      {
+        "args": "r1, #0x308",
+        "bytes_hex": "ba580070080002000161012000000000",
+        "offset": 12,
+        "pkt_len": "L10",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "r4, #-0x40",
+        "bytes_hex": "ba5800380a30060004f8012000000000",
+        "offset": 22,
+        "pkt_len": "L10",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "r2, #0x328",
+        "bytes_hex": "ba580070080002000265012000000000",
+        "offset": 10,
+        "pkt_len": "L10",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "r4, #-0x40",
+        "bytes_hex": "061de0000b004701c60004f800000000",
+        "offset": 20,
+        "pkt_len": "L12",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "r1, #0x328",
+        "bytes_hex": "ba5800380a2000000165012000000000",
+        "offset": 10,
+        "pkt_len": "L10",
+        "source": "kernel_wide.o.asm"
+      },
+      {
+        "args": "m0, #0x0",
+        "bytes_hex": "061de0000f120e050680000000000000",
+        "offset": 20,
+        "pkt_len": "L12",
+        "source": "kernel_wide.o.asm"
+      },
+      {
+        "args": "m0, #0x80",
+        "bytes_hex": "7a010600008515830010012000000000",
+        "offset": 232,
+        "pkt_len": "L10",
+        "source": "kernel_wide.o.asm"
+      }
+    ],
+    "slot": "A"
+  },
+  "movs": {
+    "constant_bits": "00000000000000000000000000000000",
+    "constant_mask": "00000000008080000880400bd30fd3ff",
+    "delta_from_empty": "bd860060610400000000000000000000",
+    "sample_count": 20,
+    "samples": [
+      {
+        "args": "dj0, r3",
+        "bytes_hex": "5c86006061040000005b012000000000",
+        "offset": 38,
+        "pkt_len": "L6",
+        "source": "aiec_kernel.o.asm"
+      },
+      {
+        "args": "dj0, r3",
+        "bytes_hex": "e1000078a5011802000b232000f02c00",
+        "offset": 128,
+        "pkt_len": "L16",
+        "source": "aiec_kernel.o.asm"
+      },
+      {
+        "args": "dj0, r5",
+        "bytes_hex": "3a11007800000060a104012000000000",
+        "offset": 58,
+        "pkt_len": "L10",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "dj0, r4",
+        "bytes_hex": "761000780000000b2400000000000000",
+        "offset": 22,
+        "pkt_len": "L12",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "dj0, r0",
+        "bytes_hex": "7a0fc600000b20504020012000000000",
+        "offset": 34,
+        "pkt_len": "L10",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "dj0, r3",
+        "bytes_hex": "52830a4800606104005b012000000000",
+        "offset": 44,
+        "pkt_len": "L8",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "dj0, r5",
+        "bytes_hex": "761000b80100000b25500c2000000000",
+        "offset": 52,
+        "pkt_len": "L12",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "dj0, r7",
+        "bytes_hex": "3a7949a004610060e104012000000000",
+        "offset": 84,
+        "pkt_len": "L10",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "dj0, r6",
+        "bytes_hex": "7a0f0a01000b26501020012000000000",
+        "offset": 94,
+        "pkt_len": "L10",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "dj0, r5",
+        "bytes_hex": "3678450219140dc80360a10400000000",
+        "offset": 104,
+        "pkt_len": "L12",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "dj0, r17",
+        "bytes_hex": "767845820915180b3150142000000000",
+        "offset": 116,
+        "pkt_len": "L12",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "dj0, r17",
+        "bytes_hex": "7678394605610c0b3150102000000000",
+        "offset": 158,
+        "pkt_len": "L12",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "dj0, r4",
+        "bytes_hex": "180b240800000000005b012000000000",
+        "offset": 38,
+        "pkt_len": "L4",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "dj0, r5",
+        "bytes_hex": "180b250800000000005b012000000000",
+        "offset": 58,
+        "pkt_len": "L4",
+        "source": "kernel_bf16.o.asm"
+      },
+      {
+        "args": "dj0, r4",
+        "bytes_hex": "3a110078000000608104012000000000",
+        "offset": 42,
+        "pkt_len": "L10",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "dj0, r4",
+        "bytes_hex": "180b240800000000005b012000000000",
+        "offset": 42,
+        "pkt_len": "L4",
+        "source": "kernel_mmul.o.asm"
+      },
+      {
+        "args": "dj0, r4",
+        "bytes_hex": "180b240800000000005b012000000000",
+        "offset": 38,
+        "pkt_len": "L4",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "dj0, r4",
+        "bytes_hex": "180b240800000000005b012000000000",
+        "offset": 42,
+        "pkt_len": "L4",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "p3, p0",
+        "bytes_hex": "7e60117000000000002000f02c000000",
+        "offset": 32,
+        "pkt_len": "L14",
+        "source": "kernel_wide.o.asm"
+      },
+      {
+        "args": "p3, p1",
+        "bytes_hex": "4c16098796620000005b012000000000",
+        "offset": 54,
+        "pkt_len": "L6",
+        "source": "kernel_wide.o.asm"
+      }
+    ],
+    "slot": "A"
+  },
+  "movx": {
+    "constant_bits": "00000000000000000000000000000000",
+    "constant_mask": "00020005504880100800aa07ffff3c00",
+    "delta_from_empty": "57c87fb80a063e20005b402000000000",
+    "sample_count": 20,
+    "samples": [
+      {
+        "args": "r0, #-0x10",
+        "bytes_hex": "b6c87fb80a063e200000410000000000",
+        "offset": 16,
+        "pkt_len": "L12",
+        "source": "aiec_kernel.o.asm"
+      },
+      {
+        "args": "r1, #0x338",
+        "bytes_hex": "ba78490008171800021c012000000000",
+        "offset": 28,
+        "pkt_len": "L10",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "r3, #-0x20",
+        "bytes_hex": "ba78492008343e002400012000000000",
+        "offset": 38,
+        "pkt_len": "L10",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "r4, #0x200",
+        "bytes_hex": "e1000078a5010840105b01200000c3ff",
+        "offset": 0,
+        "pkt_len": "L16",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "r1, #0x328",
+        "bytes_hex": "767845820915180b3150142000000000",
+        "offset": 116,
+        "pkt_len": "L12",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "r0, #0x40",
+        "bytes_hex": "ba580070080002000161012000000000",
+        "offset": 12,
+        "pkt_len": "L10",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "r3, #0xc0",
+        "bytes_hex": "ba5800380a30060004f8012000000000",
+        "offset": 22,
+        "pkt_len": "L10",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "r1, #0x33c",
+        "bytes_hex": "ba78490088171800021c012000000000",
+        "offset": 28,
+        "pkt_len": "L10",
+        "source": "kernel_bf16.o.asm"
+      },
+      {
+        "args": "r3, #-0x20",
+        "bytes_hex": "ba78492008343e002400012000000000",
+        "offset": 38,
+        "pkt_len": "L10",
+        "source": "kernel_bf16.o.asm"
+      },
+      {
+        "args": "r0, #0x40",
+        "bytes_hex": "ba580070080002000265012000000000",
+        "offset": 10,
+        "pkt_len": "L10",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "r3, #0xc0",
+        "bytes_hex": "061de0000b004701c60004f800000000",
+        "offset": 20,
+        "pkt_len": "L12",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "r0, #0x40",
+        "bytes_hex": "ba580070080002000161012000000000",
+        "offset": 12,
+        "pkt_len": "L10",
+        "source": "kernel_mmul.o.asm"
+      },
+      {
+        "args": "r3, #0xc0",
+        "bytes_hex": "ba5800380a30060004f8012000000000",
+        "offset": 22,
+        "pkt_len": "L10",
+        "source": "kernel_mmul.o.asm"
+      },
+      {
+        "args": "r0, #0x40",
+        "bytes_hex": "ba580070080002000161012000000000",
+        "offset": 12,
+        "pkt_len": "L10",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "r3, #0xc0",
+        "bytes_hex": "ba5800380a30060004f8012000000000",
+        "offset": 22,
+        "pkt_len": "L10",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "r0, #0x40",
+        "bytes_hex": "ba580070080002000265012000000000",
+        "offset": 10,
+        "pkt_len": "L10",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "r3, #0xc0",
+        "bytes_hex": "061de0000b004701c60004f800000000",
+        "offset": 20,
+        "pkt_len": "L12",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "r2, #0x0",
+        "bytes_hex": "ba5800380a2000000165012000000000",
+        "offset": 10,
+        "pkt_len": "L10",
+        "source": "kernel_wide.o.asm"
+      },
+      {
+        "args": "r3, #0x1",
+        "bytes_hex": "061de0000f120e050680000000000000",
+        "offset": 20,
+        "pkt_len": "L12",
+        "source": "kernel_wide.o.asm"
+      },
+      {
+        "args": "r3, #0x0",
+        "bytes_hex": "7a010600008515830010012000000000",
+        "offset": 232,
+        "pkt_len": "L10",
+        "source": "kernel_wide.o.asm"
+      }
+    ],
+    "slot": "S"
+  },
+  "movxm": {
+    "constant_bits": "00000000000000000000000000000000",
+    "constant_mask": "00000000c247fe045000d0dfff0fd3ff",
+    "delta_from_empty": "a500e001000000000000000000000000",
+    "sample_count": 31,
+    "samples": [
+      {
+        "args": "ls, #0x0",
+        "bytes_hex": "4400e00100000000005b012000000000",
+        "offset": 58,
+        "pkt_len": "L6",
+        "source": "aiec_kernel.o.asm"
+      },
+      {
+        "args": "le, #0x0",
+        "bytes_hex": "e100001000b80100005b012000f02c00",
+        "offset": 64,
+        "pkt_len": "L16",
+        "source": "aiec_kernel.o.asm"
+      },
+      {
+        "args": "r0, #0x4000",
+        "bytes_hex": "b61000081000002000f02c0000000000",
+        "offset": 0,
+        "pkt_len": "L12",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "ls, #0x0",
+        "bytes_hex": "3a11007800000060a104012000000000",
+        "offset": 58,
+        "pkt_len": "L10",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "le, #0x0",
+        "bytes_hex": "b61000b8010000680172030000000000",
+        "offset": 68,
+        "pkt_len": "L12",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "ls, #0x0",
+        "bytes_hex": "761000780000000b2400000000000000",
+        "offset": 22,
+        "pkt_len": "L12",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "le, #0x0",
+        "bytes_hex": "761000b80100000b25500c2000000000",
+        "offset": 52,
+        "pkt_len": "L12",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "r2, #0xffff",
+        "bytes_hex": "b690ff4f3c00002000f02c0000000000",
+        "offset": 0,
+        "pkt_len": "L12",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "ls, #0x0",
+        "bytes_hex": "4400e00100000000005b012000000000",
+        "offset": 52,
+        "pkt_len": "L6",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "le, #0x0",
+        "bytes_hex": "4400e00600000000005b012000000000",
+        "offset": 58,
+        "pkt_len": "L6",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "r0, #0x4000",
+        "bytes_hex": "4400204000000000005b012000000000",
+        "offset": 22,
+        "pkt_len": "L6",
+        "source": "kernel_bf16.o.asm"
+      },
+      {
+        "args": "ls, #0x0",
+        "bytes_hex": "b6100078000000680172030000000000",
+        "offset": 62,
+        "pkt_len": "L12",
+        "source": "kernel_bf16.o.asm"
+      },
+      {
+        "args": "le, #0x0",
+        "bytes_hex": "4400e00600000000005b012000000000",
+        "offset": 74,
+        "pkt_len": "L6",
+        "source": "kernel_bf16.o.asm"
+      },
+      {
+        "args": "r1, #0x2000",
+        "bytes_hex": "ba100028080000f02c00012000000000",
+        "offset": 0,
+        "pkt_len": "L10",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "ls, #0x0",
+        "bytes_hex": "3a110078000000608104012000000000",
+        "offset": 42,
+        "pkt_len": "L10",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "le, #0x0",
+        "bytes_hex": "b61000b8010000680172030000000000",
+        "offset": 52,
+        "pkt_len": "L12",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "r2, #0x3fff",
+        "bytes_hex": "44fe3f3100000000005b012000000000",
+        "offset": 24,
+        "pkt_len": "L6",
+        "source": "kernel_i8i4.o.asm"
+      },
+      {
+        "args": "ls, #0x0",
+        "bytes_hex": "3a100078000000580902012000000000",
+        "offset": 30,
+        "pkt_len": "L10",
+        "source": "kernel_i8i4.o.asm"
+      },
+      {
+        "args": "le, #0x0",
+        "bytes_hex": "ba1000b8010000000079012000000000",
+        "offset": 54,
+        "pkt_len": "L10",
+        "source": "kernel_i8i4.o.asm"
+      },
+      {
+        "args": "r2, #0x3fff",
+        "bytes_hex": "b690ff4f0c00002000f02c0000000000",
+        "offset": 0,
+        "pkt_len": "L12",
+        "source": "kernel_mmul.o.asm"
+      },
+      {
+        "args": "ls, #0x0",
+        "bytes_hex": "4400e00100000000005b012000000000",
+        "offset": 52,
+        "pkt_len": "L6",
+        "source": "kernel_mmul.o.asm"
+      },
+      {
+        "args": "le, #0x0",
+        "bytes_hex": "4400e00600000000005b012000000000",
+        "offset": 58,
+        "pkt_len": "L6",
+        "source": "kernel_mmul.o.asm"
+      },
+      {
+        "args": "r2, #0x1fff",
+        "bytes_hex": "b690ff4f0400002000f02c0000000000",
+        "offset": 0,
+        "pkt_len": "L12",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "ls, #0x0",
+        "bytes_hex": "4400e00100000000005b012000000000",
+        "offset": 52,
+        "pkt_len": "L6",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "le, #0x0",
+        "bytes_hex": "4400e00600000000005b012000000000",
+        "offset": 58,
+        "pkt_len": "L6",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "r1, #0x1000",
+        "bytes_hex": "ba100028040000f02c00012000000000",
+        "offset": 0,
+        "pkt_len": "L10",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "ls, #0x0",
+        "bytes_hex": "4400e00100000000005b012000000000",
+        "offset": 52,
+        "pkt_len": "L6",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "le, #0x0",
+        "bytes_hex": "4400e00600000000005b012000000000",
+        "offset": 58,
+        "pkt_len": "L6",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "r0, #0x4000",
+        "bytes_hex": "ba100008100000f02c00012000000000",
+        "offset": 0,
+        "pkt_len": "L10",
+        "source": "kernel_wide.o.asm"
+      },
+      {
+        "args": "ls, #0x0",
+        "bytes_hex": "ba100078000000f00c61012000000000",
+        "offset": 60,
+        "pkt_len": "L10",
+        "source": "kernel_wide.o.asm"
+      },
+      {
+        "args": "le, #0x0",
+        "bytes_hex": "3a1000b8010000680a06012000000000",
+        "offset": 70,
+        "pkt_len": "L10",
+        "source": "kernel_wide.o.asm"
+      }
+    ],
+    "slot": "A"
+  },
+  "nop": {
+    "constant_bits": "0000000000000000005b012000000000",
+    "constant_mask": "ffffffffffffffffffffffffffffffff",
+    "delta_from_empty": "e1000000000000000000000000000000",
+    "sample_count": 53,
+    "samples": [
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 174,
+        "pkt_len": "L2",
+        "source": "aiec_kernel.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 228,
+        "pkt_len": "L2",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 230,
+        "pkt_len": "L2",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 232,
+        "pkt_len": "L2",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 254,
+        "pkt_len": "L2",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 214,
+        "pkt_len": "L2",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 248,
+        "pkt_len": "L2",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 250,
+        "pkt_len": "L2",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 268,
+        "pkt_len": "L2",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 274,
+        "pkt_len": "L2",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 280,
+        "pkt_len": "L2",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 286,
+        "pkt_len": "L2",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 48,
+        "pkt_len": "L2",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 50,
+        "pkt_len": "L2",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 206,
+        "pkt_len": "L2",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 208,
+        "pkt_len": "L2",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 210,
+        "pkt_len": "L2",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 228,
+        "pkt_len": "L2",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 230,
+        "pkt_len": "L2",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 236,
+        "pkt_len": "L2",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 254,
+        "pkt_len": "L2",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 228,
+        "pkt_len": "L2",
+        "source": "kernel_bf16.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 230,
+        "pkt_len": "L2",
+        "source": "kernel_bf16.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 232,
+        "pkt_len": "L2",
+        "source": "kernel_bf16.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 254,
+        "pkt_len": "L2",
+        "source": "kernel_bf16.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 206,
+        "pkt_len": "L2",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 208,
+        "pkt_len": "L2",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 210,
+        "pkt_len": "L2",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 228,
+        "pkt_len": "L2",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 230,
+        "pkt_len": "L2",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 236,
+        "pkt_len": "L2",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 254,
+        "pkt_len": "L2",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 16,
+        "pkt_len": "L2",
+        "source": "kernel_i8i4.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 18,
+        "pkt_len": "L2",
+        "source": "kernel_i8i4.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 202,
+        "pkt_len": "L2",
+        "source": "kernel_i8i4.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 218,
+        "pkt_len": "L2",
+        "source": "kernel_i8i4.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 220,
+        "pkt_len": "L2",
+        "source": "kernel_i8i4.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 222,
+        "pkt_len": "L2",
+        "source": "kernel_i8i4.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 238,
+        "pkt_len": "L2",
+        "source": "kernel_mmul.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 48,
+        "pkt_len": "L2",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 50,
+        "pkt_len": "L2",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 206,
+        "pkt_len": "L2",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 208,
+        "pkt_len": "L2",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 210,
+        "pkt_len": "L2",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 228,
+        "pkt_len": "L2",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 230,
+        "pkt_len": "L2",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 236,
+        "pkt_len": "L2",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 254,
+        "pkt_len": "L2",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 198,
+        "pkt_len": "L2",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 236,
+        "pkt_len": "L2",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 254,
+        "pkt_len": "L2",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 218,
+        "pkt_len": "L2",
+        "source": "kernel_wide.o.asm"
+      },
+      {
+        "args": "",
+        "bytes_hex": "0000000000000000005b012000000000",
+        "offset": 254,
+        "pkt_len": "L2",
+        "source": "kernel_wide.o.asm"
+      }
+    ],
+    "slot": "A"
+  },
+  "or": {
+    "constant_bits": "00000000000000000000012000000000",
+    "constant_mask": "000220060288528ce184ffffff0fd3ff",
+    "delta_from_empty": "0541c6b1cc3100000000000000000000",
+    "sample_count": 4,
+    "samples": [
+      {
+        "args": "r7, r6, r6",
+        "bytes_hex": "e441c6b1cc310000005b012000000000",
+        "offset": 18,
+        "pkt_len": "L6",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "r16, r4, r4",
+        "bytes_hex": "ba7890412c0209501420012000000000",
+        "offset": 170,
+        "pkt_len": "L10",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "r3, r5, r5",
+        "bytes_hex": "09855b785044ac320a5b012000f02c00",
+        "offset": 192,
+        "pkt_len": "L16",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "r2, r3, r3",
+        "bytes_hex": "e9001878a501ac21065b012000f02c00",
+        "offset": 160,
+        "pkt_len": "L16",
+        "source": "kernel_wide.o.asm"
+      }
+    ],
+    "slot": "A"
+  },
+  "padda": {
+    "constant_bits": "98000000000000000041012000000000",
+    "constant_mask": "dd88f784ffffff0ff3c5ffffffffffff",
+    "delta_from_empty": "79670803000000000000000000000000",
+    "sample_count": 3,
+    "samples": [
+      {
+        "args": "[p3], m0",
+        "bytes_hex": "9867080300000000005b012000000000",
+        "offset": 46,
+        "pkt_len": "L4",
+        "source": "kernel_wide.o.asm"
+      },
+      {
+        "args": "[p3], m0",
+        "bytes_hex": "ba100078000000f00c61012000000000",
+        "offset": 60,
+        "pkt_len": "L10",
+        "source": "kernel_wide.o.asm"
+      },
+      {
+        "args": "[p3], m0",
+        "bytes_hex": "9867080300000000005b012000000000",
+        "offset": 224,
+        "pkt_len": "L4",
+        "source": "kernel_wide.o.asm"
+      }
+    ],
+    "slot": "A"
+  },
+  "ret": {
+    "constant_bits": "0000200000000000005b012000000000",
+    "constant_mask": "83fe37e7fffaffffffffffffffffffff",
+    "delta_from_empty": "f9002810000000000000000000000000",
+    "sample_count": 11,
+    "samples": [
+      {
+        "args": "lr",
+        "bytes_hex": "1800281000000000005b012000000000",
+        "offset": 192,
+        "pkt_len": "L4",
+        "source": "aiec_kernel.o.asm"
+      },
+      {
+        "args": "lr",
+        "bytes_hex": "1800281000000000005b012000000000",
+        "offset": 242,
+        "pkt_len": "L4",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "lr",
+        "bytes_hex": "1800281000000000005b012000000000",
+        "offset": 270,
+        "pkt_len": "L4",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "lr",
+        "bytes_hex": "1800281000000000005b012000000000",
+        "offset": 242,
+        "pkt_len": "L4",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "lr",
+        "bytes_hex": "1800281000000000005b012000000000",
+        "offset": 242,
+        "pkt_len": "L4",
+        "source": "kernel_bf16.o.asm"
+      },
+      {
+        "args": "lr",
+        "bytes_hex": "1800281000000000005b012000000000",
+        "offset": 242,
+        "pkt_len": "L4",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "lr",
+        "bytes_hex": "6401e00800050000005b012000000000",
+        "offset": 204,
+        "pkt_len": "L6",
+        "source": "kernel_i8i4.o.asm"
+      },
+      {
+        "args": "lr",
+        "bytes_hex": "1800281000000000005b012000000000",
+        "offset": 226,
+        "pkt_len": "L4",
+        "source": "kernel_mmul.o.asm"
+      },
+      {
+        "args": "lr",
+        "bytes_hex": "1800281000000000005b012000000000",
+        "offset": 242,
+        "pkt_len": "L4",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "lr",
+        "bytes_hex": "1800281000000000005b012000000000",
+        "offset": 242,
+        "pkt_len": "L4",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "lr",
+        "bytes_hex": "1800281000000000005b012000000000",
+        "offset": 242,
+        "pkt_len": "L4",
+        "source": "kernel_wide.o.asm"
+      }
+    ],
+    "slot": "A"
+  },
+  "vadd.32": {
+    "constant_bits": "e10000b896a20100005b012000f02c00",
+    "constant_mask": "ffffffffffffffffffffffffffffffff",
+    "delta_from_empty": "000000b896a201000000000000f02c00",
+    "sample_count": 2,
+    "samples": [
+      {
+        "args": "x6, x8, x10",
+        "bytes_hex": "e10000b896a20100005b012000f02c00",
+        "offset": 80,
+        "pkt_len": "L16",
+        "source": "aiec_kernel.o.asm"
+      },
+      {
+        "args": "x6, x8, x10",
+        "bytes_hex": "e10000b896a20100005b012000f02c00",
+        "offset": 176,
+        "pkt_len": "L16",
+        "source": "aiec_kernel.o.asm"
+      }
+    ],
+    "slot": "M"
+  },
+  "vadd.8": {
+    "constant_bits": "780d001800000000005b012000000000",
+    "constant_mask": "ffffecffffffffffffffffffffffffff",
+    "delta_from_empty": "990d1018000000000000000000000000",
+    "sample_count": 7,
+    "samples": [
+      {
+        "args": "x0, x2, x0",
+        "bytes_hex": "780d101800000000005b012000000000",
+        "offset": 276,
+        "pkt_len": "L4",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "x0, x2, x0",
+        "bytes_hex": "780d101800000000005b012000000000",
+        "offset": 232,
+        "pkt_len": "L4",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "x0, x2, x0",
+        "bytes_hex": "780d101800000000005b012000000000",
+        "offset": 232,
+        "pkt_len": "L4",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "x0, x2, x0",
+        "bytes_hex": "780d101800000000005b012000000000",
+        "offset": 232,
+        "pkt_len": "L4",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "x0, x2, x0",
+        "bytes_hex": "780d101800000000005b012000000000",
+        "offset": 224,
+        "pkt_len": "L4",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "x0, x0, x4",
+        "bytes_hex": "780d021800000000005b012000000000",
+        "offset": 228,
+        "pkt_len": "L4",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "x0, x0, x6",
+        "bytes_hex": "780d031800000000005b012000000000",
+        "offset": 232,
+        "pkt_len": "L4",
+        "source": "kernel_quad.o.asm"
+      }
+    ],
+    "slot": "A"
+  },
+  "vbcst.32": {
+    "constant_bits": "e4e5040000000000005b012000000000",
+    "constant_mask": "ffffffffffffffffffffffffffffffff",
+    "delta_from_empty": "05e50400000000000000000000000000",
+    "sample_count": 1,
+    "samples": [
+      {
+        "args": "x0, r0",
+        "bytes_hex": "e4e5040000000000005b012000000000",
+        "offset": 16,
+        "pkt_len": "L6",
+        "source": "kernel_bf16.o.asm"
+      }
+    ],
+    "slot": "B"
+  },
+  "vbcst.64": {
+    "constant_bits": "f872031800000000005b012000000000",
+    "constant_mask": "ffffe7ffffffffffffffffffffffffff",
+    "delta_from_empty": "19721b18000000000000000000000000",
+    "sample_count": 2,
+    "samples": [
+      {
+        "args": "x0, r7:r6",
+        "bytes_hex": "f8721b1800000000005b012000000000",
+        "offset": 24,
+        "pkt_len": "L4",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "x0, r1:r0",
+        "bytes_hex": "f872031800000000005b012000000000",
+        "offset": 70,
+        "pkt_len": "L4",
+        "source": "gemv_kernel.o.asm"
+      }
+    ],
+    "slot": "A"
+  },
+  "vbcst.8": {
+    "constant_bits": "20000000000000000000002000000000",
+    "constant_mask": "21048080008ce104c2a4eeffffffffff",
+    "delta_from_empty": "5b78396058700ef02c5b000000000000",
+    "sample_count": 6,
+    "samples": [
+      {
+        "args": "x1, r16",
+        "bytes_hex": "ba78396058700ef02c00012000000000",
+        "offset": 144,
+        "pkt_len": "L10",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "x5, r3",
+        "bytes_hex": "7678394605610c0b3150102000000000",
+        "offset": 158,
+        "pkt_len": "L12",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "x6, r16",
+        "bytes_hex": "f872401b00000000005b012000000000",
+        "offset": 216,
+        "pkt_len": "L4",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "x8, r3",
+        "bytes_hex": "f8720c1c00000000005b012000000000",
+        "offset": 220,
+        "pkt_len": "L4",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "x2, r4",
+        "bytes_hex": "22c14008e6721001005b012000000000",
+        "offset": 224,
+        "pkt_len": "L8",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "x6, r5",
+        "bytes_hex": "22016709e6721403005b012000000000",
+        "offset": 232,
+        "pkt_len": "L8",
+        "source": "gemv_kernel.o.asm"
+      }
+    ],
+    "slot": "S"
+  },
+  "vclr": {
+    "constant_bits": "061de0000b0006010600000000000000",
+    "constant_mask": "fffffffffbedb6fb3f7ffb07ffffffff",
+    "delta_from_empty": "e71de0000b004701c65b05d800000000",
+    "sample_count": 3,
+    "samples": [
+      {
+        "args": "dm0",
+        "bytes_hex": "061de0000b004701c60004f800000000",
+        "offset": 20,
+        "pkt_len": "L12",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "dm0",
+        "bytes_hex": "061de0000b004701c60004f800000000",
+        "offset": 20,
+        "pkt_len": "L12",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "dm0",
+        "bytes_hex": "061de0000f120e050680000000000000",
+        "offset": 20,
+        "pkt_len": "L12",
+        "source": "kernel_wide.o.asm"
+      }
+    ],
+    "slot": "X"
+  },
+  "vlda": {
+    "constant_bits": "20000000000000000052010000000000",
+    "constant_mask": "2087fa05bcdfff97fed6fd97fa8f1cdf",
+    "delta_from_empty": "dd680570432000000000000000000000",
+    "sample_count": 10,
+    "samples": [
+      {
+        "args": "x8, [p1, dj0]",
+        "bytes_hex": "3c68057043200000005b012000000000",
+        "offset": 44,
+        "pkt_len": "L6",
+        "source": "aiec_kernel.o.asm"
+      },
+      {
+        "args": "x8, [p1, dj0]",
+        "bytes_hex": "e100000000000000005b016805704320",
+        "offset": 144,
+        "pkt_len": "L16",
+        "source": "aiec_kernel.o.asm"
+      },
+      {
+        "args": "x0, [p0, dj0]",
+        "bytes_hex": "b61000b8010000680172030000000000",
+        "offset": 68,
+        "pkt_len": "L12",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "x0, [p0, dj0]",
+        "bytes_hex": "3c68017203000000005b012000000000",
+        "offset": 42,
+        "pkt_len": "L6",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "x0, [p0, dj0]",
+        "bytes_hex": "b6100078000000680172030000000000",
+        "offset": 62,
+        "pkt_len": "L12",
+        "source": "kernel_bf16.o.asm"
+      },
+      {
+        "args": "x0, [p0, dj0]",
+        "bytes_hex": "b61000b8010000680172030000000000",
+        "offset": 52,
+        "pkt_len": "L12",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "x4, [p0, #0x0]",
+        "bytes_hex": "e100000000000000005b01200070a300",
+        "offset": 0,
+        "pkt_len": "L16",
+        "source": "kernel_i8i4.o.asm"
+      },
+      {
+        "args": "x0, [p0, dj0]",
+        "bytes_hex": "3c68017203000000005b012000000000",
+        "offset": 46,
+        "pkt_len": "L6",
+        "source": "kernel_mmul.o.asm"
+      },
+      {
+        "args": "x0, [p0, dj0]",
+        "bytes_hex": "3c68017203000000005b012000000000",
+        "offset": 42,
+        "pkt_len": "L6",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "x0, [p0, dj0]",
+        "bytes_hex": "3c68017203000000005b012000000000",
+        "offset": 46,
+        "pkt_len": "L6",
+        "source": "kernel_quad.o.asm"
+      }
+    ],
+    "slot": "A"
+  },
+  "vldb": {
+    "constant_bits": "00000000000000000000000000000000",
+    "constant_mask": "0000100000008003d0004013d00990df",
+    "delta_from_empty": "dd680570432000000000000000000000",
+    "sample_count": 19,
+    "samples": [
+      {
+        "args": "x10, [p0, dj0]",
+        "bytes_hex": "3c68057043200000005b012000000000",
+        "offset": 44,
+        "pkt_len": "L6",
+        "source": "aiec_kernel.o.asm"
+      },
+      {
+        "args": "x10, [p0, dj0]",
+        "bytes_hex": "e100000000000000005b016805704320",
+        "offset": 144,
+        "pkt_len": "L16",
+        "source": "aiec_kernel.o.asm"
+      },
+      {
+        "args": "x2, [p1, dj0]",
+        "bytes_hex": "b61000b8010000680172030000000000",
+        "offset": 68,
+        "pkt_len": "L12",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "wl0, [p0, dj0]",
+        "bytes_hex": "52830a4800606104005b012000000000",
+        "offset": 44,
+        "pkt_len": "L8",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "wl3, [p0, dj0]",
+        "bytes_hex": "f441a0801c000000005b012000000000",
+        "offset": 64,
+        "pkt_len": "L6",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "wl7, [p0, dj0]",
+        "bytes_hex": "3678450219140dc80360a10400000000",
+        "offset": 104,
+        "pkt_len": "L12",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "wl3, [p0, dj0]",
+        "bytes_hex": "e100007849137a100f5b01c801f02c00",
+        "offset": 128,
+        "pkt_len": "L16",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "wl7, [p0, dj0]",
+        "bytes_hex": "2621400afa922e30289a3c0000000000",
+        "offset": 180,
+        "pkt_len": "L12",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "wl0, [p0, dj0]",
+        "bytes_hex": "1c00008004000000005b012000000000",
+        "offset": 208,
+        "pkt_len": "L6",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "x2, [p1, dj0]",
+        "bytes_hex": "3c68017203000000005b012000000000",
+        "offset": 42,
+        "pkt_len": "L6",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "x2, [p1, dj0]",
+        "bytes_hex": "b6100078000000680172030000000000",
+        "offset": 62,
+        "pkt_len": "L12",
+        "source": "kernel_bf16.o.asm"
+      },
+      {
+        "args": "x2, [p1, dj0]",
+        "bytes_hex": "b61000b8010000680172030000000000",
+        "offset": 52,
+        "pkt_len": "L12",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "x2, [p1, dj0]",
+        "bytes_hex": "3c68017203000000005b012000000000",
+        "offset": 46,
+        "pkt_len": "L6",
+        "source": "kernel_mmul.o.asm"
+      },
+      {
+        "args": "x2, [p1, dj0]",
+        "bytes_hex": "3c68017203000000005b012000000000",
+        "offset": 42,
+        "pkt_len": "L6",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "x2, [p1, dj0]",
+        "bytes_hex": "3c68017203000000005b012000000000",
+        "offset": 46,
+        "pkt_len": "L6",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "x0, [p3, #0x0]",
+        "bytes_hex": "1834043b00000000005b012000000000",
+        "offset": 50,
+        "pkt_len": "L4",
+        "source": "kernel_wide.o.asm"
+      },
+      {
+        "args": "x2, [p3, #0x40]",
+        "bytes_hex": "4c16098796620000005b012000000000",
+        "offset": 54,
+        "pkt_len": "L6",
+        "source": "kernel_wide.o.asm"
+      },
+      {
+        "args": "x4, [p3, #0x0]",
+        "bytes_hex": "3a1000b8010000680a06012000000000",
+        "offset": 70,
+        "pkt_len": "L10",
+        "source": "kernel_wide.o.asm"
+      },
+      {
+        "args": "x6, [p3, #0x40]",
+        "bytes_hex": "e100000800b80200005b01682bf62c00",
+        "offset": 80,
+        "pkt_len": "L16",
+        "source": "kernel_wide.o.asm"
+      }
+    ],
+    "slot": "B"
+  },
+  "vldb.unpack": {
+    "constant_bits": "18000038000000000002012000000000",
+    "constant_mask": "ddc3ebbeffffffa7f6a6ffffffffffff",
+    "delta_from_empty": "f92c1439000000000000000000000000",
+    "sample_count": 2,
+    "samples": [
+      {
+        "args": "y0, unpacksign1, [p1, #0x40]",
+        "bytes_hex": "182c143900000000005b012000000000",
+        "offset": 20,
+        "pkt_len": "L4",
+        "source": "kernel_i8i4.o.asm"
+      },
+      {
+        "args": "y1, unpacksign1, [p1, #0x0]",
+        "bytes_hex": "3a100078000000580902012000000000",
+        "offset": 30,
+        "pkt_len": "L10",
+        "source": "kernel_i8i4.o.asm"
+      }
+    ],
+    "slot": "A"
+  },
+  "vmac": {
+    "constant_bits": "0000000000000000001a000000000000",
+    "constant_mask": "10180084010941ccd53ec2dfff0fd3ff",
+    "delta_from_empty": "48025200000000000000000000f02c00",
+    "sample_count": 23,
+    "samples": [
+      {
+        "args": "dm2, dm2, y0, y1,r1",
+        "bytes_hex": "a902520000000000005b012000f02c00",
+        "offset": 176,
+        "pkt_len": "L16",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "dm2, dm2, x0, x1,r1",
+        "bytes_hex": "2621400afa922e30289a3c0000000000",
+        "offset": 180,
+        "pkt_len": "L12",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "dm3, dm3, x8, x5,r1",
+        "bytes_hex": "09855b785044ac320a5b012000f02c00",
+        "offset": 192,
+        "pkt_len": "L16",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "dm0, dm2, x0, x6,r1",
+        "bytes_hex": "22c14008e6721001005b012000000000",
+        "offset": 224,
+        "pkt_len": "L8",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "dm1, dm3, x3, x8,r1",
+        "bytes_hex": "22016709e6721403005b012000000000",
+        "offset": 232,
+        "pkt_len": "L8",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "dm0, dm0, x7, x2,r1",
+        "bytes_hex": "08410e0800000000005b012000000000",
+        "offset": 240,
+        "pkt_len": "L4",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "dm1, dm1, x0, x6,r1",
+        "bytes_hex": "08c1200900000000005b012000000000",
+        "offset": 244,
+        "pkt_len": "L4",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "dm3, dm3, x0, x2,r1",
+        "bytes_hex": "09025b0000000000005b012000f02c00",
+        "offset": 160,
+        "pkt_len": "L16",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "dm2, dm2, x0, x2,r1",
+        "bytes_hex": "0902520000000000005b012000f02c00",
+        "offset": 176,
+        "pkt_len": "L16",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "dm4, dm4, x0, x2,r2",
+        "bytes_hex": "0902a40000000000005b012000f02c00",
+        "offset": 160,
+        "pkt_len": "L16",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "dm3, dm3, x0, x2,r2",
+        "bytes_hex": "09029b0000000000005b012000f02c00",
+        "offset": 176,
+        "pkt_len": "L16",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "dm3, dm0, x4, y1,r0",
+        "bytes_hex": "4942180000000000005b012000f02c00",
+        "offset": 96,
+        "pkt_len": "L16",
+        "source": "kernel_i8i4.o.asm"
+      },
+      {
+        "args": "dm2, dm3, x4, y1,r0",
+        "bytes_hex": "4942130000000000005b012000f02c00",
+        "offset": 128,
+        "pkt_len": "L16",
+        "source": "kernel_i8i4.o.asm"
+      },
+      {
+        "args": "dm3, dm2, x6, y0,r0",
+        "bytes_hex": "49601a0000000000005b012000f02c00",
+        "offset": 160,
+        "pkt_len": "L16",
+        "source": "kernel_i8i4.o.asm"
+      },
+      {
+        "args": "dm1, dm1, x0, x2,r1",
+        "bytes_hex": "0902490000000000005b012000f02c00",
+        "offset": 160,
+        "pkt_len": "L16",
+        "source": "kernel_mmul.o.asm"
+      },
+      {
+        "args": "dm3, dm3, x0, x2,r1",
+        "bytes_hex": "09025b0000000000005b012000f02c00",
+        "offset": 160,
+        "pkt_len": "L16",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "dm2, dm2, x0, x2,r1",
+        "bytes_hex": "0902520000000000005b012000f02c00",
+        "offset": 176,
+        "pkt_len": "L16",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "dm4, dm4, x0, x2,r2",
+        "bytes_hex": "0902a40000000000005b012000f02c00",
+        "offset": 128,
+        "pkt_len": "L16",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "dm3, dm3, x0, x2,r2",
+        "bytes_hex": "09029b0000000000005b012000f02c00",
+        "offset": 144,
+        "pkt_len": "L16",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "dm2, dm2, x0, x2,r2",
+        "bytes_hex": "0902920000000000005b012000f02c00",
+        "offset": 160,
+        "pkt_len": "L16",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "dm1, dm1, x0, x2,r2",
+        "bytes_hex": "0902890000000000005b012000f02c00",
+        "offset": 176,
+        "pkt_len": "L16",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "dm4, dm4, x0, x4,r1",
+        "bytes_hex": "0904640000000000005b012000f02c00",
+        "offset": 176,
+        "pkt_len": "L16",
+        "source": "kernel_wide.o.asm"
+      },
+      {
+        "args": "dm3, dm3, x2, x6,r1",
+        "bytes_hex": "09265b0000000000005b012000f02c00",
+        "offset": 192,
+        "pkt_len": "L16",
+        "source": "kernel_wide.o.asm"
+      }
+    ],
+    "slot": "V"
+  },
+  "vmac.f": {
+    "constant_bits": "0b02520000000000005b012000f02c00",
+    "constant_mask": "ffffffffffffffffffffffffffffffff",
+    "delta_from_empty": "ea025200000000000000000000f02c00",
+    "sample_count": 1,
+    "samples": [
+      {
+        "args": "dm2, dm2, x0, x2, r1",
+        "bytes_hex": "0b02520000000000005b012000f02c00",
+        "offset": 160,
+        "pkt_len": "L16",
+        "source": "kernel_bf16.o.asm"
+      }
+    ],
+    "slot": "V"
+  },
+  "vmov": {
+    "constant_bits": "20000000000000000000000000000000",
+    "constant_mask": "2084b2040008800400004213fe0fd3ff",
+    "delta_from_empty": "5b784900081718000247000000000000",
+    "sample_count": 13,
+    "samples": [
+      {
+        "args": "bmll0, x0",
+        "bytes_hex": "ba78490008171800021c012000000000",
+        "offset": 28,
+        "pkt_len": "L10",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "bmlh0, x0",
+        "bytes_hex": "ba78492008343e002400012000000000",
+        "offset": 38,
+        "pkt_len": "L10",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "cml2, cml0",
+        "bytes_hex": "e100007845000100005b012000f02c00",
+        "offset": 160,
+        "pkt_len": "L16",
+        "source": "bench_kernel.o.asm"
+      },
+      {
+        "args": "bmll1, x0",
+        "bytes_hex": "ba784980587008000208012000000000",
+        "offset": 74,
+        "pkt_len": "L10",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "bmlh1, x0",
+        "bytes_hex": "3a7949a004610060e104012000000000",
+        "offset": 84,
+        "pkt_len": "L10",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "cml2, cml1",
+        "bytes_hex": "3678450219140dc80360a10400000000",
+        "offset": 104,
+        "pkt_len": "L12",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "cml3, cml1",
+        "bytes_hex": "767845820915180b3150142000000000",
+        "offset": 116,
+        "pkt_len": "L12",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "x8, x3",
+        "bytes_hex": "e100007849137a100f5b01c801f02c00",
+        "offset": 128,
+        "pkt_len": "L16",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "x0, x7",
+        "bytes_hex": "2621400afa922e30289a3c0000000000",
+        "offset": 180,
+        "pkt_len": "L12",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "bmll0, x0",
+        "bytes_hex": "ba78490088171800021c012000000000",
+        "offset": 28,
+        "pkt_len": "L10",
+        "source": "kernel_bf16.o.asm"
+      },
+      {
+        "args": "bmlh0, x0",
+        "bytes_hex": "ba78492008343e002400012000000000",
+        "offset": 38,
+        "pkt_len": "L10",
+        "source": "kernel_bf16.o.asm"
+      },
+      {
+        "args": "cml2, cml0",
+        "bytes_hex": "e100007845000100005b012000f02c00",
+        "offset": 144,
+        "pkt_len": "L16",
+        "source": "kernel_bf16.o.asm"
+      },
+      {
+        "args": "wl6, wh4",
+        "bytes_hex": "f822481b00000000005b012000000000",
+        "offset": 50,
+        "pkt_len": "L4",
+        "source": "kernel_i8i4.o.asm"
+      }
+    ],
+    "slot": "S"
+  },
+  "vmov.d": {
+    "constant_bits": "e900000000000000005b012000f02c00",
+    "constant_mask": "ffffc5871a4651def9ffffffffffffff",
+    "delta_from_empty": "08001a00000000000000000000f02c00",
+    "sample_count": 10,
+    "samples": [
+      {
+        "args": "dm3, dm2",
+        "bytes_hex": "e9001a0000000000005b012000f02c00",
+        "offset": 128,
+        "pkt_len": "L16",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "dm4, dm0",
+        "bytes_hex": "e900200000000000005b012000f02c00",
+        "offset": 128,
+        "pkt_len": "L16",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "dm3, dm0",
+        "bytes_hex": "e900180000000000005b012000f02c00",
+        "offset": 144,
+        "pkt_len": "L16",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "dm3, dm2",
+        "bytes_hex": "e9001a0000000000005b012000f02c00",
+        "offset": 128,
+        "pkt_len": "L16",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "dm3, dm0",
+        "bytes_hex": "e900180840b80200005b012000f02c00",
+        "offset": 64,
+        "pkt_len": "L16",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "dm2, dm0",
+        "bytes_hex": "e900100000000000005b012000f02c00",
+        "offset": 80,
+        "pkt_len": "L16",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "dm4, dm0",
+        "bytes_hex": "e900200000000000005b012000f02c00",
+        "offset": 96,
+        "pkt_len": "L16",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "dm1, dm0",
+        "bytes_hex": "e900080000000000005b012000f02c00",
+        "offset": 112,
+        "pkt_len": "L16",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "dm4, dm0",
+        "bytes_hex": "e900200000000000005b012000f02c00",
+        "offset": 144,
+        "pkt_len": "L16",
+        "source": "kernel_wide.o.asm"
+      },
+      {
+        "args": "dm3, dm0",
+        "bytes_hex": "e9001878a501ac21065b012000f02c00",
+        "offset": 160,
+        "pkt_len": "L16",
+        "source": "kernel_wide.o.asm"
+      }
+    ],
+    "slot": "V"
+  },
+  "vmul": {
+    "constant_bits": "0900070000000000005b012000f02c00",
+    "constant_mask": "bf9da7f77f47fdffffffffffffffffff",
+    "delta_from_empty": "e8025700000000000000000000f02c00",
+    "sample_count": 4,
+    "samples": [
+      {
+        "args": "dm2, x0, x2,r1",
+        "bytes_hex": "0902570000000000005b012000f02c00",
+        "offset": 96,
+        "pkt_len": "L16",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "dm0, x6, y0,r0",
+        "bytes_hex": "4960070880b80200005b012000f02c00",
+        "offset": 64,
+        "pkt_len": "L16",
+        "source": "kernel_i8i4.o.asm"
+      },
+      {
+        "args": "dm1, x0, x2,r1",
+        "bytes_hex": "09024f0000000000005b012000f02c00",
+        "offset": 128,
+        "pkt_len": "L16",
+        "source": "kernel_mmul.o.asm"
+      },
+      {
+        "args": "dm2, x0, x2,r1",
+        "bytes_hex": "0902570000000000005b012000f02c00",
+        "offset": 96,
+        "pkt_len": "L16",
+        "source": "kernel_mmul2.o.asm"
+      }
+    ],
+    "slot": "V"
+  },
+  "vshuffle": {
+    "constant_bits": "7800221a00000000005b012000000000",
+    "constant_mask": "ffffffffffffffffffffffffffffffff",
+    "delta_from_empty": "9900221a000000000000000000000000",
+    "sample_count": 1,
+    "samples": [
+      {
+        "args": "x4, x4, x4, r0",
+        "bytes_hex": "7800221a00000000005b012000000000",
+        "offset": 46,
+        "pkt_len": "L4",
+        "source": "kernel_i8i4.o.asm"
+      }
+    ],
+    "slot": "A"
+  },
+  "vsrs.4x": {
+    "constant_bits": "1800040000000000005b012000000000",
+    "constant_mask": "bb008c344b93ffffffffffffffffffff",
+    "delta_from_empty": "f9066408000000000000000000000000",
+    "sample_count": 12,
+    "samples": [
+      {
+        "args": "wl0, cml0, s0, srssign1",
+        "bytes_hex": "1806640800000000005b012000000000",
+        "offset": 260,
+        "pkt_len": "L4",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "wl2, cml1, s0, srssign1",
+        "bytes_hex": "1886640900000000005b012000000000",
+        "offset": 264,
+        "pkt_len": "L4",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "x0, dm3, s0, srssign1",
+        "bytes_hex": "18a6650800000000005b012000000000",
+        "offset": 212,
+        "pkt_len": "L4",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "x2, dm2, s0, srssign1",
+        "bytes_hex": "5c7914c2a42c0000005b012000000000",
+        "offset": 216,
+        "pkt_len": "L6",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "x0, dm4, s0, srssign1",
+        "bytes_hex": "1826660800000000005b012000000000",
+        "offset": 212,
+        "pkt_len": "L4",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "x2, dm3, s0, srssign1",
+        "bytes_hex": "5c7914c2b42c0000005b012000000000",
+        "offset": 216,
+        "pkt_len": "L6",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "x0, dm3, s0, srssign1",
+        "bytes_hex": "18a6650800000000005b012000000000",
+        "offset": 212,
+        "pkt_len": "L4",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "x2, dm2, s0, srssign1",
+        "bytes_hex": "5c7914c2a42c0000005b012000000000",
+        "offset": 216,
+        "pkt_len": "L6",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "x0, dm4, s0, srssign1",
+        "bytes_hex": "1826660800000000005b012000000000",
+        "offset": 200,
+        "pkt_len": "L4",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "x2, dm3, s0, srssign1",
+        "bytes_hex": "18a6650900000000005b012000000000",
+        "offset": 204,
+        "pkt_len": "L4",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "x4, dm2, s0, srssign1",
+        "bytes_hex": "1826650a00000000005b012000000000",
+        "offset": 208,
+        "pkt_len": "L4",
+        "source": "kernel_quad.o.asm"
+      },
+      {
+        "args": "x6, dm1, s0, srssign1",
+        "bytes_hex": "5c7914c2946c0000005b012000000000",
+        "offset": 212,
+        "pkt_len": "L6",
+        "source": "kernel_quad.o.asm"
+      }
+    ],
+    "slot": "A"
+  },
+  "vst": {
+    "constant_bits": "00000008000000000013012000000000",
+    "constant_mask": "0644fa8d5afefbcef937fffdff0fd3ff",
+    "delta_from_empty": "00000078a501043106c8000200f02c00",
+    "sample_count": 7,
+    "samples": [
+      {
+        "args": "x6, [p2, dj0]",
+        "bytes_hex": "e1000078a50104310693012200f02c00",
+        "offset": 112,
+        "pkt_len": "L16",
+        "source": "aiec_kernel.o.asm"
+      },
+      {
+        "args": "x6, [p2, dj0]",
+        "bytes_hex": "1893010a00000000005b012000000000",
+        "offset": 196,
+        "pkt_len": "L4",
+        "source": "aiec_kernel.o.asm"
+      },
+      {
+        "args": "wl0, [p2, #0x0]",
+        "bytes_hex": "982a040a00000000005b012000000000",
+        "offset": 282,
+        "pkt_len": "L4",
+        "source": "gemv_kernel.o.asm"
+      },
+      {
+        "args": "x0, [p2, dj0]",
+        "bytes_hex": "1813000a00000000005b012000000000",
+        "offset": 238,
+        "pkt_len": "L4",
+        "source": "int8_kernel.o.asm"
+      },
+      {
+        "args": "x0, [p2, dj0]",
+        "bytes_hex": "1813000a00000000005b012000000000",
+        "offset": 238,
+        "pkt_len": "L4",
+        "source": "kernel_dual.o.asm"
+      },
+      {
+        "args": "x0, [p2, dj0]",
+        "bytes_hex": "1813000a00000000005b012000000000",
+        "offset": 238,
+        "pkt_len": "L4",
+        "source": "kernel_mmul2.o.asm"
+      },
+      {
+        "args": "x0, [p2, dj0]",
+        "bytes_hex": "1813000a00000000005b012000000000",
+        "offset": 238,
+        "pkt_len": "L4",
+        "source": "kernel_quad.o.asm"
+      }
+    ],
+    "slot": "S"
+  },
+  "vst.conv.bf16.fp32": {
+    "constant_bits": "1823010a00000000005b012000000000",
+    "constant_mask": "ffffffffffffffffffffffffffffffff",
+    "delta_from_empty": "f923010a000000000000000000000000",
+    "sample_count": 1,
+    "samples": [
+      {
+        "args": "cml2, [p2, dj0]",
+        "bytes_hex": "1823010a00000000005b012000000000",
+        "offset": 238,
+        "pkt_len": "L4",
+        "source": "kernel_bf16.o.asm"
+      }
+    ],
+    "slot": "A"
+  },
+  "vst.srs.2x": {
+    "constant_bits": "1824010a00000000005b012000000000",
+    "constant_mask": "ffffffffffffffffffffffffffffffff",
+    "delta_from_empty": "f924010a000000000000000000000000",
+    "sample_count": 1,
+    "samples": [
+      {
+        "args": "cml2, s0, srssign1, [p2, dj0]",
+        "bytes_hex": "1824010a00000000005b012000000000",
+        "offset": 238,
+        "pkt_len": "L4",
+        "source": "bench_kernel.o.asm"
+      }
+    ],
+    "slot": "A"
+  },
+  "vst.srs.4x": {
+    "constant_bits": "18010000000000000010012000000000",
+    "constant_mask": "9d7bf8f4ff7aea7cffb4ffffffffffff",
+    "delta_from_empty": "f985050a000000000000000000000000",
+    "sample_count": 4,
+    "samples": [
+      {
+        "args": "dm3, s0, srssign1, [p2, #0x0]",
+        "bytes_hex": "1885050a00000000005b012000000000",
+        "offset": 214,
+        "pkt_len": "L4",
+        "source": "kernel_i8i4.o.asm"
+      },
+      {
+        "args": "dm1, s0, srssign1, [p2, dj0]",
+        "bytes_hex": "1885000a00000000005b012000000000",
+        "offset": 222,
+        "pkt_len": "L4",
+        "source": "kernel_mmul.o.asm"
+      },
+      {
+        "args": "dm4, s0, srssign1, [p3, #0x0]",
+        "bytes_hex": "1805060b00000000005b012000000000",
+        "offset": 228,
+        "pkt_len": "L4",
+        "source": "kernel_wide.o.asm"
+      },
+      {
+        "args": "dm3, s0, srssign1, [p3, #0x40]",
+        "bytes_hex": "7a010600008515830010012000000000",
+        "offset": 232,
+        "pkt_len": "L10",
+        "source": "kernel_wide.o.asm"
+      }
+    ],
+    "slot": "A"
+  }
+}

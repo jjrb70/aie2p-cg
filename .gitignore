@@ -1,0 +1,5 @@
+target/
+reference/peano_bulk/
+reference/peano_asm/
+*.o
+*.asm

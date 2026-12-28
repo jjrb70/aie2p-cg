@@ -1,0 +1,332 @@
+{
+  "acq": {
+    "latency_median": 15,
+    "latency_min": 11,
+    "latency_p10": 11,
+    "samples": 6
+  },
+  "add": {
+    "latency_median": 3,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 863
+  },
+  "and": {
+    "latency_median": 2,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 137
+  },
+  "ashl": {
+    "latency_median": 1,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 48
+  },
+  "eq": {
+    "latency_median": 9,
+    "latency_min": 9,
+    "latency_p10": 9,
+    "samples": 1
+  },
+  "eqz": {
+    "latency_median": 2,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 32
+  },
+  "ge": {
+    "latency_median": 14,
+    "latency_min": 1,
+    "latency_p10": 14,
+    "samples": 516
+  },
+  "jnz": {
+    "latency_median": 13,
+    "latency_min": 3,
+    "latency_p10": 9,
+    "samples": 559
+  },
+  "jz": {
+    "latency_median": 8,
+    "latency_min": 6,
+    "latency_p10": 6,
+    "samples": 2
+  },
+  "lda": {
+    "latency_median": 7,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 2799
+  },
+  "lda.s16": {
+    "latency_median": 6,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 16
+  },
+  "lda.s8": {
+    "latency_median": 5,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 970
+  },
+  "lshl": {
+    "latency_median": 2,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 352
+  },
+  "lt": {
+    "latency_median": 2,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 74
+  },
+  "ltu": {
+    "latency_median": 1,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 167
+  },
+  "mac": {
+    "latency_median": 4,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 468
+  },
+  "mov": {
+    "latency_median": 3,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 3898
+  },
+  "mova": {
+    "latency_median": 2,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 1443
+  },
+  "movs": {
+    "latency_median": 15,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 1140
+  },
+  "movx": {
+    "latency_median": 6,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 150
+  },
+  "movxm": {
+    "latency_median": 5,
+    "latency_min": 2,
+    "latency_p10": 2,
+    "samples": 653
+  },
+  "mul": {
+    "latency_median": 4,
+    "latency_min": 3,
+    "latency_p10": 3,
+    "samples": 11
+  },
+  "ne": {
+    "latency_median": 19,
+    "latency_min": 7,
+    "latency_p10": 7,
+    "samples": 4
+  },
+  "nez": {
+    "latency_median": 1,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 32
+  },
+  "or": {
+    "latency_median": 1,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 650
+  },
+  "padda": {
+    "latency_median": 1,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 135
+  },
+  "paddb": {
+    "latency_median": 1,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 111
+  },
+  "padds": {
+    "latency_median": 1,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 4
+  },
+  "paddxm": {
+    "latency_median": 1,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 670
+  },
+  "rel": {
+    "latency_median": 7,
+    "latency_min": 3,
+    "latency_p10": 3,
+    "samples": 66
+  },
+  "sel.eqz": {
+    "latency_median": 1,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 21
+  },
+  "sel.nez": {
+    "latency_median": 1,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 171
+  },
+  "st": {
+    "latency_median": 1,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 978
+  },
+  "sub": {
+    "latency_median": 1,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 106
+  },
+  "vadd.f": {
+    "latency_median": 4,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 6
+  },
+  "vaddmac": {
+    "latency_median": 18,
+    "latency_min": 18,
+    "latency_p10": 18,
+    "samples": 4
+  },
+  "vbcst.16": {
+    "latency_median": 2,
+    "latency_min": 2,
+    "latency_p10": 2,
+    "samples": 10
+  },
+  "vbcst.32": {
+    "latency_median": 9,
+    "latency_min": 5,
+    "latency_p10": 5,
+    "samples": 30
+  },
+  "vconv.bf16.fp32": {
+    "latency_median": 2,
+    "latency_min": 2,
+    "latency_p10": 2,
+    "samples": 8
+  },
+  "vextbcst.128": {
+    "latency_median": 4,
+    "latency_min": 2,
+    "latency_p10": 2,
+    "samples": 32
+  },
+  "vextbcstshfl.64": {
+    "latency_median": 10,
+    "latency_min": 5,
+    "latency_p10": 5,
+    "samples": 21
+  },
+  "vextract.16": {
+    "latency_median": 2,
+    "latency_min": 2,
+    "latency_p10": 2,
+    "samples": 8
+  },
+  "vextract.32": {
+    "latency_median": 2,
+    "latency_min": 2,
+    "latency_p10": 2,
+    "samples": 1
+  },
+  "vinsert.32": {
+    "latency_median": 16,
+    "latency_min": 10,
+    "latency_p10": 10,
+    "samples": 4
+  },
+  "vlda": {
+    "latency_median": 11,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 133
+  },
+  "vldb": {
+    "latency_median": 7,
+    "latency_min": 1,
+    "latency_p10": 3,
+    "samples": 503
+  },
+  "vmac": {
+    "latency_median": 8,
+    "latency_min": 1,
+    "latency_p10": 2,
+    "samples": 320
+  },
+  "vmac.f": {
+    "latency_median": 8,
+    "latency_min": 2,
+    "latency_p10": 3,
+    "samples": 48
+  },
+  "vmov": {
+    "latency_median": 5,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 107
+  },
+  "vmul": {
+    "latency_median": 9,
+    "latency_min": 2,
+    "latency_p10": 2,
+    "samples": 22
+  },
+  "vmul.f": {
+    "latency_median": 15,
+    "latency_min": 15,
+    "latency_p10": 15,
+    "samples": 2
+  },
+  "vshuffle": {
+    "latency_median": 2,
+    "latency_min": 2,
+    "latency_p10": 2,
+    "samples": 156
+  },
+  "vst": {
+    "latency_median": 8,
+    "latency_min": 8,
+    "latency_p10": 8,
+    "samples": 4
+  },
+  "vst.128": {
+    "latency_median": 1,
+    "latency_min": 1,
+    "latency_p10": 1,
+    "samples": 32
+  },
+  "xor": {
+    "latency_median": 2,
+    "latency_min": 2,
+    "latency_p10": 2,
+    "samples": 38
+  }
+}

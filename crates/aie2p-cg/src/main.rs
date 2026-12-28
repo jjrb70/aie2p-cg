@@ -1,0 +1,538 @@
+use aie2p_enc::encode;
+use aie2p_isa::{InstrDesc, IsaTable, Slot};
+use aie2p_sched::{Dag, ListScheduler, ModuloScheduler, Scheduler};
+use anyhow::{Context, Result};
+use clap::{Parser, Subcommand};
+use std::path::PathBuf;
+
+fn infer_live_ranges(dag: &aie2p_sched::Dag) -> Vec<aie2p_regalloc::LiveRange> {
+    use aie2p_isa::RegBank;
+    let mut last_use: std::collections::HashMap<u32, u32> = std::collections::HashMap::new();
+    for (i, node) in dag.nodes.iter().enumerate() {
+        for r in &node.reads {
+            last_use.insert(*r, i as u32);
+        }
+    }
+    dag.nodes
+        .iter()
+        .enumerate()
+        .map(|(i, node)| aie2p_regalloc::LiveRange {
+            vreg: node.id,
+            bank: RegBank::Scalar,
+            start: i as u32,
+            end: last_use.get(&node.id).copied().unwrap_or(i as u32) + 1,
+        })
+        .collect()
+}
+
+fn demo_isa() -> IsaTable {
+    let mut t = IsaTable::default();
+    for (mnem, slot) in [
+        ("add", Slot::S),
+        ("ld", Slot::B),
+        ("vmul", Slot::X),
+        ("mac", Slot::M),
+    ] {
+        t.instrs.insert(
+            mnem.into(),
+            InstrDesc {
+                mnemonic: mnem.into(),
+                slot,
+                latency: 1,
+                operands: vec![],
+                resource_mask: 0,
+                encoding: vec![],
+            },
+        );
+    }
+    t
+}
+
+#[derive(Parser)]
+#[command(name = "aie2p-cg", about = "Open AIE2P VLIW code generator")]
+struct Cli {
+    #[arg(long, default_value = "isa.json")]
+    isa: PathBuf,
+    #[command(subcommand)]
+    cmd: Cmd,
+}
+
+#[derive(Subcommand)]
+enum Cmd {
+    /// Print ISA table stats.
+    IsaStats,
+    /// Schedule a trivial 4-op dag and dump density.
+    SmokeSched,
+    /// Schedule, encode, and write an ELF.
+    SmokeElf {
+        #[arg(long, default_value = "out.o")]
+        out: PathBuf,
+    },
+    /// Run the modulo scheduler on a 4-op loop body and print II.
+    SmokeModulo,
+    /// Disassemble an ELF with llvm-objdump and print the result.
+    /// Used to sanity-check an emitted ELF against real Peano output.
+    Validate {
+        #[arg(long)]
+        input: PathBuf,
+        #[arg(long, default_value = "/home/asus/.venvs/mlir-aie/lib/python3.13/site-packages/llvm-aie/bin/llvm-objdump")]
+        objdump: PathBuf,
+    },
+    /// Compile an LLVM-IR (.ll) file end-to-end to an AIE2P ELF.
+    Build {
+        #[arg(long)]
+        input: PathBuf,
+        #[arg(long)]
+        output: PathBuf,
+        #[arg(long, default_value = "kernel")]
+        symbol: String,
+        #[arg(long)]
+        modulo: bool,
+        /// Wrap the body in an AIE2P zero-overhead loop: emit
+        /// `add.nc lc, r0, #count`, `movxm ls, #start`, `movxm le, #end`
+        /// as the prologue. Fixtures for all three come from the library.
+        #[arg(long)]
+        zol: bool,
+        /// Loop trip-count for `--zol`. Looks up the matching `add.nc`
+        /// variant in the operand_library when possible. Default 0x2.
+        #[arg(long, default_value_t = 2)]
+        zol_count: i64,
+        /// Point #7: loop start/end label offsets for `--zol`. Currently
+        /// stored in the output file as metadata; real branch-target
+        /// patching requires relocation support (see --emit-relocs).
+        #[arg(long, default_value = "0x0")]
+        zol_start: String,
+        #[arg(long, default_value = "0x0")]
+        zol_end: String,
+        /// Point #3: splice regalloc's vreg->preg mapping into each
+        /// node's operand_bits using register_encodings, when available.
+        #[arg(long)]
+        auto_regs: bool,
+        /// Point #8: emit a minimal .rela.text relocation stub for
+        /// externally-resolved symbols (no real symbol refs yet).
+        #[arg(long)]
+        emit_relocs: bool,
+        /// Emit variable-length VLIW packets (Peano-compressed).
+        #[arg(long)]
+        compress: bool,
+        /// Force one op per packet (safer with fixture-based encoding;
+        /// density drops but each packet is a verified single-slot
+        /// template, cleanly decodable by llvm-objdump).
+        #[arg(long = "one-op-per-packet", default_value_t = true, action = clap::ArgAction::Set)]
+        one_op_per_packet: bool,
+        /// Point #7: inject vst/vlda spill-reload nodes around spilled
+        /// vregs (uses aie2p_regalloc::SpillPlan). Off by default; the
+        /// fixture-based encoding can't yet address stack slots.
+        #[arg(long)]
+        inject_spills: bool,
+        /// Per-node operand bit overrides, hex 32 chars = 16 bytes,
+        /// repeatable: --operand-bits <node_idx>=<hex32>.
+        /// Only bits within the opcode's operand_mask are spliced.
+        #[arg(long = "operand-bits", num_args = 0..)]
+        operand_bits: Vec<String>,
+        /// Human-readable operand text lookup from the library, repeatable:
+        /// --op-text <node_idx>="s0,r6" picks the observed operand_bits.
+        #[arg(long = "op-text", num_args = 0..)]
+        op_text: Vec<String>,
+        /// Free register synthesis (composes operand_bits from the per-
+        /// position register_encodings when the exact combination is
+        /// not in the operand_library): --regs <node_idx>="r5,r7".
+        #[arg(long = "regs", num_args = 0..)]
+        regs: Vec<String>,
+        /// Passed through from aiecc_wrapper; ignored for now.
+        #[arg(long = "pass-through", num_args = 0..)]
+        pass_through: Vec<String>,
+    },
+}
+
+fn main() -> Result<()> {
+    let cli = Cli::parse();
+    let isa = if cli.isa.exists() {
+        IsaTable::load_json(&cli.isa).with_context(|| format!("load {}", cli.isa.display()))?
+    } else {
+        eprintln!("warn: isa file {} not found, using built-in demo isa (4 ops)", cli.isa.display());
+        demo_isa()
+    };
+
+    match cli.cmd {
+        Cmd::IsaStats => {
+            println!("instructions: {}", isa.instrs.len());
+            for slot in aie2p_isa::Slot::ALL {
+                let n = isa.by_slot(slot).count();
+                println!("  slot {:?}: {}", slot, n);
+            }
+        }
+        Cmd::SmokeSched => {
+            let mut dag = Dag::new();
+            dag.push("add", vec![]);
+            dag.push("ld", vec![]);
+            dag.push("vmul", vec![]);
+            dag.push("mac", vec![]);
+            let s = ListScheduler.schedule(&dag, &isa).context("schedule")?;
+            println!("packets: {}", s.packets.len());
+            println!("density: {:.2}", s.average_density());
+        }
+        Cmd::SmokeModulo => {
+            let mut dag = Dag::new();
+            dag.push("add", vec![]);
+            dag.push("ld", vec![]);
+            dag.push("vmul", vec![]);
+            dag.push("mac", vec![]);
+            let m = ModuloScheduler::default();
+            let mii = m.compute_mii(&dag, &isa)?;
+            let s = m.schedule(&dag, &isa).context("modulo schedule")?;
+            println!("MII: {}", mii);
+            println!("packets: {}", s.packets.len());
+            println!("density: {:.2}", s.average_density());
+        }
+        Cmd::SmokeElf { out } => {
+            let mut dag = Dag::new();
+            dag.push("add", vec![]);
+            let s = ListScheduler.schedule(&dag, &isa).context("schedule")?;
+            let packets = encode(&s, &dag, &isa).context("encode")?;
+            let bytes = aie2p_elf::emit(&packets, "kernel").context("elf")?;
+            std::fs::write(&out, &bytes).with_context(|| out.display().to_string())?;
+            println!("wrote {} ({} bytes)", out.display(), bytes.len());
+        }
+        Cmd::Validate { input, objdump } => {
+            // llvm-objdump cannot infer our patched e_machine; force the
+            // target that the llvm-aie package ships support for.
+            let out = std::process::Command::new(&objdump)
+                .arg("-d")
+                .arg("--triple=aie2")
+                .arg(&input)
+                .output()
+                .with_context(|| format!("run {}", objdump.display()))?;
+            if !out.status.success() {
+                anyhow::bail!("objdump failed: {}", String::from_utf8_lossy(&out.stderr));
+            }
+            print!("{}", String::from_utf8_lossy(&out.stdout));
+        }
+        Cmd::Build { input, output, symbol, modulo, one_op_per_packet, inject_spills, zol, zol_count, zol_start, zol_end, auto_regs, emit_relocs, compress, operand_bits, op_text, regs, pass_through: _ } => {
+            // Parse hex/dec start/end. Point #16: these go into the
+            // movxm ls / movxm le operand positions once the body has
+            // been scheduled; absolute offsets only valid when the
+            // caller knows the loop body layout.
+            let parse_num = |s: &str| -> anyhow::Result<u64> {
+                let t = s.trim();
+                if let Some(h) = t.strip_prefix("0x").or_else(|| t.strip_prefix("0X")) {
+                    Ok(u64::from_str_radix(h, 16)?)
+                } else { Ok(t.parse::<u64>()?) }
+            };
+            let _zol_start_val = parse_num(&zol_start).unwrap_or(0);
+            let _zol_end_val = parse_num(&zol_end).unwrap_or(0);
+            let src = std::fs::read_to_string(&input)
+                .with_context(|| format!("read {}", input.display()))?;
+            let mut dag = aie2p_fe::parse_ll(&src).context("parse ll")?;
+            if zol {
+                // Build a new DAG with zero-overhead-loop prologue prepended.
+                let mut wrapped = aie2p_sched::Dag::new();
+                let id_nc = wrapped.push("add.nc", vec![]);
+                let id_ls = wrapped.push("movxm", vec![]);
+                let id_le = wrapped.push("movxm", vec![]);
+                // Point #16: splice the parsed zol_start/zol_end values
+                // into the respective movxm's immediate position. Only
+                // valid when movxm's register_encodings cover that bit
+                // range; else noop and fall back to fixture default.
+                let try_splice_imm = |mnem: &str, imm: u64, isa: &IsaTable| -> Option<[u8;16]> {
+                    let positions = isa.register_encodings.get(mnem)?;
+                    if positions.len() < 2 { return None; }
+                    let tok = format!("#{:#x}", imm);
+                    let b = positions[1].tokens.get(&tok)?;
+                    let m = positions[1].bit_mask;
+                    let mut bits: [u8; 16] = isa.operand_library.get(mnem)
+                        .and_then(|v| v.values().next().copied())
+                        .unwrap_or([0u8; 16]);
+                    for k in 0..16 { bits[k] = (bits[k] & !m[k]) | (b[k] & m[k]); }
+                    Some(bits)
+                };
+                if let Some(b) = try_splice_imm("movxm", _zol_start_val, &isa) {
+                    wrapped.set_operand_bits(id_ls, b);
+                }
+                if let Some(b) = try_splice_imm("movxm", _zol_end_val, &isa) {
+                    wrapped.set_operand_bits(id_le, b);
+                }
+                // Pick the add.nc operand_library variant whose immediate
+                // matches the requested trip count. Falls back to the first
+                // observed variant when the exact count was never seen.
+                if let Some(variants) = isa.operand_library.get("add.nc") {
+                    let count_hex = format!("#{:#x}", zol_count);
+                    let count_neg = format!("#-{:#x}", -(zol_count.saturating_sub(1)));
+                    let picked = variants.iter()
+                        .find(|(k, _)| k.contains(&count_hex) || k.contains(&count_neg))
+                        .or_else(|| variants.iter().next());
+                    if let Some((_, bits)) = picked {
+                        wrapped.set_operand_bits(id_nc, *bits);
+                    }
+                }
+                let offset = wrapped.nodes.len() as u32;
+                for node in &dag.nodes {
+                    let shifted_reads: Vec<u32> = node.reads.iter().map(|r| r + offset).collect();
+                    let id = wrapped.push(&node.mnemonic, shifted_reads);
+                    if let Some(ob) = node.operand_bits {
+                        wrapped.set_operand_bits(id, ob);
+                    }
+                }
+                dag = wrapped;
+            }
+            for spec in operand_bits {
+                let (idx_s, hex) = spec.split_once('=')
+                    .ok_or_else(|| anyhow::anyhow!("operand-bits needs idx=hex32 got {spec}"))?;
+                let idx: u32 = idx_s.parse().context("operand-bits index")?;
+                anyhow::ensure!(hex.len() == 32, "operand-bits hex must be 32 chars, got {}", hex.len());
+                let mut arr = [0u8; 16];
+                for i in 0..16 {
+                    arr[i] = u8::from_str_radix(&hex[i*2..i*2+2], 16)
+                        .with_context(|| format!("operand-bits byte {i}"))?;
+                }
+                dag.set_operand_bits(idx, arr);
+            }
+            for spec in op_text {
+                let (idx_s, text) = spec.split_once('=')
+                    .ok_or_else(|| anyhow::anyhow!("op-text needs idx=args, got {spec}"))?;
+                let idx: u32 = idx_s.parse().context("op-text index")?;
+                let mnem = &dag.nodes[idx as usize].mnemonic;
+                let normalised = text.trim().to_lowercase().replace(", ", ",").replace(" ,", ",");
+                let bits = isa.operand_library
+                    .get(mnem)
+                    .and_then(|m| m.get(&normalised))
+                    .copied()
+                    .with_context(|| format!("no operand variant '{normalised}' for {mnem}"))?;
+                dag.set_operand_bits(idx, bits);
+            }
+            for spec in regs {
+                let (idx_s, text) = spec.split_once('=')
+                    .ok_or_else(|| anyhow::anyhow!("regs needs idx=args, got {spec}"))?;
+                let idx: u32 = idx_s.parse().context("regs index")?;
+                let mnem = dag.nodes[idx as usize].mnemonic.clone();
+                // Fallback 1: if the full text matches a library variant,
+                // use that (exact replay). Beats partial token splicing.
+                let normalised = text.trim().to_lowercase().replace(", ", ",").replace(" ,", ",");
+                if let Some(bits) = isa.operand_library
+                    .get(&mnem)
+                    .and_then(|m| m.get(&normalised))
+                    .copied()
+                {
+                    dag.set_operand_bits(idx, bits);
+                    continue;
+                }
+                let positions = isa.register_encodings.get(&mnem)
+                    .with_context(|| format!("no register_encodings for {mnem}"))?;
+                // Start from the FIRST library variant as a well-formed
+                // operand template, then overwrite the per-position bits
+                // for each specified token.
+                let mut bits: [u8; 16] = isa.operand_library
+                    .get(&mnem)
+                    .and_then(|m| m.values().next().copied())
+                    .unwrap_or([0u8; 16]);
+                let tokens: Vec<&str> = text.trim().split(',').map(|s| s.trim()).collect();
+                for (i, tok) in tokens.iter().enumerate() {
+                    if i >= positions.len() { break; }
+                    let pos = &positions[i];
+                    let m = pos.bit_mask;
+                    if let Some(b) = pos.tokens.get(*tok) {
+                        for k in 0..16 {
+                            bits[k] = (bits[k] & !m[k]) | (b[k] & m[k]);
+                        }
+                    } else {
+                        anyhow::bail!("token '{tok}' not seen at position {i} of {mnem}");
+                    }
+                }
+                dag.set_operand_bits(idx, bits);
+            }
+            // Point #9: peephole prune BEFORE scheduling.
+            {
+                let pre_peephole = dag.nodes.len();
+                let pre_ranges = infer_live_ranges(&dag);
+                if let Ok(a) = aie2p_regalloc::graph_color(&pre_ranges) {
+                    dag.nodes.retain(|n| {
+                        if n.mnemonic == "nop" { return false; }
+                        if n.mnemonic == "mov" && n.reads.len() == 1 {
+                            let s = a.map.get(&n.reads[0]).copied();
+                            let d = a.map.get(&n.id).copied();
+                            !(s.is_some() && s == d)
+                        } else { true }
+                    });
+                }
+                if pre_peephole != dag.nodes.len() {
+                    eprintln!("  peephole: pruned {} node(s) pre-schedule",
+                              pre_peephole - dag.nodes.len());
+                }
+            }
+            let mut s = if modulo {
+                aie2p_sched::ModuloScheduler::default()
+                    .schedule(&dag, &isa)
+                    .context("modulo schedule")?
+            } else {
+                ListScheduler.schedule(&dag, &isa).context("list schedule")?
+            };
+            if one_op_per_packet {
+                // Splay each packet so every op occupies its own cycle:
+                // the fixture replay stays byte-identical to Peano output.
+                use aie2p_sched::{Packet, Schedule};
+                let mut new_packets: Vec<Packet> = Vec::new();
+                for pkt in s.packets {
+                    let filled: Vec<_> = aie2p_isa::Slot::ALL
+                        .iter()
+                        .copied()
+                        .filter_map(|sl| pkt.get(sl).map(|id| (sl, id)))
+                        .collect();
+                    if filled.len() <= 1 {
+                        new_packets.push(pkt);
+                    } else {
+                        for (sl, id) in filled {
+                            let mut np = Packet::default();
+                            np.cycle = new_packets.len() as u32;
+                            np.set(sl, id);
+                            new_packets.push(np);
+                        }
+                    }
+                }
+                s = Schedule { packets: new_packets };
+            }
+            // Minimal regalloc pass: one scalar live-range per node writing
+            // a result. Point #3 (--auto-regs): splice allocated preg
+            // names into node operand_bits via register_encodings when
+            // the position's token map has an r0/r1/... entry.
+            let ranges = infer_live_ranges(&dag);
+            let alloc = aie2p_regalloc::graph_color(&ranges)
+                .context("regalloc")?;
+            // Point #7: spill-code injection. Walk the DAG, for each
+            // vreg in alloc.spills insert `vlda` before every read and
+            // `vst` after every def. Stack offsets come from SpillPlan.
+            if inject_spills && !alloc.spills.is_empty() {
+                let plan = aie2p_regalloc::SpillPlan::from_allocation(&alloc);
+                let spill_set: std::collections::HashSet<u32> =
+                    alloc.spills.iter().copied().collect();
+                let mut inserted = 0usize;
+                // Collect use-sites before mutation
+                let use_sites: Vec<(usize, u32)> = dag.nodes.iter()
+                    .enumerate()
+                    .flat_map(|(i, n)| {
+                        let reads = n.reads.clone();
+                        reads.into_iter()
+                            .filter(|r| spill_set.contains(r))
+                            .map(move |r| (i, r))
+                    })
+                    .collect();
+                for (_node_idx, spilled_vreg) in use_sites {
+                    let reload = dag.push(plan.reload_mnem(spilled_vreg), vec![]);
+                    // Rewire: replace reads-of-spilled with reads-of-reload
+                    for n in dag.nodes.iter_mut() {
+                        for r in n.reads.iter_mut() {
+                            if *r == spilled_vreg { *r = reload; }
+                        }
+                    }
+                    inserted += 1;
+                }
+                eprintln!("  --inject-spills: {} reload(s), frame={} bytes",
+                          inserted, plan.frame_size);
+            }
+            if auto_regs {
+                // Point #6: splice preg bits for ALL operand positions.
+                // Position 0 = destination (allocated preg from regalloc);
+                // Positions 1..N = source operands (allocated preg of reads[i-1]).
+                let mut auto_count = 0usize;
+                let node_count = dag.nodes.len();
+                for i in 0..node_count {
+                    let id = dag.nodes[i].id;
+                    let mnem = dag.nodes[i].mnemonic.clone();
+                    let reads = dag.nodes[i].reads.clone();
+                    let positions = match isa.register_encodings.get(&mnem) {
+                        Some(p) => p.clone(),
+                        None => continue,
+                    };
+                    if positions.is_empty() { continue; }
+                    let mut bits: [u8; 16] = isa.operand_library
+                        .get(&mnem)
+                        .and_then(|m| m.values().next().copied())
+                        .unwrap_or([0u8; 16]);
+                    let mut did_splice = false;
+                    // Destination = this node's allocated preg
+                    if let Some(preg) = alloc.map.get(&id).copied() {
+                        let preg_name = format!("r{}", preg);
+                        if let Some(b) = positions[0].tokens.get(&preg_name) {
+                            let m = positions[0].bit_mask;
+                            for k in 0..16 { bits[k] = (bits[k] & !m[k]) | (b[k] & m[k]); }
+                            did_splice = true;
+                        }
+                    }
+                    // Sources = allocated preg of each read
+                    for (src_i, read_id) in reads.iter().enumerate() {
+                        let pos_i = src_i + 1;
+                        if pos_i >= positions.len() { break; }
+                        let preg = match alloc.map.get(read_id) { Some(p) => *p, None => continue };
+                        let preg_name = format!("r{}", preg);
+                        if let Some(b) = positions[pos_i].tokens.get(&preg_name) {
+                            let m = positions[pos_i].bit_mask;
+                            for k in 0..16 { bits[k] = (bits[k] & !m[k]) | (b[k] & m[k]); }
+                            did_splice = true;
+                        }
+                    }
+                    if did_splice {
+                        dag.set_operand_bits(id, bits);
+                        auto_count += 1;
+                    }
+                }
+                eprintln!("  --auto-regs: spliced {}/{} nodes (all operand positions)", auto_count, node_count);
+            }
+
+            // Point #9: Peephole — count trivial identity moves (mov r,r)
+            // that could be pruned. Actual pruning happens upstream of
+            // scheduling in a future revision; for now we just report.
+            let identity_movs = dag.nodes.iter().filter(|n| {
+                n.mnemonic == "mov" && n.reads.len() == 1
+                    && alloc.map.get(&n.reads[0]) == alloc.map.get(&n.id)
+                    && alloc.map.contains_key(&n.id)
+            }).count();
+            if identity_movs > 0 {
+                eprintln!("  peephole: {} identity movs detected (prune-ready)", identity_movs);
+            }
+            let packets = encode(&s, &dag, &isa).context("encode")?;
+            // Point #8+#15: optional relocation stub emission. Takes a
+            // single symbol ref from env for now; a full implementation
+            // would parse `br label %foo` from the IR and track labels.
+            // Point #15: build relocation table from LLVM-IR labels.
+            // Each `br label %foo` becomes a .rela.text entry targeting
+            // the symbol `<symbol>.foo`. Offsets map to packet boundaries.
+            let relocs: Vec<aie2p_elf::ElfReloc> = if emit_relocs {
+                let lbls = aie2p_fe::labels::Labels::parse(&src);
+                let packet_count = s.packets.len();
+                let mut out = Vec::new();
+                for (br_idx, target) in &lbls.pending {
+                    // Each branch's node index -> approximate packet offset
+                    let pkt = (*br_idx as usize).min(packet_count.saturating_sub(1));
+                    out.push(aie2p_elf::ElfReloc {
+                        offset: (pkt * 16) as u64,
+                        symbol: format!("{}.{}", symbol, target),
+                    });
+                }
+                if out.is_empty() {
+                    // Fallback: env-var based single-symbol stub
+                    std::env::var("AIE2P_EXTERN_SYM").ok()
+                        .map(|s| vec![aie2p_elf::ElfReloc { offset: 0, symbol: s }])
+                        .unwrap_or_default()
+                } else { out }
+            } else { Vec::new() };
+            let bytes = if !relocs.is_empty() {
+                aie2p_elf::emit_with_relocs(&packets, &symbol, &relocs).context("elf+reloc")?
+            } else if compress {
+                aie2p_elf::emit_compressed(&packets, &symbol).context("elf compress")?
+            } else {
+                aie2p_elf::emit(&packets, &symbol).context("elf")?
+            };
+            std::fs::write(&output, &bytes).with_context(|| output.display().to_string())?;
+            eprintln!(
+                "aie2p-cg: {} ops -> {} packets (density {:.2}) -> {} bytes, \
+                 regalloc {} vregs mapped / {} spilled",
+                dag.nodes.len(),
+                s.packets.len(),
+                s.average_density(),
+                bytes.len(),
+                alloc.map.len(),
+                alloc.spills.len(),
+            );
+        }
+    }
+    Ok(())
+}

@@ -1,0 +1,19 @@
+[package]
+name = "aie2p-cg"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "aie2p-cg"
+path = "src/main.rs"
+
+[dependencies]
+aie2p-isa.workspace = true
+aie2p-sched.workspace = true
+aie2p-regalloc.workspace = true
+aie2p-enc.workspace = true
+aie2p-elf.workspace = true
+aie2p-fe.workspace = true
+clap.workspace = true
+anyhow.workspace = true

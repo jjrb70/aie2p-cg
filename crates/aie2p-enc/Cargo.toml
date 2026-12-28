@@ -1,0 +1,11 @@
+[package]
+name = "aie2p-enc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+aie2p-isa.workspace = true
+aie2p-sched.workspace = true
+bitvec.workspace = true
+thiserror.workspace = true

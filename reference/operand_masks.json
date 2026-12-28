@@ -1,0 +1,587 @@
+{
+  "acq": {
+    "constant_mask": "0007180012e8080bc004d2dfff0fd3ff",
+    "first_operand_sample": "b678a5014010312000f02c0000000000",
+    "num_samples": 2284,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "fff8e7ffed17f7f43ffb2d2000f02c00",
+    "operand_popcount": 74,
+    "slot": "S"
+  },
+  "add": {
+    "constant_mask": "0000000000000000000000005009c2df",
+    "first_operand_sample": "3a79d08684a933608113012000000000",
+    "num_samples": 2238,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "ffffffffffffffffffffffffaff63d20",
+    "operand_popcount": 114,
+    "slot": "B"
+  },
+  "add.nc": {
+    "constant_mask": "0000000a0000000000000000ff0fc2ff",
+    "first_operand_sample": "98ff701500000000005b012000000000",
+    "num_samples": 105,
+    "opcode_bits": "00000008000000000000000000000000",
+    "operand_mask": "fffffff5ffffffffffffffff00f03d00",
+    "operand_popcount": 103,
+    "slot": "A"
+  },
+  "and": {
+    "constant_mask": "0082400610045b0222a31000ff0fd3ff",
+    "first_operand_sample": "5c4928b0aaf900000058012000000000",
+    "num_samples": 153,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "ff7dbff9effba4fddd5cefff00f02c00",
+    "operand_popcount": 83,
+    "slot": "B"
+  },
+  "ashl": {
+    "constant_mask": "dda997a60bffffff1ea5ffffffffffff",
+    "first_operand_sample": "22506048f4000000e100000000000000",
+    "num_samples": 48,
+    "opcode_bits": "59280000000000000000000000000000",
+    "operand_mask": "22566859f4000000e15a000000000000",
+    "operand_popcount": 26,
+    "slot": "B"
+  },
+  "eq": {
+    "constant_mask": "84801012428c400da5e4ffffff0fd3ff",
+    "first_operand_sample": "3a780980bc722bd05a00000000000000",
+    "num_samples": 37,
+    "opcode_bits": "00000010000000000000000000000000",
+    "operand_mask": "7b7fefedbd73bff25a1b000000f02c00",
+    "operand_popcount": 64,
+    "slot": "B"
+  },
+  "eqz": {
+    "constant_mask": "ffffbdffffffffffffffffffffffffff",
+    "first_operand_sample": "00000000000000000000000000000000",
+    "num_samples": 32,
+    "opcode_bits": "f9d00811000000000000000000000000",
+    "operand_mask": "00004200000000000000000000000000",
+    "operand_popcount": 2,
+    "slot": "A"
+  },
+  "event": {
+    "constant_mask": "008700000000200000200000ff0f5007",
+    "first_operand_sample": "765800080380809dcb079d0300000000",
+    "num_samples": 180,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "ff78ffffffffdfffffdfffff00f0aff8",
+    "operand_popcount": 105,
+    "slot": "S"
+  },
+  "ge": {
+    "constant_mask": "4905211c90fffd4f7d5dffffffffffff",
+    "first_operand_sample": "90084001000000000002000000000000",
+    "num_samples": 1018,
+    "opcode_bits": "49010010000000000000000000000000",
+    "operand_mask": "b6fadee36f0002b082a2000000000000",
+    "operand_popcount": 37,
+    "slot": "A"
+  },
+  "j": {
+    "constant_mask": "009fd4dffbffff0fd304d20fd30fd3ff",
+    "first_operand_sample": "8400000000000000005b012000000000",
+    "num_samples": 1141,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "ff602b20040000f02cfb2df02cf02c00",
+    "operand_popcount": 48,
+    "slot": "A"
+  },
+  "jl": {
+    "constant_mask": "00beffbfffff7f0200021c00ff0fd3ff",
+    "first_operand_sample": "76400000000080d5dd05a2ff00000000",
+    "num_samples": 1252,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "ff410040000080fdfffde3ff00f02c00",
+    "operand_popcount": 54,
+    "slot": "S"
+  },
+  "jnz": {
+    "constant_mask": "009e948ff307c12f0100fe2fd30fd3ff",
+    "first_operand_sample": "3a610010000032d090e0010000000000",
+    "num_samples": 1647,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "ff616b700cf83ed0feff01d02cf02c00",
+    "operand_popcount": 63,
+    "slot": "B"
+  },
+  "jz": {
+    "constant_mask": "c19effffff47ff0fd304d2dfffffffff",
+    "first_operand_sample": "0401000000b80000005b012000000000",
+    "num_samples": 563,
+    "opcode_bits": "41000000000000000000000000000000",
+    "operand_mask": "3e61000000b800f02cfb2d2000000000",
+    "operand_popcount": 31,
+    "slot": "A"
+  },
+  "lda": {
+    "constant_mask": "00000000000000000000002051004005",
+    "first_operand_sample": "2c00202473f90000005b010000000000",
+    "num_samples": 3614,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "ffffffffffffffffffffffdfaeffbffa",
+    "operand_popcount": 121,
+    "slot": "A"
+  },
+  "lda.s16": {
+    "constant_mask": "010000000000c0a4808490dfffffffff",
+    "first_operand_sample": "2c01fa5c6a000000005b012000000000",
+    "num_samples": 16,
+    "opcode_bits": "01000000000000000000000000000000",
+    "operand_mask": "feffffffffff3f5b7f7b6f2000000000",
+    "operand_popcount": 78,
+    "slot": "A"
+  },
+  "lda.s8": {
+    "constant_mask": "0000000000004080808082c7ffafa3df",
+    "first_operand_sample": "0c16665058000000005b012000000000",
+    "num_samples": 978,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "ffffffffffffbf7f7f7f7d3800505c20",
+    "operand_popcount": 92,
+    "slot": "A"
+  },
+  "lshl": {
+    "constant_mask": "00000000000000000000000064094105",
+    "first_operand_sample": "2c5be6f32c000000005b012000000000",
+    "num_samples": 421,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "ffffffffffffffffffffffff9bf6befa",
+    "operand_popcount": 119,
+    "slot": "B"
+  },
+  "lt": {
+    "constant_mask": "01040000aa04c09f6e54d2dfffffffff",
+    "first_operand_sample": "980a761200000000000b012000000000",
+    "num_samples": 112,
+    "opcode_bits": "01000000000000000000000000000000",
+    "operand_mask": "fefbffff55fb3f6091ab2d2000000000",
+    "operand_popcount": 62,
+    "slot": "A"
+  },
+  "ltu": {
+    "constant_mask": "01020000000050045100d2dfffffffff",
+    "first_operand_sample": "986c321400000000005b012000000000",
+    "num_samples": 180,
+    "opcode_bits": "01000000000000000000000000000000",
+    "operand_mask": "fefdffffffffaffbaeff2d2000000000",
+    "operand_popcount": 77,
+    "slot": "A"
+  },
+  "mac": {
+    "constant_mask": "00000000000040800000ffffffafa3df",
+    "first_operand_sample": "e4413bc4549d0000005b000000000000",
+    "num_samples": 477,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "ffffffffffffbf7fffff000000505c20",
+    "operand_popcount": 85,
+    "slot": "A"
+  },
+  "mov": {
+    "constant_mask": "00000000000000000000000000000094",
+    "first_operand_sample": "e100005800080811005b01200000a203",
+    "num_samples": 6893,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "ffffffffffffffffffffffffffffff6b",
+    "operand_popcount": 125,
+    "slot": "M"
+  },
+  "mova": {
+    "constant_mask": "00000000000000000000000010500000",
+    "first_operand_sample": "e100005800080811005b01200000a203",
+    "num_samples": 2689,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "ffffffffffffffffffffffffefafffff",
+    "operand_popcount": 125,
+    "slot": "A"
+  },
+  "movs": {
+    "constant_mask": "00000000000000000000000000004196",
+    "first_operand_sample": "3a79d08684a933608113012000000000",
+    "num_samples": 4068,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "ffffffffffffffffffffffffffffbe69",
+    "operand_popcount": 122,
+    "slot": "A"
+  },
+  "movx": {
+    "constant_mask": "00000000000000000000000018401814",
+    "first_operand_sample": "e100005800080811005b01200000a203",
+    "num_samples": 307,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "ffffffffffffffffffffffffe7bfe7eb",
+    "operand_popcount": 121,
+    "slot": "X"
+  },
+  "movxm": {
+    "constant_mask": "000000000000000000000000f00fd2ff",
+    "first_operand_sample": "4400e00100000000005b012000000000",
+    "num_samples": 4162,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "ffffffffffffffffffffffff0ff02d00",
+    "operand_popcount": 108,
+    "slot": "A"
+  },
+  "mul": {
+    "constant_mask": "0301101880d6ffffffffffffffffffff",
+    "first_operand_sample": "2cde88407c2000000000000000000000",
+    "num_samples": 11,
+    "opcode_bits": "01011010000000000000000000000000",
+    "operand_mask": "fcfeefe77f2900000000000000000000",
+    "operand_popcount": 36,
+    "slot": "B"
+  },
+  "ne": {
+    "constant_mask": "410600081302d1dfff54d2dfffffffff",
+    "first_operand_sample": "b678a501c47d002000a02c0000000000",
+    "num_samples": 61,
+    "opcode_bits": "41000000000000000000000000000000",
+    "operand_mask": "bef9fff7ecfd2e2000ab2d2000000000",
+    "operand_popcount": 54,
+    "slot": "S"
+  },
+  "nez": {
+    "constant_mask": "ffffffffffffffffffffffffffffffff",
+    "first_operand_sample": "00000000000000000000000000000000",
+    "num_samples": 32,
+    "opcode_bits": "f9f04a11000000000000000000000000",
+    "operand_mask": "00000000000000000000000000000000",
+    "operand_popcount": 0,
+    "slot": "A"
+  },
+  "nop": {
+    "constant_mask": "ffffffffffffffffffffffffffffffff",
+    "first_operand_sample": "00000000000000000000000000000000",
+    "num_samples": 19179,
+    "opcode_bits": "e1000000000000000000000000000000",
+    "operand_mask": "00000000000000000000000000000000",
+    "operand_popcount": 0,
+    "slot": "A"
+  },
+  "or": {
+    "constant_mask": "0100000000000000000000006490ffff",
+    "first_operand_sample": "7678604b2f9d358b8cb6960300000000",
+    "num_samples": 1289,
+    "opcode_bits": "01000000000000000000000000000000",
+    "operand_mask": "feffffffffffffffffffffff9b6f0000",
+    "operand_popcount": 106,
+    "slot": "S"
+  },
+  "padda": {
+    "constant_mask": "00000000f000000000007212ff0f7396",
+    "first_operand_sample": "ba729086008b88f70c05012000000000",
+    "num_samples": 165,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "ffffffff0fffffffffff8ded00f08c69",
+    "operand_popcount": 97,
+    "slot": "A"
+  },
+  "paddb": {
+    "constant_mask": "03200600100000022000600e10d0ffff",
+    "first_operand_sample": "f4506068030b792157fe0c0100000000",
+    "num_samples": 169,
+    "opcode_bits": "03200000000000000000000000000000",
+    "operand_mask": "fcdff9ffeffffffddfff9ff1ef2f0000",
+    "operand_popcount": 95,
+    "slot": "B"
+  },
+  "padds": {
+    "constant_mask": "0110430010004090c7d425bcffffffff",
+    "first_operand_sample": "f6609037025b2c6e3820da4300000000",
+    "num_samples": 4,
+    "opcode_bits": "01104000000000000000000000000000",
+    "operand_mask": "feefbcffefffbf6f382bda4300000000",
+    "operand_popcount": 70,
+    "slot": "S"
+  },
+  "paddxm": {
+    "constant_mask": "008ed48f0100c0090000d00fd20fd2ff",
+    "first_operand_sample": "ba7000000002000013c0012000000000",
+    "num_samples": 738,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "ff712b70feff3ff6ffff2ff02df02d00",
+    "operand_popcount": 83,
+    "slot": "B"
+  },
+  "rel": {
+    "constant_mask": "00071a0012fa8ddacd54d2dfff0fd3ff",
+    "first_operand_sample": "1818001600000000000b012000000000",
+    "num_samples": 2284,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "fff8e5ffed05722532ab2d2000f02c00",
+    "operand_popcount": 61,
+    "slot": "A"
+  },
+  "ret": {
+    "constant_mask": "8bff870f41a0ffffffffffffffffffff",
+    "first_operand_sample": "10002810000000000000000000000000",
+    "num_samples": 167,
+    "opcode_bits": "89000000000000000000000000000000",
+    "operand_mask": "740078f0be5f00000000000000000000",
+    "operand_popcount": 24,
+    "slot": "A"
+  },
+  "sel.eqz": {
+    "constant_mask": "ff8f3dffffffffffffffffffffffffff",
+    "first_operand_sample": "00304000000000000000000000000000",
+    "num_samples": 21,
+    "opcode_bits": "f9022010000000000000000000000000",
+    "operand_mask": "0070c200000000000000000000000000",
+    "operand_popcount": 6,
+    "slot": "A"
+  },
+  "sel.nez": {
+    "constant_mask": "81000008000030984ea0ffffffffffff",
+    "first_operand_sample": "2c34010001080000005b000000000000",
+    "num_samples": 230,
+    "opcode_bits": "81000000000000000000000000000000",
+    "operand_mask": "7efffff7ffffcf67b15f000000000000",
+    "operand_popcount": 66,
+    "slot": "B"
+  },
+  "st": {
+    "constant_mask": "000000000000000000000000f60fd3ff",
+    "first_operand_sample": "767860c96b408115c187004000000000",
+    "num_samples": 8020,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "ffffffffffffffffffffffff09f02c00",
+    "operand_popcount": 105,
+    "slot": "B"
+  },
+  "st.s16": {
+    "constant_mask": "ffffffffffffffffffffffffffffffff",
+    "first_operand_sample": "00000000000000000000000000000000",
+    "num_samples": 1,
+    "opcode_bits": "00000000000000000000000000e09223",
+    "operand_mask": "00000000000000000000000000000000",
+    "operand_popcount": 0,
+    "slot": "A"
+  },
+  "st.s8": {
+    "constant_mask": "ffffff875afec7effdffffffffff63fc",
+    "first_operand_sample": "00000000000000000000000000009003",
+    "num_samples": 30,
+    "opcode_bits": "00000000000000000000000000e00020",
+    "operand_mask": "00000078a50138100200000000009c03",
+    "operand_popcount": 20,
+    "slot": "A"
+  },
+  "sub": {
+    "constant_mask": "018425cc3300200018001000ffffffff",
+    "first_operand_sample": "767810008c858415c507eeff00000000",
+    "num_samples": 106,
+    "opcode_bits": "01000000000000000000000000000000",
+    "operand_mask": "fe7bda33ccffdfffe7ffefff00000000",
+    "operand_popcount": 78,
+    "slot": "S"
+  },
+  "vadd.f": {
+    "constant_mask": "cbff83fe3624c0f049c23fd8ffffffff",
+    "first_operand_sample": "2000700040510b050019002000000000",
+    "num_samples": 9,
+    "opcode_bits": "833d0088260000000000000000000000",
+    "operand_mask": "34007c01c9db3f0fb63dc02700000000",
+    "operand_popcount": 45,
+    "slot": "B"
+  },
+  "vaddmac": {
+    "constant_mask": "d51f0ae4100900004148ffffffffffff",
+    "first_operand_sample": "0a20411be292adb1aaa4000000000000",
+    "num_samples": 84,
+    "opcode_bits": "c1000200000000000000000000000000",
+    "operand_mask": "2ae0f51beff6ffffbeb7000000000000",
+    "operand_popcount": 57,
+    "slot": "S"
+  },
+  "vbcst.16": {
+    "constant_mask": "410840001901129e9ea3ffffffffffff",
+    "first_operand_sample": "b8722919000000000058000000000000",
+    "num_samples": 16,
+    "opcode_bits": "01004000000000000000000000000000",
+    "operand_mask": "bef7bfffe6feed61615c000000000000",
+    "operand_popcount": 56,
+    "slot": "A"
+  },
+  "vbcst.32": {
+    "constant_mask": "8002c2840088e7dfe884fedfff0fd3ff",
+    "first_operand_sample": "3a783909086000000420012000000000",
+    "num_samples": 62,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "7ffd3d7bff771820177b012000f02c00",
+    "operand_popcount": 61,
+    "slot": "S"
+  },
+  "vconv.bf16.fp32": {
+    "constant_mask": "475436109028dc0c9184ffffffffffff",
+    "first_operand_sample": "002049a100c00232005b000000000000",
+    "num_samples": 8,
+    "opcode_bits": "43500000000010000000000000000000",
+    "operand_mask": "b8abc9ef6fd723f36e7b000000000000",
+    "operand_popcount": 52,
+    "slot": "A"
+  },
+  "vextbcst.128": {
+    "constant_mask": "0010004038100010c48c4414c70f2094",
+    "first_operand_sample": "9406b8b1822300000053012000000000",
+    "num_samples": 32,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "ffefffbfc7efffef3b73bbeb38f0df6b",
+    "operand_popcount": 98,
+    "slot": "B"
+  },
+  "vextbcstshfl.64": {
+    "constant_mask": "001000580004001003806c00d30fd3ff",
+    "first_operand_sample": "d46600a0c6230000005b012000000000",
+    "num_samples": 32,
+    "opcode_bits": "00000018000000000000000000000000",
+    "operand_mask": "ffefffa7fffbffeffc7f93ff2cf02c00",
+    "operand_popcount": 93,
+    "slot": "B"
+  },
+  "vextract.16": {
+    "constant_mask": "250062011048c2a89184ffffffffffff",
+    "first_operand_sample": "9ad28046031611536e00000000000000",
+    "num_samples": 8,
+    "opcode_bits": "01000000000000000000000000000000",
+    "operand_mask": "daff9dfeefb73d576e7b000000000000",
+    "operand_popcount": 59,
+    "slot": "S"
+  },
+  "vextract.32": {
+    "constant_mask": "ffff63fcffffffffffffffffffffffff",
+    "first_operand_sample": "00001c02000000000000000000000000",
+    "num_samples": 3,
+    "opcode_bits": "5981021c000000000000000000000000",
+    "operand_mask": "00009c03000000000000000000000000",
+    "operand_popcount": 6,
+    "slot": "A"
+  },
+  "vinsert.32": {
+    "constant_mask": "610080401000f4faffffffffffffffff",
+    "first_operand_sample": "18110b1a000000000000000000000000",
+    "num_samples": 11,
+    "opcode_bits": "01000000000000000000000000000000",
+    "operand_mask": "9eff7fbfefff0b050000000000000000",
+    "operand_popcount": 47,
+    "slot": "A"
+  },
+  "vlda": {
+    "constant_mask": "0000000000000000000000004000001c",
+    "first_operand_sample": "2c0000b0a2030000005b012000000000",
+    "num_samples": 785,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "ffffffffffffffffffffffffbfffffe3",
+    "operand_popcount": 124,
+    "slot": "A"
+  },
+  "vldb": {
+    "constant_mask": "0000000000000000000000000001009c",
+    "first_operand_sample": "f670d037025b2c6e3870db6300000000",
+    "num_samples": 794,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "fffffffffffffffffffffffffffeff63",
+    "operand_popcount": 123,
+    "slot": "B"
+  },
+  "vmac": {
+    "constant_mask": "d11f00e00000000000005021c1a3ffff",
+    "first_operand_sample": "0860231000000000005b010000000000",
+    "num_samples": 712,
+    "opcode_bits": "c1010000000000000000000000000000",
+    "operand_mask": "2ee0ff1fffffffffffffafde3e5c0000",
+    "operand_popcount": 89,
+    "slot": "A"
+  },
+  "vmac.f": {
+    "constant_mask": "901500480000001000804400c30f0094",
+    "first_operand_sample": "6220501266333805005b012000000000",
+    "num_samples": 64,
+    "opcode_bits": "80010008000000000000000000000000",
+    "operand_mask": "6feaffb7ffffffefff7fbbff3cf0ff6b",
+    "operand_popcount": 106,
+    "slot": "B"
+  },
+  "vmov": {
+    "constant_mask": "0000000000000000000000005109511d",
+    "first_operand_sample": "e425ad186ea60000005b012000000000",
+    "num_samples": 370,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "ffffffffffffffffffffffffaef6aee2",
+    "operand_popcount": 116,
+    "slot": "B"
+  },
+  "vmul": {
+    "constant_mask": "d35fe2e000000000000010215118ffff",
+    "first_operand_sample": "0c20111b2f59330000e8a998aee60000",
+    "num_samples": 84,
+    "opcode_bits": "c301e000000000000000000000000000",
+    "operand_mask": "2ca01d1fffffffffffffefdeaee70000",
+    "operand_popcount": 86,
+    "slot": "M"
+  },
+  "vmul.f": {
+    "constant_mask": "d11ff0f8190d109e9ea0e6dfffffffff",
+    "first_operand_sample": "0a000501e472e9606107012000000000",
+    "num_samples": 8,
+    "opcode_bits": "8101e088000000000000000000000000",
+    "operand_mask": "2ee00f07e6f2ef61615f192000000000",
+    "operand_popcount": 47,
+    "slot": "S"
+  },
+  "vsel.16": {
+    "constant_mask": "fff7fcfcffffffffffffffffffffffff",
+    "first_operand_sample": "00000101000000000000000000000000",
+    "num_samples": 3,
+    "opcode_bits": "d9020018000000000000000000000000",
+    "operand_mask": "00080303000000000000000000000000",
+    "operand_popcount": 5,
+    "slot": "A"
+  },
+  "vsel.8": {
+    "constant_mask": "fff7ffffffffffffffffffffffffffff",
+    "first_operand_sample": "00080000000000000000000000000000",
+    "num_samples": 28,
+    "opcode_bits": "d9440119000000000000000000000000",
+    "operand_mask": "00080000000000000000000000000000",
+    "operand_popcount": 1,
+    "slot": "A"
+  },
+  "vshuffle": {
+    "constant_mask": "010000000000000000007021ffffffff",
+    "first_operand_sample": "7808001800000000005b010000000000",
+    "num_samples": 164,
+    "opcode_bits": "01000000000000000000000000000000",
+    "operand_mask": "feffffffffffffffffff8fde00000000",
+    "operand_popcount": 90,
+    "slot": "A"
+  },
+  "vst": {
+    "constant_mask": "000000000000000000000000c10291ff",
+    "first_operand_sample": "98061d0f00000000005b012000000000",
+    "num_samples": 810,
+    "opcode_bits": "00000000000000000000000000000000",
+    "operand_mask": "ffffffffffffffffffffffff3efd6e00",
+    "operand_popcount": 113,
+    "slot": "A"
+  },
+  "vst.128": {
+    "constant_mask": "28fee8f1ffffffdfff21cfdfff0fd3ff",
+    "first_operand_sample": "1601170e0000002000d0200000000000",
+    "num_samples": 32,
+    "opcode_bits": "000000000000000000210d0000000000",
+    "operand_mask": "d701170e0000002000de302000f02c00",
+    "operand_popcount": 31,
+    "slot": "X"
+  },
+  "xor": {
+    "constant_mask": "ff9f7bff32f8ffffffffffffffffffff",
+    "first_operand_sample": "00408400040100000000000000000000",
+    "num_samples": 38,
+    "opcode_bits": "cd8d012022f800000000000000000000",
+    "operand_mask": "00608400cd0700000000000000000000",
+    "operand_popcount": 12,
+    "slot": "B"
+  }
+}

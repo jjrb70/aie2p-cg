@@ -1,0 +1,27 @@
+{
+  "comment": "LLVM-IR pattern -> AIE2P opcode mapping. Scalar vs vector, type-based. Point #4 / Instruction Selection.",
+  "patterns": {
+    "add_i32_scalar":   {"ir": "add i32",   "class": "scalar", "opcode": "add",     "lanes": 1},
+    "sub_i32_scalar":   {"ir": "sub i32",   "class": "scalar", "opcode": "sub",     "lanes": 1},
+    "mul_i32_scalar":   {"ir": "mul i32",   "class": "scalar", "opcode": "mul",     "lanes": 1},
+    "shl_i32_scalar":   {"ir": "shl i32",   "class": "scalar", "opcode": "lshl",    "lanes": 1},
+    "or_i32_scalar":    {"ir": "or i32",    "class": "scalar", "opcode": "or",      "lanes": 1},
+    "xor_i32_scalar":   {"ir": "xor i32",   "class": "scalar", "opcode": "xor",     "lanes": 1},
+    "and_i32_scalar":   {"ir": "and i32",   "class": "scalar", "opcode": "and",     "lanes": 1},
+    "load_i32":         {"ir": "load i32",  "class": "mem",    "opcode": "ldb",     "lanes": 1},
+    "store_i32":        {"ir": "store i32", "class": "mem",    "opcode": "st",      "lanes": 1},
+    "add_v8i32":        {"ir": "add <8 x i32>", "class": "vec", "opcode": "vadd.32","lanes": 8},
+    "mul_v8f32":        {"ir": "fmul <8 x float>","class":"vec","opcode": "vmac.f", "lanes": 8},
+    "load_v8i32":       {"ir": "load <8 x i32>",  "class":"mem","opcode": "vlda",   "lanes": 8},
+    "store_v8i32":      {"ir": "store <8 x i32>", "class":"mem","opcode": "vst",    "lanes": 8},
+    "load_v16bf16":     {"ir": "load <16 x bfloat>","class":"mem","opcode": "vlda", "lanes": 16},
+    "mac_bf16":         {"ir": "call.*vmac.bf",  "class":"vec", "opcode": "vmac.f", "lanes": 16},
+    "getelementptr":    {"ir": "getelementptr", "class": "addr","opcode": "padda",  "lanes": 1},
+    "br":               {"ir": "br label",   "class": "ctrl",   "opcode": "j",      "lanes": 1},
+    "br_cond":          {"ir": "br i1",      "class": "ctrl",   "opcode": "jnz",    "lanes": 1},
+    "ret":              {"ir": "ret ",       "class": "ctrl",   "opcode": "ret",    "lanes": 1},
+    "select_i32":       {"ir": "select i1",  "class": "scalar", "opcode": "mov",    "lanes": 1},
+    "trunc_i64_i32":    {"ir": "trunc i64",  "class": "scalar", "opcode": "mov",    "lanes": 1},
+    "zext_i32_i64":     {"ir": "zext i32",   "class": "scalar", "opcode": "mov",    "lanes": 1}
+  }
+}
