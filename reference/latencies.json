@@ -307,7 +307,7 @@
   "vmac.f": {
     "latency": 4,
     "samples": 65,
-    "slot": "B"
+    "slot": "V"
   },
   "vmov": {
     "latency": 1,
@@ -342,7 +342,7 @@
   "vshuffle": {
     "latency": 1,
     "samples": 165,
-    "slot": "A"
+    "slot": "M"
   },
   "vsrs.4x": {
     "latency": 1,
