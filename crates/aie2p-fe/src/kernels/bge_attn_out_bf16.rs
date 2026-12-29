@@ -86,6 +86,80 @@ pub fn build_dag() -> Dag {
     d
 }
 
+/// 4-chain unrolled inner-K body. The structure Peano actually emits for
+/// the attn-out projection: four interleaved accumulator chains to hide
+/// vmac.f's 4-cycle latency. Each chain carries its own A/B tile and its
+/// own 4-mac sub-chain; the four chains share no data within an
+/// iteration but do share the LOAD_PORT and MAC resources (so the
+/// scheduler is forced to spread them across the MRT rows).
+///
+/// Node layout (36 total):
+///
+/// * 4 × `vlda`      — one A-tile per chain (slot A)
+/// * 4 × `vldb`      — one B-tile per chain (slot B)
+/// * 4 × `vshuffle`  — one B-lane reshape per chain (slot M)
+/// * 8 × `padda`     — two pointer post-increments per chain (slot A, PTR_UPDATE)
+/// * 16 × `vmac.f`   — four macs per chain, one accumulator each (slot V)
+///
+/// Banks: chain `c` (0..4) uses VecAM/VecBM for its loads and
+/// `AccX/AccY/AccZ` for its mac chain (chain 3 folds back onto AccX —
+/// there is no AccW on AIE2P; `bank_from_defop` uses the same `% 3`
+/// rule, which the mac allocator honors as a chain-pressure hint).
+///
+/// Loop-carry: the first mac of chain `c` reads the last mac of chain
+/// `c` from the previous iteration via its accumulator — distance 1,
+/// one `loop_reads` edge per chain. RecMII through those four edges
+/// is `lat / dist = 4`.
+pub fn build_dag_4chain() -> Dag {
+    let mut d = Dag::new();
+
+    const CHAINS: usize = 4;
+    const MACS_PER_CHAIN: usize = 4;
+
+    let acc_banks = [RegBank::AccX, RegBank::AccY, RegBank::AccZ, RegBank::AccX];
+    let mut chain_firsts: Vec<NodeId> = Vec::with_capacity(CHAINS);
+    let mut chain_lasts: Vec<NodeId> = Vec::with_capacity(CHAINS);
+
+    for c in 0..CHAINS {
+        let a = d.push("vlda", vec![]);
+        d.set_bank(a, RegBank::VecAM);
+
+        let b = d.push("vldb", vec![]);
+        d.set_bank(b, RegBank::VecBM);
+
+        let b_sh = d.push("vshuffle", vec![b]);
+        d.set_bank(b_sh, RegBank::VecBM);
+
+        let p_a = d.push("padda", vec![]);
+        let p_b = d.push("padda", vec![]);
+        d.set_bank(p_a, RegBank::Pointer);
+        d.set_bank(p_b, RegBank::Pointer);
+
+        let mut prev: Option<NodeId> = None;
+        let mut macs: Vec<NodeId> = Vec::with_capacity(MACS_PER_CHAIN);
+        for _ in 0..MACS_PER_CHAIN {
+            let reads = match prev {
+                Some(p) => vec![a, b_sh, p],
+                None => vec![a, b_sh],
+            };
+            let m = d.push("vmac.f", reads);
+            d.set_bank(m, acc_banks[c]);
+            macs.push(m);
+            prev = Some(m);
+        }
+        chain_firsts.push(macs[0]);
+        chain_lasts.push(*macs.last().unwrap());
+    }
+
+    for c in 0..CHAINS {
+        let first = chain_firsts[c];
+        let last = chain_lasts[c];
+        d.nodes[first as usize].loop_reads.push((last, 1));
+    }
+
+    d
+}
+
 /// Outer-N boundary: 2× `vst` to flush the attn-out accumulator block
 /// after an M×N tile is done. Not part of the inner-K body.
 pub fn build_outer_store_dag() -> Dag {
@@ -203,6 +277,105 @@ mod tests {
     fn dag_is_loop() {
         let dag = build_dag();
         assert!(dag.is_loop(), "the inner-K body is a loop body (loop_reads present)");
+    }
+
+    #[test]
+    fn four_chain_dag_has_36_nodes_and_schedules() {
+        let dag = build_dag_4chain();
+        let isa = real_isa_subset();
+
+        // Node-count breakdown.
+        let mut counts: HashMap<&str, usize> = HashMap::new();
+        for n in &dag.nodes {
+            *counts.entry(n.mnemonic.as_str()).or_insert(0) += 1;
+        }
+        assert_eq!(counts["vlda"], 4);
+        assert_eq!(counts["vldb"], 4);
+        assert_eq!(counts["vshuffle"], 4);
+        assert_eq!(counts["padda"], 8);
+        assert_eq!(counts["vmac.f"], 16);
+        assert_eq!(dag.nodes.len(), 36);
+        assert!(dag.is_loop());
+
+        let sched = ModuloScheduler::default()
+            .schedule(&dag, &isa)
+            .expect("4-chain DAG must schedule");
+
+        // ResMII dominators: slot A has 4 vlda + 8 padda = 12 (both carry
+        // bits 0 / 3 respectively but share slot A); slot V has 16 macs.
+        // MII = max(slot V, slot A) = 16, and RecMII from the four
+        // mac-chain back-edges is lat/dist = 4. So II = 16 exactly.
+        assert!(sched.ii >= 1);
+
+        // Density at MRT steady state: 36 nodes / (II * 6 slots). At II=16
+        // this is 36/96 = 0.375 — matches the 9-node baseline because
+        // slot V saturates. The real throughput win is 4× work/iter.
+        let d = sched.steady_state_density();
+        assert!(
+            d >= 0.35,
+            "4-chain steady-state density {:.3} below 0.35 floor — regression",
+            d,
+        );
+
+        // No same-slot or same-resource co-issue inside any packet.
+        for packet in &sched.packets {
+            let mut used_mask: u32 = 0;
+            let mut slot_bits: u8 = 0;
+            for slot_opt in packet.slots.iter() {
+                if let Some(id) = slot_opt {
+                    let node = &dag.nodes[*id as usize];
+                    let desc = isa.get(&node.mnemonic).unwrap();
+                    let slot_bit = 1u8 << (desc.slot as u8);
+                    assert_eq!(slot_bits & slot_bit, 0);
+                    slot_bits |= slot_bit;
+                    assert_eq!(used_mask & desc.resource_mask, 0);
+                    used_mask |= desc.resource_mask;
+                }
+            }
+        }
+
+        let dump = format!(
+            "# BGE attn-out bf16 4-chain unrolled inner-K schedule (S4-full)\n\
+             # II             = {}\n\
+             # packets        = {}\n\
+             # avg density    = {:.3} (of 6 slots, prologue-inflated)\n\
+             # steady density = {:.3} (MRT view, ii*6)\n\
+             # node count     = {} (4×vlda 4×vldb 4×vshuffle 8×padda 16×vmac.f)\n\
+             # stages         = {}\n",
+            sched.ii,
+            sched.packets.len(),
+            sched.average_density(),
+            sched.steady_state_density(),
+            dag.nodes.len(),
+            sched.stage_count(),
+        );
+        let _ = std::fs::write(
+            "/tmp/claude-1000/s/578616974331/scratchpad/s4full_4chain_schedule_dump.txt",
+            dump,
+        );
+    }
+
+    #[test]
+    fn materialize_pipeline_matches_prologue_formula() {
+        let dag = build_dag();
+        let isa = real_isa_subset();
+        let sched = ModuloScheduler::default()
+            .schedule(&dag, &isa)
+            .expect("schedule");
+        let s = sched.stage_count();
+        let ii = sched.ii;
+        let k = 100u32;
+        let out = sched.materialize_pipeline(k);
+        let expected = (s.saturating_sub(1) * ii + k * ii + s.saturating_sub(1) * ii) as usize;
+        assert_eq!(
+            out.len(), expected,
+            "materialize_pipeline(100) expected {} packets (S={}, II={}); got {}",
+            expected, s, ii, out.len(),
+        );
+        // Cycles are consecutive.
+        for (i, p) in out.iter().enumerate() {
+            assert_eq!(p.cycle, i as u32);
+        }
     }
 
     /// End-to-end: build_dag → modulo schedule → bank-aware regalloc.

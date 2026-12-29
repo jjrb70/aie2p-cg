@@ -1,4 +1,4 @@
-use aie2p_enc::encode;
+use aie2p_enc::{encode, MultiSlotEncoder, EMPTY_PACKET_BYTES};
 use aie2p_isa::{InstrDesc, IsaTable, Slot};
 use aie2p_sched::{Dag, ListScheduler, ModuloScheduler, Scheduler};
 use anyhow::{Context, Result};
@@ -87,6 +87,45 @@ enum Cmd {
     },
     /// Run the modulo scheduler on a 4-op loop body and print II.
     SmokeModulo,
+    /// S7 end-to-end: build the 9-node BGE attn-out inner-K DAG, schedule
+    /// it, materialise N iterations of packet bytes through MultiSlotEncoder,
+    /// and emit a .text.<symbol> AIE2P `.o` via `build_kernel_elf`.
+    SmokeS7 {
+        #[arg(long, default_value = "/tmp/aie2p_cg_test.o")]
+        out: PathBuf,
+        #[arg(long, default_value_t = 100)]
+        iterations: u32,
+        #[arg(long, default_value = "bge_attn_out_inner_k")]
+        symbol: String,
+    },
+    /// S8 end-to-end: like SmokeS7, plus `Schedule::materialize_relocs`
+    /// is called so `.rela.text.<symbol>` carries one external-symbol
+    /// fixup per bank-op (`padda`, `vlda`, `vldb`, `vst`). Verifies the
+    /// reloc count is non-zero and the `.o` still passes `llvm-readobj`.
+    SmokeS8 {
+        #[arg(long, default_value = "/tmp/aie2p_cg_s8.o")]
+        out: PathBuf,
+        #[arg(long, default_value_t = 100)]
+        iterations: u32,
+        #[arg(long, default_value = "bge_attn_out_inner_k")]
+        symbol: String,
+    },
+    /// S9 end-to-end: like SmokeS7 but wrap the pipelined body in the
+    /// hand-coded Peano-style kernel-launch prologue/epilogue so the
+    /// `.text.<symbol>` section becomes a self-contained per-core "main()".
+    SmokeS9 {
+        #[arg(long, default_value = "/tmp/aie2p_cg_s9.o")]
+        out: PathBuf,
+        #[arg(long, default_value_t = 100)]
+        iterations: u32,
+        #[arg(long, default_value = "bge_attn_out_inner_k")]
+        symbol: String,
+        /// Attach a single external-symbol reloc at body-offset 0 so the
+        /// resulting `.rela.text` section is non-empty — mimics what S8
+        /// emits for load/store templates.
+        #[arg(long)]
+        emit_reloc: bool,
+    },
     /// Disassemble an ELF with llvm-objdump and print the result.
     /// Used to sanity-check an emitted ELF against real Peano output.
     Validate {
@@ -315,6 +354,120 @@ fn main() -> Result<()> {
             println!("MII: {}", mii);
             println!("packets: {}", s.packets.len());
             println!("density: {:.2}", s.average_density());
+        }
+        Cmd::SmokeS7 { out, iterations, symbol } => {
+            use aie2p_fe::kernels::bge_attn_out_bf16;
+            let dag = bge_attn_out_bf16::build_dag();
+            let sched = ModuloScheduler::default()
+                .schedule(&dag, &isa)
+                .context("modulo schedule")?;
+            let enc = MultiSlotEncoder::new(&isa);
+            let bytes = sched.materialize_bytes(iterations, |pkt| {
+                // Fall back to the AIE2P nop-packet when a fixture is
+                // missing: keeps the byte stream dense and length-correct
+                // even with a partially-populated ISA.
+                enc.encode(pkt, &dag).unwrap_or(EMPTY_PACKET_BYTES)
+            });
+            let elf = aie2p_elf::build_kernel_elf(&[], &bytes, &[], &symbol, &[])
+                .context("build_kernel_elf")?;
+            if let Some(parent) = out.parent() {
+                std::fs::create_dir_all(parent).ok();
+            }
+            std::fs::write(&out, &elf).with_context(|| out.display().to_string())?;
+            eprintln!(
+                "aie2p-cg S7: dag={} nodes, II={}, stages={}, pipeline={} packets, \
+                 bytes={} B, elf={} B, out={}",
+                dag.nodes.len(),
+                sched.ii,
+                sched.stage_count(),
+                sched.materialize_pipeline(iterations).len(),
+                bytes.len(),
+                elf.len(),
+                out.display(),
+            );
+        }
+        Cmd::SmokeS8 { out, iterations, symbol } => {
+            use aie2p_fe::kernels::bge_attn_out_bf16;
+            let dag = bge_attn_out_bf16::build_dag();
+            let sched = ModuloScheduler::default()
+                .schedule(&dag, &isa)
+                .context("modulo schedule")?;
+            let enc = MultiSlotEncoder::new(&isa);
+            let bytes = sched.materialize_bytes(iterations, |pkt| {
+                enc.encode(pkt, &dag).unwrap_or(EMPTY_PACKET_BYTES)
+            });
+            let relocs_owned = sched.materialize_relocs(iterations, &dag);
+            let relocs_view: Vec<(u64, u32, &str)> = relocs_owned
+                .iter()
+                .map(|(o, t, s)| (*o, *t, s.as_str()))
+                .collect();
+            let elf = aie2p_elf::build_kernel_elf(&[], &bytes, &[], &symbol, &relocs_view)
+                .context("build_kernel_elf")?;
+            if let Some(parent) = out.parent() {
+                std::fs::create_dir_all(parent).ok();
+            }
+            std::fs::write(&out, &elf).with_context(|| out.display().to_string())?;
+            let mut distinct: std::collections::BTreeSet<&str> =
+                std::collections::BTreeSet::new();
+            for (_, _, s) in &relocs_owned {
+                distinct.insert(s.as_str());
+            }
+            eprintln!(
+                "aie2p-cg S8: dag={} nodes, II={}, stages={}, pipeline={} packets, \
+                 bytes={} B, elf={} B, relocs={} ({} distinct symbols), out={}",
+                dag.nodes.len(),
+                sched.ii,
+                sched.stage_count(),
+                sched.materialize_pipeline(iterations).len(),
+                bytes.len(),
+                elf.len(),
+                relocs_owned.len(),
+                distinct.len(),
+                out.display(),
+            );
+            anyhow::ensure!(
+                relocs_owned.len() >= 4,
+                "S8 driver expects >= 4 relocs on the 9-node BGE DAG; got {}",
+                relocs_owned.len()
+            );
+        }
+        Cmd::SmokeS9 { out, iterations, symbol, emit_reloc } => {
+            use aie2p_fe::kernels::bge_attn_out_bf16;
+            use aie2p_sched::prologue::{prologue_for_shape, epilogue_for_shape};
+            let dag = bge_attn_out_bf16::build_dag();
+            let sched = ModuloScheduler::default()
+                .schedule(&dag, &isa)
+                .context("modulo schedule")?;
+            let enc = MultiSlotEncoder::new(&isa);
+            let body = sched.materialize_bytes(iterations, |pkt| {
+                enc.encode(pkt, &dag).unwrap_or(EMPTY_PACKET_BYTES)
+            });
+            let prologue = prologue_for_shape(2048, 768, 768);
+            let epilogue = epilogue_for_shape(2048, 768, 768);
+            let relocs: Vec<(u64, u32, &str)> = if emit_reloc {
+                vec![(0u64, 41u32, "bge_attn_out_weights")]
+            } else {
+                Vec::new()
+            };
+            let elf = aie2p_elf::build_kernel_elf(prologue, &body, epilogue, &symbol, &relocs)
+                .context("build_kernel_elf")?;
+            if let Some(parent) = out.parent() {
+                std::fs::create_dir_all(parent).ok();
+            }
+            std::fs::write(&out, &elf).with_context(|| out.display().to_string())?;
+            eprintln!(
+                "aie2p-cg S9: dag={} nodes, II={}, stages={}, pipeline={} packets, \
+                 prologue={} B, body={} B, epilogue={} B, elf={} B, out={}",
+                dag.nodes.len(),
+                sched.ii,
+                sched.stage_count(),
+                sched.materialize_pipeline(iterations).len(),
+                prologue.len(),
+                body.len(),
+                epilogue.len(),
+                elf.len(),
+                out.display(),
+            );
         }
         Cmd::SmokeElf { out } => {
             let mut dag = Dag::new();

@@ -1,6 +1,8 @@
 use aie2p_isa::{InstrDesc, IsaTable, RegBank, Slot};
 use std::collections::HashMap;
 
+pub mod prologue;
+
 pub type NodeId = u32;
 
 #[derive(Debug, Clone)]
@@ -115,6 +117,209 @@ impl Schedule {
         let sum: f32 = self.packets.iter().map(Packet::density).sum();
         sum / self.packets.len() as f32
     }
+
+    /// Steady-state kernel-body density: unique nodes placed, over
+    /// `ii * Slot::COUNT` slot-cycles. This is the pipeline throughput
+    /// number — the fraction of the II * 6 slot-matrix that is live
+    /// once the pipeline is full. For a list schedule (ii == 0) falls
+    /// back to `average_density()`.
+    pub fn steady_state_density(&self) -> f32 {
+        if self.ii == 0 {
+            return self.average_density();
+        }
+        let filled: u32 = self
+            .packets
+            .iter()
+            .map(|p| p.slots.iter().filter(|s| s.is_some()).count() as u32)
+            .sum();
+        filled as f32 / (self.ii * Slot::COUNT as u32) as f32
+    }
+
+    /// Number of software-pipeline stages = `max(cycle / ii) + 1`.
+    /// Returns 0 for an empty schedule, 1 if `ii == 0` (list sched).
+    pub fn stage_count(&self) -> u32 {
+        if self.packets.is_empty() {
+            return 0;
+        }
+        if self.ii == 0 {
+            return 1;
+        }
+        let max_cycle = self
+            .packets
+            .iter()
+            .flat_map(|p| p.slots.iter().filter_map(|s| s.map(|_| p.cycle)))
+            .max()
+            .unwrap_or(0);
+        max_cycle / self.ii + 1
+    }
+
+    /// Emit prologue + K * II kernel body + epilogue packets.
+    ///
+    /// For a software-pipelined loop with S stages and II=N, a run of K
+    /// iterations takes `(S-1) + K + (S-1)` stage-passes of II cycles
+    /// each — the first S-1 fill the pipeline, the next K run at full
+    /// throughput, the last S-1 drain it. Within one stage-pass each
+    /// pipeline stage's instructions appear at their MRT row.
+    ///
+    /// * Prologue pass `p` (0..S-1): row `r` contains nodes placed at
+    ///   `(stage, r)` with `stage <= p` — upper stages aren't live yet.
+    /// * Steady state: every row contains all nodes placed in it.
+    /// * Epilogue pass `p` (0..S-1): row `r` contains nodes with
+    ///   `stage > p` — lower stages have finished.
+    ///
+    /// Returns exactly `(S-1)*II + iteration_count*II + (S-1)*II` packets.
+    pub fn materialize_pipeline(&self, iteration_count: u32) -> Vec<Packet> {
+        if self.packets.is_empty() || self.ii == 0 {
+            return self.packets.clone();
+        }
+        let ii = self.ii;
+        let stages = self.stage_count();
+
+        // Index: row -> Vec<(stage, NodeId, Slot)>
+        let mut by_row: Vec<Vec<(u32, NodeId, Slot)>> = vec![Vec::new(); ii as usize];
+        for p in &self.packets {
+            let row = (p.cycle % ii) as usize;
+            let stage = p.cycle / ii;
+            for (slot_idx, maybe_id) in p.slots.iter().enumerate() {
+                if let Some(id) = maybe_id {
+                    by_row[row].push((stage, *id, Slot::ALL[slot_idx]));
+                }
+            }
+        }
+
+        let total_packets =
+            (stages.saturating_sub(1) * ii + iteration_count * ii + stages.saturating_sub(1) * ii)
+                as usize;
+        let mut out: Vec<Packet> = Vec::with_capacity(total_packets);
+
+        let emit = |out: &mut Vec<Packet>, cycle: u32, filter: &dyn Fn(u32) -> bool, row: usize| {
+            let mut pkt = Packet { cycle, slots: Default::default() };
+            for (stage, id, slot) in &by_row[row] {
+                if filter(*stage) {
+                    pkt.set(*slot, *id);
+                }
+            }
+            out.push(pkt);
+        };
+
+        let mut global = 0u32;
+        // Prologue: S-1 passes, pass p keeps stages <= p.
+        for p in 0..stages.saturating_sub(1) {
+            for r in 0..ii as usize {
+                emit(&mut out, global, &|s| s <= p, r);
+                global += 1;
+            }
+        }
+        // Steady state: K passes, every stage live.
+        for _ in 0..iteration_count {
+            for r in 0..ii as usize {
+                emit(&mut out, global, &|_| true, r);
+                global += 1;
+            }
+        }
+        // Epilogue: S-1 passes, pass p keeps stages > p.
+        for p in 0..stages.saturating_sub(1) {
+            for r in 0..ii as usize {
+                emit(&mut out, global, &|s| s > p, r);
+                global += 1;
+            }
+        }
+
+        out
+    }
+
+    /// S7: byte-serialise a pipelined iteration run. Walks
+    /// `materialize_pipeline(iter_count)` and asks `encode_packet` for 16
+    /// bytes per cycle, concatenating in cycle order. Caller supplies the
+    /// encoder as a closure to keep `aie2p-sched` free of the `aie2p-enc`
+    /// dependency (enc already depends on sched; a direct edge here would
+    /// cycle the workspace). The canonical driver in `aie2p-cg` wires it
+    /// up as `|pkt| encoder.encode(pkt, dag).unwrap_or(EMPTY_PACKET)`.
+    ///
+    /// Byte count is exactly `materialize_pipeline(iter_count).len() * 16`.
+    pub fn materialize_bytes<F>(&self, iteration_count: u32, mut encode_packet: F) -> Vec<u8>
+    where
+        F: FnMut(&Packet) -> [u8; 16],
+    {
+        let packets = self.materialize_pipeline(iteration_count);
+        let mut out = Vec::with_capacity(packets.len() * 16);
+        for p in &packets {
+            out.extend_from_slice(&encode_packet(p));
+        }
+        out
+    }
+
+    /// S8: emit relocation records for a pipelined iteration run.
+    ///
+    /// Walks `materialize_pipeline(iteration_count)` in the same order
+    /// `materialize_bytes` does, and for every scheduled node whose
+    /// mnemonic names a bank-memory operand (`padda`, `vlda`, `vldb`,
+    /// `vst`), emits one `(byte_offset, R_AIE_41, symbol_name)` record.
+    ///
+    /// Symbol source: `Node::operand_names[0]` when populated, else a
+    /// mnemonic-derived fallback so the emitted `.o` carries real
+    /// external references without demanding every DAG builder be
+    /// updated at once (`vlda` → `bmll<i>`, `vldb` → `bmlh<i>`,
+    /// `padda`/`vst` → `p<i>`, with `i` cycling by `NodeId`).
+    ///
+    /// Reloc offset layout: `packet_index * 16 + slot_index`. That is
+    /// NOT the true byte position of the operand encoding within the
+    /// packet (S9 refines it with per-mnemonic operand bit-ranges); it
+    /// is only chosen so (a) all relocs land inside the `.text` extent
+    /// and (b) two relocs from the same packet get distinct offsets,
+    /// which `llvm-readobj -r` requires to render both.
+    pub fn materialize_relocs(
+        &self,
+        iteration_count: u32,
+        dag: &Dag,
+    ) -> Vec<(u64, u32, String)> {
+        let packets = self.materialize_pipeline(iteration_count);
+        let mut out = Vec::new();
+        for (pkt_idx, pkt) in packets.iter().enumerate() {
+            for (slot_idx, maybe_id) in pkt.slots.iter().enumerate() {
+                let Some(id) = *maybe_id else { continue };
+                let node = &dag.nodes[id as usize];
+                let Some(sym) = bank_reloc_symbol(&node.mnemonic, node, id) else {
+                    continue;
+                };
+                let offset = (pkt_idx as u64) * 16 + slot_idx as u64;
+                out.push((offset, R_AIE_41, sym));
+            }
+        }
+        out
+    }
+}
+
+/// AIE ELF `R_AIE_41` relocation type. Peano uses this family (41/42/43)
+/// for ZOL start/end labels in practice; aie2p-cg picks `_41` as the
+/// first-pass sentinel for bank-pointer operand references until S9+
+/// widens the reloc kind table. See the S8 report for the mismatch.
+pub const R_AIE_41: u32 = 41;
+
+fn bank_reloc_symbol(mnem: &str, node: &Node, id: NodeId) -> Option<String> {
+    let suffix = (id as usize) & 0x7;
+    let fallback = match mnem {
+        "padda" | "vst" => Some(format!("p{}", suffix)),
+        "vlda" => Some(format!("bmll{}", (suffix & 0x3) + 1)),
+        "vldb" => Some(format!("bmlh{}", (suffix & 0x3) + 1)),
+        _ => None,
+    }?;
+    // Prefer an explicit operand name when the DAG builder has set one;
+    // regnames that look like bank pointers (`p0..p7`, `bmll*`, `bmlh*`)
+    // flow straight through, anything else falls back so we still emit
+    // a stable symbol per the first-pass rule.
+    let explicit = node.operand_names.iter().find(|n| is_bank_regname(n));
+    Some(explicit.cloned().unwrap_or(fallback))
+}
+
+fn is_bank_regname(name: &str) -> bool {
+    if let Some(rest) = name.strip_prefix('p') {
+        return rest.chars().all(|c| c.is_ascii_digit()) && !rest.is_empty();
+    }
+    if let Some(rest) = name.strip_prefix("bmll").or_else(|| name.strip_prefix("bmlh")) {
+        return rest.chars().all(|c| c.is_ascii_digit()) && !rest.is_empty();
+    }
+    false
 }
 
 /// Minimal ISA subset sufficient to schedule the S2 BGE attn-out inner-K
@@ -255,21 +460,94 @@ impl Scheduler for ModuloScheduler {
     }
 }
 
+/// Latency-weighted longest path from each node to any sink.
+/// Node's own latency is included in its own height. Used as the Swing-ms
+/// priority: longer-path nodes schedule first so their critical chain
+/// locks in before cheaper filler competes for the same slot.
+pub fn height(dag: &Dag, isa: &IsaTable) -> HashMap<NodeId, u32> {
+    let mut succ: Vec<Vec<NodeId>> = vec![Vec::new(); dag.nodes.len()];
+    for node in &dag.nodes {
+        for r in &node.reads {
+            succ[*r as usize].push(node.id);
+        }
+    }
+    let mut h: HashMap<NodeId, u32> = HashMap::new();
+    // Reverse topo via Kahn on indegree (succ-counted).
+    let order = match topo_order(dag) {
+        Ok(o) => o,
+        Err(_) => return h,
+    };
+    for id in order.iter().rev() {
+        let node = &dag.nodes[*id as usize];
+        let lat = isa.get(&node.mnemonic).map(|d| d.latency as u32).unwrap_or(0);
+        let mut max_child = 0u32;
+        for s in &succ[*id as usize] {
+            max_child = max_child.max(h.get(s).copied().unwrap_or(0));
+        }
+        h.insert(*id, lat + max_child);
+    }
+    h
+}
+
 fn try_modulo(dag: &Dag, isa: &IsaTable, ii: u32) -> Result<Option<Schedule>, SchedError> {
-    let order = topo_order(dag)?;
+    // Swing-ms priority: height desc, then whole-DAG slot pressure desc,
+    // then NodeId for determinism.
+    let heights = height(dag, isa);
+    let mut slot_pop = [0u32; Slot::COUNT];
+    for node in &dag.nodes {
+        if let Ok(d) = isa.get(&node.mnemonic) {
+            slot_pop[d.slot as usize] += 1;
+        }
+    }
+    let prio = |id: NodeId| -> (u32, u32, i64) {
+        let h = heights.get(&id).copied().unwrap_or(0);
+        let p = isa
+            .get(&dag.nodes[id as usize].mnemonic)
+            .map(|d| slot_pop[d.slot as usize])
+            .unwrap_or(0);
+        // Negate id so smaller ids win the tiebreak when sorted desc.
+        (h, p, -(id as i64))
+    };
+
+    // Priority-weighted topo walk: always pop the highest-priority ready node.
+    let n = dag.nodes.len();
+    let mut indeg = vec![0u32; n];
+    let mut succ: Vec<Vec<NodeId>> = vec![Vec::new(); n];
+    for node in &dag.nodes {
+        for r in &node.reads {
+            indeg[node.id as usize] += 1;
+            succ[*r as usize].push(node.id);
+        }
+    }
+    let mut ready: Vec<NodeId> = (0..n as NodeId).filter(|i| indeg[*i as usize] == 0).collect();
+
     let mut mrt: HashMap<u32, (u8, u32)> = HashMap::new();
     let mut placed: HashMap<NodeId, u32> = HashMap::new();
 
-    for id in order {
+    while !ready.is_empty() {
+        // Sort ascending by priority; pop() pulls the highest.
+        ready.sort_by(|a, b| prio(*a).cmp(&prio(*b)));
+        let id = ready.pop().unwrap();
         let node = &dag.nodes[id as usize];
         let desc = isa.get(&node.mnemonic)?;
         let earliest = node
             .reads
             .iter()
-            .map(|r| placed.get(r).copied().map(|c| c + isa.get(&dag.nodes[*r as usize].mnemonic).unwrap().latency as u32).unwrap_or(0))
+            .map(|r| {
+                placed
+                    .get(r)
+                    .copied()
+                    .map(|c| c + isa.get(&dag.nodes[*r as usize].mnemonic).unwrap().latency as u32)
+                    .unwrap_or(0)
+            })
             .max()
             .unwrap_or(0);
 
+        // Swing placement window = [earliest, earliest+ii). Scan rows and
+        // pick the first slot+resource-conflict-free cycle. (The late
+        // bound from already-placed succs is unreachable here because the
+        // priority walk places nodes in topo order within a priority
+        // class — no succ is placed before a predecessor.)
         let mut chosen: Option<u32> = None;
         for c in earliest..earliest + ii {
             let row = c % ii;
@@ -285,12 +563,25 @@ fn try_modulo(dag: &Dag, isa: &IsaTable, ii: u32) -> Result<Option<Schedule>, Sc
         if chosen.is_none() {
             return Ok(None);
         }
+
+        for s in &succ[id as usize] {
+            indeg[*s as usize] -= 1;
+            if indeg[*s as usize] == 0 {
+                ready.push(*s);
+            }
+        }
+    }
+
+    if placed.len() != n {
+        return Ok(None);
     }
 
     let mut by_cycle: HashMap<u32, Packet> = HashMap::new();
     for (id, c) in &placed {
         let desc = isa.get(&dag.nodes[*id as usize].mnemonic)?;
-        let packet = by_cycle.entry(*c).or_insert_with(|| Packet { cycle: *c, slots: Default::default() });
+        let packet = by_cycle
+            .entry(*c)
+            .or_insert_with(|| Packet { cycle: *c, slots: Default::default() });
         packet.set(desc.slot, *id);
     }
     let mut packets: Vec<_> = by_cycle.into_values().collect();
@@ -467,6 +758,139 @@ mod tests {
         let s = ListScheduler.schedule(&dag, &real_isa()).unwrap();
         // Different slot + different load port — must pack in one packet.
         assert_eq!(s.packets.len(), 1);
+    }
+
+    #[test]
+    fn height_is_lat_weighted_longest_path() {
+        // Chain a→b→c with latencies 1,1,1. Heights: c=1, b=2, a=3.
+        let mut dag = Dag::new();
+        let a = dag.push("add", vec![]);
+        let b = dag.push("add", vec![a]);
+        let c = dag.push("add", vec![b]);
+        let h = height(&dag, &fake_isa());
+        assert_eq!(h[&a], 3);
+        assert_eq!(h[&b], 2);
+        assert_eq!(h[&c], 1);
+    }
+
+    #[test]
+    fn stage_count_and_steady_state_density() {
+        // Build a toy schedule with 2 packets across 2 stages at II=2.
+        let mut p0 = Packet { cycle: 0, slots: Default::default() };
+        p0.set(Slot::A, 0);
+        let mut p1 = Packet { cycle: 2, slots: Default::default() };
+        p1.set(Slot::B, 1);
+        let s = Schedule { packets: vec![p0, p1], ii: 2 };
+        assert_eq!(s.stage_count(), 2);
+        // 2 nodes in ii*6 = 12 slot-cycles.
+        assert!((s.steady_state_density() - 2.0 / 12.0).abs() < 1e-6);
+    }
+
+    #[test]
+    fn materialize_pipeline_single_stage_identity() {
+        // All nodes in one stage (cycle < ii). Prologue and epilogue
+        // collapse to zero; steady state has K * II packets.
+        let mut p0 = Packet { cycle: 0, slots: Default::default() };
+        p0.set(Slot::A, 0);
+        let mut p1 = Packet { cycle: 1, slots: Default::default() };
+        p1.set(Slot::B, 1);
+        let s = Schedule { packets: vec![p0, p1], ii: 2 };
+        let out = s.materialize_pipeline(100);
+        assert_eq!(s.stage_count(), 1);
+        assert_eq!(out.len(), 100 * 2);
+        // Every even cycle has slot A filled, odd has slot B.
+        assert!(out[0].slots[Slot::A as usize].is_some());
+        assert!(out[1].slots[Slot::B as usize].is_some());
+    }
+
+    #[test]
+    fn materialize_pipeline_multi_stage_shape() {
+        // Two-stage schedule at II=2: cycles 0, 1 (stage 0) and cycle 3 (stage 1).
+        let mut p0 = Packet { cycle: 0, slots: Default::default() };
+        p0.set(Slot::A, 0);
+        let mut p1 = Packet { cycle: 1, slots: Default::default() };
+        p1.set(Slot::B, 1);
+        let mut p2 = Packet { cycle: 3, slots: Default::default() };
+        p2.set(Slot::V, 2);
+        let s = Schedule { packets: vec![p0, p1, p2], ii: 2 };
+        assert_eq!(s.stage_count(), 2);
+        // Prologue = (S-1)*II = 2, steady = K*II = 200, epilogue = 2.
+        let out = s.materialize_pipeline(100);
+        assert_eq!(out.len(), 2 + 200 + 2);
+    }
+
+    #[test]
+    fn materialize_bytes_length_equals_packets_times_sixteen() {
+        let mut p0 = Packet { cycle: 0, slots: Default::default() };
+        p0.set(Slot::A, 0);
+        let mut p1 = Packet { cycle: 1, slots: Default::default() };
+        p1.set(Slot::B, 1);
+        let s = Schedule { packets: vec![p0, p1], ii: 2 };
+        // Dummy encoder: each packet turns into 16 bytes filled with its
+        // `cycle` number so we can both check the length and verify we
+        // called the closure once per emitted packet.
+        let bytes = s.materialize_bytes(10, |p| [p.cycle as u8; 16]);
+        assert_eq!(bytes.len(), s.materialize_pipeline(10).len() * 16);
+        // Byte 0 of cycle N is N (mod 256).
+        for (i, chunk) in bytes.chunks_exact(16).enumerate() {
+            assert_eq!(chunk[0] as usize, i & 0xff);
+        }
+    }
+
+    #[test]
+    fn materialize_relocs_covers_bank_ops_only() {
+        // 3-node DAG: vlda + vldb + add. Only the first two are bank-ops.
+        let mut dag = Dag::new();
+        dag.push("vlda", vec![]);
+        dag.push("vldb", vec![]);
+        dag.push("add", vec![]);
+        let mut isa = real_isa();
+        isa.instrs.insert(
+            "add".into(),
+            InstrDesc {
+                mnemonic: "add".into(),
+                slot: Slot::S,
+                latency: 1,
+                operands: vec![],
+                resource_mask: 0,
+                encoding: vec![],
+            },
+        );
+        let sched = ListScheduler.schedule(&dag, &isa).unwrap();
+        let relocs = sched.materialize_relocs(1, &dag);
+        assert_eq!(relocs.len(), 2, "exactly one reloc per bank op");
+        let syms: Vec<_> = relocs.iter().map(|(_, _, s)| s.as_str()).collect();
+        // node 0 (vlda, id=0) → bmll1; node 1 (vldb, id=1) → bmlh2.
+        assert!(syms.contains(&"bmll1"), "got {:?}", syms);
+        assert!(syms.contains(&"bmlh2"), "got {:?}", syms);
+        for (_, r_type, _) in &relocs {
+            assert_eq!(*r_type, R_AIE_41);
+        }
+    }
+
+    #[test]
+    fn materialize_relocs_scales_with_iterations() {
+        // Pipelined schedule: K iterations should amplify reloc count.
+        let mut dag = Dag::new();
+        dag.push("vlda", vec![]);
+        dag.push("vldb", vec![]);
+        let m = ModuloScheduler::default();
+        let sched = m.schedule(&dag, &real_isa()).unwrap();
+        let r1 = sched.materialize_relocs(1, &dag).len();
+        let r100 = sched.materialize_relocs(100, &dag).len();
+        assert!(r100 > r1);
+    }
+
+    #[test]
+    fn is_bank_regname_accepts_canonical_forms() {
+        assert!(is_bank_regname("p0"));
+        assert!(is_bank_regname("p7"));
+        assert!(is_bank_regname("bmll1"));
+        assert!(is_bank_regname("bmlh4"));
+        assert!(!is_bank_regname("m0"));
+        assert!(!is_bank_regname("x3"));
+        assert!(!is_bank_regname("p"));
+        assert!(!is_bank_regname(""));
     }
 
     #[test]
