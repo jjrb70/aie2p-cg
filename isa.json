@@ -1,0 +1,612 @@
+{
+  "instrs": {
+    "acq": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "acq",
+      "operands": [],
+      "resource_mask": 512,
+      "slot": "S"
+    },
+    "add": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "add",
+      "operands": [],
+      "resource_mask": 64,
+      "slot": "A"
+    },
+    "add.nc": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "add.nc",
+      "operands": [],
+      "resource_mask": 64,
+      "slot": "X"
+    },
+    "and": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "and",
+      "operands": [],
+      "resource_mask": 64,
+      "slot": "B"
+    },
+    "ashl": {
+      "encoding": [],
+      "latency": 4,
+      "mnemonic": "ashl",
+      "operands": [],
+      "resource_mask": 64,
+      "slot": "B"
+    },
+    "eq": {
+      "encoding": [],
+      "latency": 4,
+      "mnemonic": "eq",
+      "operands": [],
+      "resource_mask": 64,
+      "slot": "B"
+    },
+    "eqz": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "eqz",
+      "operands": [],
+      "resource_mask": 64,
+      "slot": "A"
+    },
+    "event": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "event",
+      "operands": [],
+      "resource_mask": 512,
+      "slot": "S"
+    },
+    "ge": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "ge",
+      "operands": [],
+      "resource_mask": 64,
+      "slot": "A"
+    },
+    "j": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "j",
+      "operands": [],
+      "resource_mask": 256,
+      "slot": "A"
+    },
+    "jl": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "jl",
+      "operands": [],
+      "resource_mask": 256,
+      "slot": "S"
+    },
+    "jnz": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "jnz",
+      "operands": [],
+      "resource_mask": 256,
+      "slot": "A"
+    },
+    "jz": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "jz",
+      "operands": [],
+      "resource_mask": 256,
+      "slot": "A"
+    },
+    "lda": {
+      "encoding": [],
+      "latency": 4,
+      "mnemonic": "lda",
+      "operands": [],
+      "resource_mask": 1,
+      "slot": "A"
+    },
+    "lda.s16": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "lda.s16",
+      "operands": [],
+      "resource_mask": 1,
+      "slot": "A"
+    },
+    "lda.s8": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "lda.s8",
+      "operands": [],
+      "resource_mask": 1,
+      "slot": "A"
+    },
+    "lshl": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "lshl",
+      "operands": [],
+      "resource_mask": 64,
+      "slot": "B"
+    },
+    "lt": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "lt",
+      "operands": [],
+      "resource_mask": 64,
+      "slot": "A"
+    },
+    "ltu": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "ltu",
+      "operands": [],
+      "resource_mask": 64,
+      "slot": "S"
+    },
+    "mac": {
+      "encoding": [],
+      "latency": 4,
+      "mnemonic": "mac",
+      "operands": [],
+      "resource_mask": 16,
+      "slot": "A"
+    },
+    "mov": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "mov",
+      "operands": [],
+      "resource_mask": 64,
+      "slot": "B"
+    },
+    "mova": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "mova",
+      "operands": [],
+      "resource_mask": 64,
+      "slot": "A"
+    },
+    "movs": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "movs",
+      "operands": [],
+      "resource_mask": 64,
+      "slot": "A"
+    },
+    "movx": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "movx",
+      "operands": [],
+      "resource_mask": 64,
+      "slot": "S"
+    },
+    "movxm": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "movxm",
+      "operands": [],
+      "resource_mask": 64,
+      "slot": "A"
+    },
+    "mul": {
+      "encoding": [],
+      "latency": 4,
+      "mnemonic": "mul",
+      "operands": [],
+      "resource_mask": 16,
+      "slot": "B"
+    },
+    "ne": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "ne",
+      "operands": [],
+      "resource_mask": 64,
+      "slot": "S"
+    },
+    "nez": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "nez",
+      "operands": [],
+      "resource_mask": 64,
+      "slot": "A"
+    },
+    "nop": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "nop",
+      "operands": [],
+      "resource_mask": 0,
+      "slot": "A"
+    },
+    "or": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "or",
+      "operands": [],
+      "resource_mask": 64,
+      "slot": "A"
+    },
+    "padda": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "padda",
+      "operands": [],
+      "resource_mask": 8,
+      "slot": "A"
+    },
+    "paddb": {
+      "encoding": [],
+      "latency": 4,
+      "mnemonic": "paddb",
+      "operands": [],
+      "resource_mask": 8,
+      "slot": "B"
+    },
+    "padds": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "padds",
+      "operands": [],
+      "resource_mask": 8,
+      "slot": "S"
+    },
+    "paddxm": {
+      "encoding": [],
+      "latency": 4,
+      "mnemonic": "paddxm",
+      "operands": [],
+      "resource_mask": 8,
+      "slot": "B"
+    },
+    "rel": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "rel",
+      "operands": [],
+      "resource_mask": 512,
+      "slot": "A"
+    },
+    "ret": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "ret",
+      "operands": [],
+      "resource_mask": 256,
+      "slot": "A"
+    },
+    "sel.eqz": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "sel.eqz",
+      "operands": [],
+      "resource_mask": 64,
+      "slot": "A"
+    },
+    "sel.nez": {
+      "encoding": [],
+      "latency": 4,
+      "mnemonic": "sel.nez",
+      "operands": [],
+      "resource_mask": 64,
+      "slot": "B"
+    },
+    "st": {
+      "encoding": [],
+      "latency": 2,
+      "mnemonic": "st",
+      "operands": [],
+      "resource_mask": 4,
+      "slot": "B"
+    },
+    "st.s16": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "st.s16",
+      "operands": [],
+      "resource_mask": 4,
+      "slot": "A"
+    },
+    "st.s8": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "st.s8",
+      "operands": [],
+      "resource_mask": 4,
+      "slot": "A"
+    },
+    "sub": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "sub",
+      "operands": [],
+      "resource_mask": 64,
+      "slot": "S"
+    },
+    "vadd.32": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "vadd.32",
+      "operands": [],
+      "resource_mask": 128,
+      "slot": "M"
+    },
+    "vadd.8": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "vadd.8",
+      "operands": [],
+      "resource_mask": 128,
+      "slot": "A"
+    },
+    "vadd.f": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "vadd.f",
+      "operands": [],
+      "resource_mask": 128,
+      "slot": "B"
+    },
+    "vaddmac": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "vaddmac",
+      "operands": [],
+      "resource_mask": 16,
+      "slot": "S"
+    },
+    "vbcst.16": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "vbcst.16",
+      "operands": [],
+      "resource_mask": 32,
+      "slot": "A"
+    },
+    "vbcst.32": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "vbcst.32",
+      "operands": [],
+      "resource_mask": 32,
+      "slot": "S"
+    },
+    "vbcst.64": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "vbcst.64",
+      "operands": [],
+      "resource_mask": 32,
+      "slot": "A"
+    },
+    "vbcst.8": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "vbcst.8",
+      "operands": [],
+      "resource_mask": 32,
+      "slot": "S"
+    },
+    "vclr": {
+      "encoding": [],
+      "latency": 2,
+      "mnemonic": "vclr",
+      "operands": [],
+      "resource_mask": 128,
+      "slot": "X"
+    },
+    "vconv.bf16.fp32": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "vconv.bf16.fp32",
+      "operands": [],
+      "resource_mask": 128,
+      "slot": "A"
+    },
+    "vextbcst.128": {
+      "encoding": [],
+      "latency": 4,
+      "mnemonic": "vextbcst.128",
+      "operands": [],
+      "resource_mask": 32,
+      "slot": "B"
+    },
+    "vextbcstshfl.64": {
+      "encoding": [],
+      "latency": 4,
+      "mnemonic": "vextbcstshfl.64",
+      "operands": [],
+      "resource_mask": 32,
+      "slot": "B"
+    },
+    "vextract.16": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "vextract.16",
+      "operands": [],
+      "resource_mask": 32,
+      "slot": "S"
+    },
+    "vextract.32": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "vextract.32",
+      "operands": [],
+      "resource_mask": 32,
+      "slot": "A"
+    },
+    "vinsert.32": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "vinsert.32",
+      "operands": [],
+      "resource_mask": 32,
+      "slot": "A"
+    },
+    "vlda": {
+      "encoding": [],
+      "latency": 4,
+      "mnemonic": "vlda",
+      "operands": [],
+      "resource_mask": 1,
+      "slot": "A"
+    },
+    "vldb": {
+      "encoding": [],
+      "latency": 4,
+      "mnemonic": "vldb",
+      "operands": [],
+      "resource_mask": 2,
+      "slot": "B"
+    },
+    "vldb.unpack": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "vldb.unpack",
+      "operands": [],
+      "resource_mask": 2,
+      "slot": "A"
+    },
+    "vmac": {
+      "encoding": [],
+      "latency": 4,
+      "mnemonic": "vmac",
+      "operands": [],
+      "resource_mask": 16,
+      "slot": "V"
+    },
+    "vmac.f": {
+      "encoding": [],
+      "latency": 4,
+      "mnemonic": "vmac.f",
+      "operands": [],
+      "resource_mask": 16,
+      "slot": "V"
+    },
+    "vmov": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "vmov",
+      "operands": [],
+      "resource_mask": 128,
+      "slot": "S"
+    },
+    "vmov.d": {
+      "encoding": [],
+      "latency": 2,
+      "mnemonic": "vmov.d",
+      "operands": [],
+      "resource_mask": 128,
+      "slot": "V"
+    },
+    "vmul": {
+      "encoding": [],
+      "latency": 2,
+      "mnemonic": "vmul",
+      "operands": [],
+      "resource_mask": 16,
+      "slot": "M"
+    },
+    "vmul.f": {
+      "encoding": [],
+      "latency": 2,
+      "mnemonic": "vmul.f",
+      "operands": [],
+      "resource_mask": 16,
+      "slot": "S"
+    },
+    "vsel.16": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "vsel.16",
+      "operands": [],
+      "resource_mask": 32,
+      "slot": "A"
+    },
+    "vsel.8": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "vsel.8",
+      "operands": [],
+      "resource_mask": 32,
+      "slot": "A"
+    },
+    "vshuffle": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "vshuffle",
+      "operands": [],
+      "resource_mask": 32,
+      "slot": "M"
+    },
+    "vsrs.4x": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "vsrs.4x",
+      "operands": [],
+      "resource_mask": 128,
+      "slot": "A"
+    },
+    "vst": {
+      "encoding": [],
+      "latency": 2,
+      "mnemonic": "vst",
+      "operands": [],
+      "resource_mask": 4,
+      "slot": "S"
+    },
+    "vst.128": {
+      "encoding": [],
+      "latency": 2,
+      "mnemonic": "vst.128",
+      "operands": [],
+      "resource_mask": 4,
+      "slot": "X"
+    },
+    "vst.conv.bf16.fp32": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "vst.conv.bf16.fp32",
+      "operands": [],
+      "resource_mask": 4,
+      "slot": "A"
+    },
+    "vst.srs.2x": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "vst.srs.2x",
+      "operands": [],
+      "resource_mask": 4,
+      "slot": "A"
+    },
+    "vst.srs.4x": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "vst.srs.4x",
+      "operands": [],
+      "resource_mask": 4,
+      "slot": "A"
+    },
+    "xor": {
+      "encoding": [],
+      "latency": 1,
+      "mnemonic": "xor",
+      "operands": [],
+      "resource_mask": 64,
+      "slot": "B"
+    }
+  }
+}

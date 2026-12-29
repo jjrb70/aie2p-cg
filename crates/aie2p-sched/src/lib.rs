@@ -362,4 +362,64 @@ mod tests {
         let s = m.schedule(&dag, &fake_isa()).unwrap();
         assert_eq!(s.packets.len(), 2);
     }
+
+    /// ISA populated by `tools/populate_resource_mask.py`: bit 0 = LOAD_PORT_A,
+    /// bit 1 = LOAD_PORT_B, bit 4 = MAC_PIPE. The bits here must stay in sync
+    /// with that script; see its docstring for the full table.
+    fn real_isa() -> IsaTable {
+        let mut t = IsaTable::default();
+        for (mnem, slot, mask, lat) in [
+            ("vlda",   Slot::A, 0b0000_0001u32, 4),
+            ("vldb",   Slot::B, 0b0000_0010u32, 4),
+            ("vmac",   Slot::V, 0b0001_0000u32, 4),
+            ("vmac.f", Slot::V, 0b0001_0000u32, 4),
+        ] {
+            t.instrs.insert(
+                mnem.into(),
+                InstrDesc {
+                    mnemonic: mnem.into(),
+                    slot,
+                    latency: lat,
+                    operands: vec![],
+                    resource_mask: mask,
+                    encoding: vec![],
+                },
+            );
+        }
+        t
+    }
+
+    #[test]
+    fn two_vlda_cannot_pack_same_cycle() {
+        let mut dag = Dag::new();
+        dag.push("vlda", vec![]);
+        dag.push("vlda", vec![]);
+        let s = ListScheduler.schedule(&dag, &real_isa()).unwrap();
+        // Both want slot A AND LOAD_PORT_A — distinct cycles mandatory.
+        assert_eq!(s.packets.len(), 2);
+    }
+
+    #[test]
+    fn vlda_plus_vldb_pack_same_cycle() {
+        let mut dag = Dag::new();
+        dag.push("vlda", vec![]);
+        dag.push("vldb", vec![]);
+        let s = ListScheduler.schedule(&dag, &real_isa()).unwrap();
+        // Different slot + different load port — must pack in one packet.
+        assert_eq!(s.packets.len(), 1);
+    }
+
+    #[test]
+    fn mac_pipe_shared_across_slots_blocks_coissue() {
+        // Post-S1.5: vmac and vmac.f both land in slot V (shared V-slot
+        // MAC pipe on AIE2P). The scheduler's slot check alone blocks
+        // co-issue; the MAC_PIPE bit remains as the across-slot guard
+        // for future ops (e.g. vmul in slot M) that would otherwise
+        // steal the pipe.
+        let mut dag = Dag::new();
+        dag.push("vmac", vec![]);
+        dag.push("vmac.f", vec![]);
+        let s = ListScheduler.schedule(&dag, &real_isa()).unwrap();
+        assert_eq!(s.packets.len(), 2);
+    }
 }
