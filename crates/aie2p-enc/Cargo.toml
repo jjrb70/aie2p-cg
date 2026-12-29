@@ -9,3 +9,6 @@ aie2p-isa.workspace = true
 aie2p-sched.workspace = true
 bitvec.workspace = true
 thiserror.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

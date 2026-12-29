@@ -43,6 +43,7 @@ dependencies = [
  "aie2p-isa",
  "aie2p-sched",
  "bitvec",
+ "serde_json",
  "thiserror",
 ]
 
