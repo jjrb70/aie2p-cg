@@ -51,6 +51,7 @@ name = "aie2p-fe"
 version = "0.0.1"
 dependencies = [
  "aie2p-isa",
+ "aie2p-regalloc",
  "aie2p-sched",
  "serde",
  "serde_json",
@@ -71,6 +72,7 @@ name = "aie2p-regalloc"
 version = "0.0.1"
 dependencies = [
  "aie2p-isa",
+ "aie2p-sched",
  "thiserror",
 ]
 

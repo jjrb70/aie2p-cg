@@ -23,24 +23,14 @@ fn extract_global_symbols(src: &str) -> Vec<String> {
     out
 }
 
+/// Bank-aware live-range inference. S3 moved the mnemonic→bank rules
+/// into `aie2p_regalloc::bank_from_defop`; this thin wrapper preserves
+/// the main.rs call sites while delegating to the shared walker so the
+/// regalloc stage sees VecAM/VecBM/AccX/Pointer/Scalar per op instead
+/// of all-Scalar (the pre-S3 shape, which guaranteed spills for any
+/// kernel touching multiple banks).
 fn infer_live_ranges(dag: &aie2p_sched::Dag) -> Vec<aie2p_regalloc::LiveRange> {
-    use aie2p_isa::RegBank;
-    let mut last_use: std::collections::HashMap<u32, u32> = std::collections::HashMap::new();
-    for (i, node) in dag.nodes.iter().enumerate() {
-        for r in &node.reads {
-            last_use.insert(*r, i as u32);
-        }
-    }
-    dag.nodes
-        .iter()
-        .enumerate()
-        .map(|(i, node)| aie2p_regalloc::LiveRange {
-            vreg: node.id,
-            bank: RegBank::Scalar,
-            start: i as u32,
-            end: last_use.get(&node.id).copied().unwrap_or(i as u32) + 1,
-        })
-        .collect()
+    aie2p_regalloc::infer_live_ranges_banked(dag)
 }
 
 fn demo_isa() -> IsaTable {

@@ -6,4 +6,5 @@ license.workspace = true
 
 [dependencies]
 aie2p-isa.workspace = true
+aie2p-sched.workspace = true
 thiserror.workspace = true

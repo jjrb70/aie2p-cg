@@ -138,7 +138,7 @@ mod tests {
     fn empty_packet_matches_golden_bytes() {
         let dag = Dag::new();
         let isa = IsaTable::default();
-        let s = Schedule { packets: vec![Packet::default()] };
+        let s = Schedule { packets: vec![Packet::default()], ii: 0 };
         let packets = encode(&s, &dag, &isa).unwrap();
         assert_eq!(packets.len(), 1);
         let bytes = packets[0].to_le_bytes();
