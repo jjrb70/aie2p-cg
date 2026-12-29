@@ -24,8 +24,10 @@ dependencies = [
  "aie2p-isa",
  "aie2p-regalloc",
  "aie2p-sched",
+ "aie2p-xclbin",
  "anyhow",
  "clap",
+ "serde_json",
 ]
 
 [[package]]
@@ -83,6 +85,13 @@ version = "0.0.1"
 dependencies = [
  "aie2p-isa",
  "thiserror",
+]
+
+[[package]]
+name = "aie2p-xclbin"
+version = "0.0.1"
+dependencies = [
+ "anyhow",
 ]
 
 [[package]]

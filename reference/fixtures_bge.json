@@ -1,0 +1,72 @@
+{
+  "asm_obj_bytes_match": true,
+  "empty_packet": [
+    225,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    91,
+    1,
+    32,
+    0,
+    0,
+    0,
+    0
+  ],
+  "fixtures": {
+    "padda": "7967680300000000005b012000000000",
+    "vlda": "79351d0000000000005b012000000000",
+    "vldb": "f9b42c3900000000005b012000000000",
+    "vmac.f": "a981141800000000005b012000000000",
+    "vst": "f913150800000000005b012000000000"
+  },
+  "reference_asm": "reference/bf16_tune_matmul_bf16_f32_0a377372.asm",
+  "reference_obj": "reference/peano_bulk/bf16_tune_matmul_bf16_f32_0a377372.o",
+  "sources": {
+    "padda": {
+      "asm_text": "padda\t [p3], m3",
+      "cooccurring": [],
+      "offset": 96,
+      "pkt_len": 4,
+      "sample_hex": "98676803000000000000000000000000",
+      "slot": "A"
+    },
+    "vlda": {
+      "asm_text": "vlda\t bmlh2, [p0], #0x40",
+      "cooccurring": [],
+      "offset": 166,
+      "pkt_len": 4,
+      "sample_hex": "98351d00000000000000000000000000",
+      "slot": "A"
+    },
+    "vldb": {
+      "asm_text": "vldb\t x2, [p1], #0x80",
+      "cooccurring": [],
+      "offset": 38,
+      "pkt_len": 4,
+      "sample_hex": "18b42c39000000000000000000000000",
+      "slot": "B"
+    },
+    "vmac.f": {
+      "asm_text": "vmac.f\tdm0, dm0, x10, x4, r3",
+      "cooccurring": [],
+      "offset": 798,
+      "pkt_len": 4,
+      "sample_hex": "48811418000000000000000000000000",
+      "slot": "V"
+    },
+    "vst": {
+      "asm_text": "vst\t x4, [p0, #0x40]",
+      "cooccurring": [],
+      "offset": 66,
+      "pkt_len": 4,
+      "sample_hex": "18131508000000000000000000000000",
+      "slot": "A"
+    }
+  }
+}

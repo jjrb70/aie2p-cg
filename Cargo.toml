@@ -7,6 +7,7 @@ members = [
     "crates/aie2p-enc",
     "crates/aie2p-elf",
     "crates/aie2p-fe",
+    "crates/aie2p-xclbin",
     "crates/aie2p-cg",
 ]
 
@@ -22,6 +23,7 @@ aie2p-regalloc = { path = "crates/aie2p-regalloc" }
 aie2p-enc = { path = "crates/aie2p-enc" }
 aie2p-elf = { path = "crates/aie2p-elf" }
 aie2p-fe = { path = "crates/aie2p-fe" }
+aie2p-xclbin = { path = "crates/aie2p-xclbin" }
 
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

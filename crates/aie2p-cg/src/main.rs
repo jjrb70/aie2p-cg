@@ -125,6 +125,30 @@ enum Cmd {
         /// emits for load/store templates.
         #[arg(long)]
         emit_reloc: bool,
+        /// Optional path to a JSON fixtures file (see
+        /// tools/capture_fixtures.py). Each entry's bytes are merged into
+        /// `IsaTable.fixtures` before the MultiSlotEncoder is built so
+        /// BGE-attn-out mnemonics (vlda, vldb, vmac.f, padda, vst) emit
+        /// real Peano bytes instead of falling back to the empty-nop
+        /// packet. File shape: `{"fixtures": {"<mnem>": "<32-hex>", ...}}`.
+        #[arg(long)]
+        fixtures: Option<PathBuf>,
+    },
+    /// S10 end-to-end: run the S9 ELF pipeline, then wrap the
+    /// resulting `.o` plus a canned NPU instruction stream into a
+    /// loadable `.xclbin` via `aie2p_xclbin::pack_xclbin`.
+    SmokeS10 {
+        #[arg(long, default_value = "/tmp/aie2p_cg_s10.xclbin")]
+        out: PathBuf,
+        #[arg(long, default_value_t = 100)]
+        iterations: u32,
+        #[arg(long, default_value = "bge_attn_out_inner_k")]
+        symbol: String,
+        /// Path to the NPU instruction stream (insts.bin) to embed.
+        /// Defaults to the small canned stream from the npu_demo
+        /// corpus when available; otherwise a synthetic 16-byte NOP.
+        #[arg(long)]
+        insts: Option<PathBuf>,
     },
     /// Disassemble an ELF with llvm-objdump and print the result.
     /// Used to sanity-check an emitted ELF against real Peano output.
@@ -431,13 +455,46 @@ fn main() -> Result<()> {
                 relocs_owned.len()
             );
         }
-        Cmd::SmokeS9 { out, iterations, symbol, emit_reloc } => {
+        Cmd::SmokeS9 { out, iterations, symbol, emit_reloc, fixtures } => {
             use aie2p_fe::kernels::bge_attn_out_bf16;
             use aie2p_sched::prologue::{prologue_for_shape, epilogue_for_shape};
             let dag = bge_attn_out_bf16::build_dag();
             let sched = ModuloScheduler::default()
                 .schedule(&dag, &isa)
                 .context("modulo schedule")?;
+            // Optionally splice capture_fixtures.py output into IsaTable
+            // before building the encoder. Keeps MultiSlotEncoder's API
+            // untouched (it still reads `isa.fixtures`) while giving
+            // SmokeS9 a way to light up BGE-attn-out mnemonics without
+            // regenerating isa.json or disturbing reference/encodings.json.
+            let mut isa = isa;
+            let mut injected = 0usize;
+            if let Some(ref fx_path) = fixtures {
+                let raw = std::fs::read_to_string(fx_path)
+                    .with_context(|| format!("read {}", fx_path.display()))?;
+                let v: serde_json::Value = serde_json::from_str(&raw)
+                    .with_context(|| format!("parse {}", fx_path.display()))?;
+                if let Some(map) = v.get("fixtures").and_then(|x| x.as_object()) {
+                    for (mnem, val) in map {
+                        let hex = val.as_str().unwrap_or("");
+                        let bytes = (0..hex.len())
+                            .step_by(2)
+                            .filter_map(|i| u8::from_str_radix(&hex[i..i + 2], 16).ok())
+                            .collect::<Vec<u8>>();
+                        if bytes.len() == 16 {
+                            let mut arr = [0u8; 16];
+                            arr.copy_from_slice(&bytes);
+                            isa.fixtures.insert(mnem.clone(), arr);
+                            injected += 1;
+                        }
+                    }
+                }
+                eprintln!(
+                    "aie2p-cg S9: injected {} fixtures from {}",
+                    injected,
+                    fx_path.display()
+                );
+            }
             let enc = MultiSlotEncoder::new(&isa);
             let body = sched.materialize_bytes(iterations, |pkt| {
                 enc.encode(pkt, &dag).unwrap_or(EMPTY_PACKET_BYTES)
@@ -466,6 +523,50 @@ fn main() -> Result<()> {
                 body.len(),
                 epilogue.len(),
                 elf.len(),
+                out.display(),
+            );
+        }
+        Cmd::SmokeS10 { out, iterations, symbol, insts } => {
+            use aie2p_fe::kernels::bge_attn_out_bf16;
+            use aie2p_sched::prologue::{prologue_for_shape, epilogue_for_shape};
+            let dag = bge_attn_out_bf16::build_dag();
+            let sched = ModuloScheduler::default()
+                .schedule(&dag, &isa)
+                .context("modulo schedule")?;
+            let enc = MultiSlotEncoder::new(&isa);
+            let body = sched.materialize_bytes(iterations, |pkt| {
+                enc.encode(pkt, &dag).unwrap_or(EMPTY_PACKET_BYTES)
+            });
+            let prologue = prologue_for_shape(2048, 768, 768);
+            let epilogue = epilogue_for_shape(2048, 768, 768);
+            let elf = aie2p_elf::build_kernel_elf(prologue, &body, epilogue, &symbol, &[])
+                .context("build_kernel_elf")?;
+            let insts_bytes = match insts {
+                Some(p) => std::fs::read(&p).with_context(|| p.display().to_string())?,
+                None => {
+                    let default_insts = std::path::Path::new(
+                        "/home/asus/Schreibtisch/mein-code/aiec/npu_demo/insts_main_seq.bin",
+                    );
+                    if default_insts.exists() {
+                        std::fs::read(default_insts)
+                            .with_context(|| default_insts.display().to_string())?
+                    } else {
+                        vec![0u8; 16]
+                    }
+                }
+            };
+            let spec = aie2p_xclbin::PartitionSpec::default();
+            let xclbin = aie2p_xclbin::pack_xclbin(&elf, &insts_bytes, &spec)
+                .context("pack_xclbin")?;
+            if let Some(parent) = out.parent() {
+                std::fs::create_dir_all(parent).ok();
+            }
+            std::fs::write(&out, &xclbin).with_context(|| out.display().to_string())?;
+            eprintln!(
+                "aie2p-cg S10: elf={} B, insts={} B, xclbin={} B, out={}",
+                elf.len(),
+                insts_bytes.len(),
+                xclbin.len(),
                 out.display(),
             );
         }

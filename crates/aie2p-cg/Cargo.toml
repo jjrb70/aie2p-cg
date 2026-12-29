@@ -15,5 +15,7 @@ aie2p-regalloc.workspace = true
 aie2p-enc.workspace = true
 aie2p-elf.workspace = true
 aie2p-fe.workspace = true
+aie2p-xclbin.workspace = true
 clap.workspace = true
 anyhow.workspace = true
+serde_json.workspace = true
