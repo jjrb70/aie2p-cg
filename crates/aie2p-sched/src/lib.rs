@@ -1,4 +1,4 @@
-use aie2p_isa::{InstrDesc, IsaTable, Slot};
+use aie2p_isa::{InstrDesc, IsaTable, RegBank, Slot};
 use std::collections::HashMap;
 
 pub type NodeId = u32;
@@ -14,6 +14,13 @@ pub struct Node {
     /// Optional 16-byte operand-bit override. Non-zero bits here are spliced
     /// into the opcode's operand_mask at encode time.
     pub operand_bits: Option<[u8; 16]>,
+    /// Per-operand-position register tokens (e.g. `["bmll1", "x0", "dm2"]`).
+    /// Consumed by the encoder's `splice_operand` to overlay per-register bit
+    /// patterns from `IsaTable::register_encodings` on top of the fixture.
+    pub operand_names: Vec<String>,
+    /// Register bank the node's result lands in. Populated by S3 live-range
+    /// analysis; hand-built DAGs may leave this `None` as a TODO.
+    pub bank: Option<RegBank>,
 }
 
 #[derive(Debug, Clone)]
@@ -43,12 +50,22 @@ impl Dag {
             reads,
             loop_reads,
             operand_bits: None,
+            operand_names: Vec::new(),
+            bank: None,
         });
         id
     }
 
     pub fn set_operand_bits(&mut self, id: NodeId, bits: [u8; 16]) {
         self.nodes[id as usize].operand_bits = Some(bits);
+    }
+
+    pub fn set_operand_names(&mut self, id: NodeId, names: Vec<String>) {
+        self.nodes[id as usize].operand_names = names;
+    }
+
+    pub fn set_bank(&mut self, id: NodeId, bank: RegBank) {
+        self.nodes[id as usize].bank = Some(bank);
     }
 
     pub fn is_loop(&self) -> bool {
@@ -86,6 +103,8 @@ impl Packet {
 #[derive(Debug, Clone, Default)]
 pub struct Schedule {
     pub packets: Vec<Packet>,
+    /// Initiation interval. 0 for the non-modulo list scheduler.
+    pub ii: u32,
 }
 
 impl Schedule {
@@ -96,6 +115,46 @@ impl Schedule {
         let sum: f32 = self.packets.iter().map(Packet::density).sum();
         sum / self.packets.len() as f32
     }
+}
+
+/// Minimal ISA subset sufficient to schedule the S2 BGE attn-out inner-K
+/// tile (vlda / vldb / vmac.f / vshuffle / padda / vst). Bits must stay in
+/// sync with `tools/populate_resource_mask.py` — same mapping as the full
+/// `isa.json`: bit 0 LOAD_PORT_A, bit 1 LOAD_PORT_B, bit 3 PTR_UPDATE,
+/// bit 4 MAC_PIPE, bit 5 SHUFFLE, bit 2 STORE_PORT.
+pub fn real_isa_subset() -> IsaTable {
+    use aie2p_isa::InstrDesc;
+    let mut t = IsaTable::default();
+    // Slots re-calibrated from the Peano oracle .LBB0_2/.LBB0_3 (S1.5):
+    // packet 0x1b0 is a full 6-slot long-format print whose canonical
+    // order is `A; B; S; X; M; V`. It reads
+    //   `vlda; vldb; nops; nopx; vextbcst.128; vmac.f`
+    // so vmac.f lands in slot V (not B) and shuffle/broadcast lands in
+    // slot M (not A). vmac and vmac.f therefore share slot V; the
+    // MAC_PIPE bit continues to enforce the shared-pipe hazard.
+    for (mnem, slot, mask, lat) in [
+        ("vlda",     Slot::A, 0b0000_0001u32, 4),
+        ("vldb",     Slot::B, 0b0000_0010u32, 4),
+        ("vmac",     Slot::V, 0b0001_0000u32, 4),
+        ("vmac.f",   Slot::V, 0b0001_0000u32, 4),
+        ("padda",    Slot::A, 0b0000_1000u32, 1),
+        ("padds",    Slot::S, 0b0000_1000u32, 1),
+        ("vshuffle", Slot::M, 0b0010_0000u32, 1),
+        ("vst",      Slot::S, 0b0000_0100u32, 2),
+    ] {
+        t.instrs.insert(
+            mnem.into(),
+            InstrDesc {
+                mnemonic: mnem.into(),
+                slot,
+                latency: lat,
+                operands: vec![],
+                resource_mask: mask,
+                encoding: vec![],
+            },
+        );
+    }
+    t
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -187,7 +246,8 @@ impl Scheduler for ModuloScheduler {
     fn schedule(&self, dag: &Dag, isa: &IsaTable) -> Result<Schedule, SchedError> {
         let mii = self.compute_mii(dag, isa)?;
         for ii in mii..=self.max_ii {
-            if let Some(s) = try_modulo(dag, isa, ii)? {
+            if let Some(mut s) = try_modulo(dag, isa, ii)? {
+                s.ii = ii;
                 return Ok(s);
             }
         }
@@ -235,7 +295,7 @@ fn try_modulo(dag: &Dag, isa: &IsaTable, ii: u32) -> Result<Option<Schedule>, Sc
     }
     let mut packets: Vec<_> = by_cycle.into_values().collect();
     packets.sort_by_key(|p| p.cycle);
-    Ok(Some(Schedule { packets }))
+    Ok(Some(Schedule { packets, ii: 0 }))
 }
 
 fn rec_mii(dag: &Dag, isa: &IsaTable) -> Result<u32, SchedError> {

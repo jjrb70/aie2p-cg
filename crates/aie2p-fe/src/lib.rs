@@ -21,6 +21,7 @@ pub mod chess_chain;
 pub mod composer;
 pub mod intrinsics;
 pub mod isel;
+pub mod kernels;
 pub mod labels;
 pub mod loop_detect;
 pub mod modulo_addr;

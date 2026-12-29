@@ -683,7 +683,7 @@ fn main() -> Result<()> {
                         }
                     }
                 }
-                s = Schedule { packets: new_packets };
+                s = Schedule { packets: new_packets, ii: s.ii };
             }
             // Minimal regalloc pass: one scalar live-range per node writing
             // a result. Point #3 (--auto-regs): splice allocated preg
