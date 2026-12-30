@@ -55,24 +55,17 @@ pub const VMUL_V16I32: &[u8] = &[
     0x00, 0x00, 0x00, 0x00,
 ];
 
-/// vmac (`@llvm.fmuladd.*` / `@llvm.aie2p.acc32.*`) — Peano previously
-/// refused to lower isolated forms. S12 fixture capture
-/// (`tools/capture_matmul_vmac.py`, 2026-12-30) shows this is wrong:
-/// `reference/fixtures_matmul_vmac.json` records 5 solo-vmac 4-byte
-/// half-packets extracted from
-/// `reference/peano_asm/bf16_tune_matmul_bf16_f32_0a377372.asm`
-/// (0x31e..0x32e), e.g. `48 81 14 18` for
-/// `vmac.f dm0, dm0, x10, x4, r3`. See `VmacFSolo` below for the
-/// parametric encoder; bit-fields derived in
-/// `reference/operand_masks_vmac_solo.json`. Majority form (50/64
-/// samples) is still an 8-byte pair with `vextbcst.{128,shfl.64}` —
-/// see the `buckets` field in the fixtures file.
-pub const VMAC_TODO: &[u8] = &[
-    0x18, 0x00, 0x28, 0x10,
-    0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00,
-];
+// vmac was a 16-byte all-zero placeholder (`VMAC_TODO`) in earlier
+// S-phases because Peano was believed to refuse isolated vmac
+// lowering. S12 fixture capture (tools/capture_matmul_vmac.py,
+// 2026-12-30) falsified that: see `VmacFSolo` (4 B isolated),
+// `VmacFPairedBcst128` and `VmacFPairedBcstShfl64` (8 B paired with a
+// broadcast slot) below, each with a round-trip test against the
+// Peano samples. The dispatch path for `vmac`/`llvm.fmuladd.v16f32`
+// goes through `VmacBuilder::encode()` at the bottom of this file —
+// it needs operands and cannot ride the const-template path.
+// `sem_matmul::template_for("vmac")` still serves the 16-byte
+// full-VLIW form used by the mc_C8_T4 matmul (dm3, dm3, x0, x2, r1).
 
 /// 4-byte solo `vmac.f` packet. Encoded little-endian; opcode-fixed
 /// bits are `0x18000148`, operand-mask is `0x0007f6e0`.
@@ -215,7 +208,8 @@ impl VmacFPairedBcstShfl64 {
     }
 }
 
-/// Dispatch by LLVM op name or intrinsic name.
+/// Dispatch by LLVM op name or intrinsic name. `vmac` is not in here:
+/// it needs operand input and goes through [`VmacBuilder`] instead.
 pub fn template_for(name: &str) -> Option<&'static [u8]> {
     match name {
         "vadd" | "add_v16i32" | "add <16 x i32>" => Some(VADD_V16I32),
@@ -224,11 +218,55 @@ pub fn template_for(name: &str) -> Option<&'static [u8]> {
         "vmul"
         | "mul_v16i32"
         | "llvm.aie2p.vmul.i32.v16i32" => Some(VMUL_V16I32),
-        "vmac"
-        | "llvm.fmuladd.v16f32"
-        | "llvm.aie2p.acc32.vmac" => Some(VMAC_TODO),
         _ => None,
     }
+}
+
+/// All three vmac packet shapes extracted from Peano output. The caller
+/// chooses a variant by the mnemonic context it just parsed (isolated
+/// `vmac.f`, or paired with a `vextbcst.128` / `vextbcstshfl.64`) and
+/// supplies the operands; `encode` returns the exact bytes Peano would
+/// emit.
+///
+/// Returns `Vec<u8>` instead of `[u8; N]` because the three variants
+/// have different lengths (4, 8, 8) and the enum unifies dispatch.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum VmacBuilder {
+    /// 4-byte isolated vmac.f (bf16 matmul tuning passes).
+    Solo(VmacFSolo),
+    /// 8-byte vmac.f + vextbcst.128 half-packet.
+    PairedBcst128(VmacFPairedBcst128),
+    /// 8-byte vmac.f + vextbcstshfl.64 half-packet.
+    PairedBcstShfl64(VmacFPairedBcstShfl64),
+}
+
+impl VmacBuilder {
+    pub fn encode(&self) -> Vec<u8> {
+        match self {
+            Self::Solo(x) => x.encode().to_vec(),
+            Self::PairedBcst128(x) => x.encode().to_vec(),
+            Self::PairedBcstShfl64(x) => x.encode().to_vec(),
+        }
+    }
+
+    pub fn packet_len(&self) -> usize {
+        match self {
+            Self::Solo(_) => 4,
+            Self::PairedBcst128(_) | Self::PairedBcstShfl64(_) => 8,
+        }
+    }
+}
+
+impl From<VmacFSolo> for VmacBuilder {
+    fn from(v: VmacFSolo) -> Self { Self::Solo(v) }
+}
+
+impl From<VmacFPairedBcst128> for VmacBuilder {
+    fn from(v: VmacFPairedBcst128) -> Self { Self::PairedBcst128(v) }
+}
+
+impl From<VmacFPairedBcstShfl64> for VmacBuilder {
+    fn from(v: VmacFPairedBcstShfl64) -> Self { Self::PairedBcstShfl64(v) }
 }
 
 #[cfg(test)]
@@ -242,7 +280,6 @@ mod tests {
             VSUB_V16I32,
             VAND_V16I32,
             VMUL_V16I32,
-            VMAC_TODO,
         ] {
             assert!(!t.is_empty(), "template must be non-empty");
             assert_eq!(t.len() % 2, 0, "VLIW packets are even-byte-aligned");
@@ -252,13 +289,17 @@ mod tests {
     #[test]
     fn dispatch_hits_every_name() {
         for name in [
-            "vadd", "vsub", "vand", "vmul", "vmac",
+            "vadd", "vsub", "vand", "vmul",
             "add <16 x i32>", "sub <16 x i32>", "and <16 x i32>",
-            "llvm.aie2p.vmul.i32.v16i32", "llvm.fmuladd.v16f32",
+            "llvm.aie2p.vmul.i32.v16i32",
         ] {
             assert!(template_for(name).is_some(), "miss: {name}");
         }
         assert!(template_for("nope").is_none());
+        // vmac left the const-template dispatch in S12; it now rides
+        // the parametric VmacBuilder path (see test below).
+        assert!(template_for("vmac").is_none());
+        assert!(template_for("llvm.fmuladd.v16f32").is_none());
     }
 
     #[test]
@@ -325,6 +366,31 @@ mod tests {
         for (op, want) in cases {
             assert_eq!(&op.encode(), want, "sample {:?}", op);
         }
+    }
+
+    /// `VmacBuilder::encode` must produce exactly what the inner
+    /// struct's own `encode` does for every variant — this is the
+    /// contract the operand-patch path relies on once it starts
+    /// dispatching on mnemonic text. One sample per variant is enough
+    /// to catch any dispatch mistake; the per-struct tests above
+    /// already cover 15 Peano samples end-to-end.
+    #[test]
+    fn vmac_builder_dispatches_to_each_variant() {
+        let solo = VmacFSolo { dm_dst: 0, dm_src: 0, x1: 10, x2: 4, r: 3 };
+        let p128 = VmacFPairedBcst128 {
+            vmac_dm_dst: 4, vmac_dm_src: 4, vmac_x1: 10, vmac_x2: 1, vmac_r: 3,
+            bcst_dst: 1, bcst_src: 11, bcst_imm: 1,
+        };
+        let pshfl = VmacFPairedBcstShfl64 {
+            vmac_dm_dst: 2, vmac_dm_src: 2, vmac_x1: 8, vmac_x2: 1, vmac_r: 3,
+            bcst_dst: 10, bcst_src: 7, bcst_sh: 0,
+        };
+        assert_eq!(VmacBuilder::from(solo).encode(), solo.encode().to_vec());
+        assert_eq!(VmacBuilder::Solo(solo).packet_len(), 4);
+        assert_eq!(VmacBuilder::from(p128).encode(), p128.encode().to_vec());
+        assert_eq!(VmacBuilder::PairedBcst128(p128).packet_len(), 8);
+        assert_eq!(VmacBuilder::from(pshfl).encode(), pshfl.encode().to_vec());
+        assert_eq!(VmacBuilder::PairedBcstShfl64(pshfl).packet_len(), 8);
     }
 
     /// Representative subset of the 15 paired `vextbcstshfl.64` Peano

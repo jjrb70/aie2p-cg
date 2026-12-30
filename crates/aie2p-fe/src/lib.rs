@@ -45,6 +45,13 @@ pub mod sem_real_elfs;
 pub mod sem_real_kernels;
 pub mod sem_vec_arith;
 pub mod matmul_compose;
+
+// Parametric vmac encoders — S12 Builder path. Const-template dispatch
+// (`semantic_template`) does not cover these; use `VmacBuilder::encode`
+// directly once the caller has parsed operands from the mnemonic line.
+pub use sem_vec_arith::{
+    VmacBuilder, VmacFPairedBcst128, VmacFPairedBcstShfl64, VmacFSolo,
+};
 pub mod typed_ops;
 pub mod vec_operand_patch;
 pub mod vec_regalloc;
