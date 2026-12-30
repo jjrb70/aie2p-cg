@@ -139,3 +139,97 @@ fn vmac_lines_in_bf16_tune_asm_match_object_bytes() {
         "vmac bytes-parity: hit={hit} tried={tried} skipped_unparsed={skipped_unparsed}",
     );
 }
+
+/// Corpus-wide sweep: every `.asm` in `reference/peano_asm/` with a
+/// matching `.o` in `reference/peano_bulk/` is walked for vmac.f
+/// lines. Each parse-able line is routed through `semantic_vmac_build`
+/// and compared against the .o section bytes. The sweep reports the
+/// aggregate hit rate — a regression here says the parametric vmac
+/// path broke on a shape the fixture file didn't exercise.
+#[test]
+fn vmac_corpus_sweep_matches_object_bytes() {
+    let asm_dir = reference_path("reference/peano_asm");
+    let obj_dir = reference_path("reference/peano_bulk");
+    let entries: Vec<_> = fs::read_dir(&asm_dir)
+        .unwrap_or_else(|e| panic!("read_dir {}: {e}", asm_dir.display()))
+        .filter_map(Result::ok)
+        .filter(|e| e.path().extension().map_or(false, |x| x == "asm"))
+        .collect();
+    assert!(
+        entries.len() >= 100,
+        "expected ~500 asm files, found {}",
+        entries.len()
+    );
+
+    let mut files_with_vmac = 0usize;
+    let mut files_with_matching_obj = 0usize;
+    let mut tried = 0usize;
+    let mut hit = 0usize;
+    let mut skipped_unparsed = 0usize;
+    let mut mismatches = Vec::new();
+
+    for entry in entries {
+        let asm_path = entry.path();
+        let stem = asm_path.file_stem().unwrap().to_string_lossy().into_owned();
+        let obj_path = obj_dir.join(format!("{stem}.o"));
+        let Ok(asm) = fs::read_to_string(&asm_path) else { continue };
+        if !asm.contains("vmac.f") {
+            continue;
+        }
+        files_with_vmac += 1;
+        let Ok(obj) = fs::read(&obj_path) else { continue };
+        let text_off = find_text_offset(&obj);
+        if text_off == 0 {
+            continue;
+        }
+        files_with_matching_obj += 1;
+        for line in asm.lines() {
+            let Some((off, bytes, mnem_text)) = parse_asm_line(line) else { continue };
+            if !mnem_text.contains("vmac.f") {
+                continue;
+            }
+            tried += 1;
+            let Some(built) = semantic_vmac_build(mnem_text) else {
+                skipped_unparsed += 1;
+                continue;
+            };
+            let want_end = text_off + off + bytes.len();
+            if want_end > obj.len() {
+                mismatches.push(format!(
+                    "{stem}@{off:#x}: offset past .o size",
+                ));
+                continue;
+            }
+            let want = &obj[text_off + off..want_end];
+            if built != bytes || want != bytes {
+                mismatches.push(format!(
+                    "{stem}@{off:#x}: built={built:02x?} asm={bytes:02x?} obj={want:02x?} mnem={mnem_text}",
+                ));
+                continue;
+            }
+            hit += 1;
+        }
+    }
+
+    eprintln!(
+        "vmac corpus sweep: files_with_vmac={files_with_vmac} \
+         files_with_matching_obj={files_with_matching_obj} \
+         tried={tried} hit={hit} skipped_unparsed={skipped_unparsed} \
+         mismatches={}",
+        mismatches.len()
+    );
+    for m in mismatches.iter().take(5) {
+        eprintln!("  mismatch: {m}");
+    }
+
+    assert!(
+        mismatches.is_empty(),
+        "vmac corpus sweep found {} mismatch(es); first: {}",
+        mismatches.len(),
+        mismatches.first().map(String::as_str).unwrap_or(""),
+    );
+    assert!(
+        hit >= 40,
+        "corpus sweep only matched {hit}/{tried} vmac lines",
+    );
+}
