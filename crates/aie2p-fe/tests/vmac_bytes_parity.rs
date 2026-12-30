@@ -1,0 +1,141 @@
+//! S12 end-to-end byte-parity check for `semantic_vmac_build`.
+//!
+//! Walks every `vmac.f` line in a real Peano objdump (`.asm`) and
+//! asserts that the bytes `semantic_vmac_build` produces are the same
+//! bytes the matching `.o` file holds at that offset. This is the
+//! first integration test that drives the full parse → build → encode
+//! chain against ground truth outside the hand-written per-struct
+//! round-trip tests. Full-VLIW slots (nopa/nopb/vlda/vldb/mova/padda
+//! co-issued with vmac) are expected to fall out of the parser — the
+//! test tolerates those misses and asserts a minimum hit count that
+//! the three recognised shapes (solo, paired-bcst.128, paired-shfl.64)
+//! collectively cover for this kernel.
+
+use aie2p_fe::semantic_vmac_build;
+use std::fs;
+use std::path::PathBuf;
+
+/// ELF32 `.text.*` section file offset, or 0 if no such section.
+/// Mirrors `tools/capture_fixtures.py::find_text_offset`.
+fn find_text_offset(data: &[u8]) -> usize {
+    if data.len() < 52 || &data[..4] != b"\x7fELF" {
+        return 0;
+    }
+    let u32_at = |o: usize| u32::from_le_bytes(data[o..o + 4].try_into().unwrap());
+    let u16_at = |o: usize| u16::from_le_bytes(data[o..o + 2].try_into().unwrap());
+    let e_shoff = u32_at(32) as usize;
+    let e_shentsize = u16_at(46) as usize;
+    let e_shnum = u16_at(48) as usize;
+    let e_shstrndx = u16_at(50) as usize;
+    if e_shoff == 0 || e_shnum == 0 {
+        return 0;
+    }
+    let sh = |i: usize| {
+        let o = e_shoff + i * e_shentsize;
+        let sh_name = u32_at(o) as usize;
+        let sh_offset = u32_at(o + 16) as usize;
+        let sh_size = u32_at(o + 20) as usize;
+        (sh_name, sh_offset, sh_size)
+    };
+    let (_, strtab_off, strtab_size) = sh(e_shstrndx);
+    let strtab = &data[strtab_off..strtab_off + strtab_size];
+    for i in 0..e_shnum {
+        let (name_off, off, _sz) = sh(i);
+        let end = strtab[name_off..]
+            .iter()
+            .position(|&b| b == 0)
+            .map(|p| name_off + p)
+            .unwrap_or(strtab.len());
+        let name = &strtab[name_off..end];
+        if name.starts_with(b".text") {
+            return off;
+        }
+    }
+    0
+}
+
+/// Parse one objdump body line into `(file_offset, bytes, mnem_text)`
+/// or `None` for header/section/blank lines. The grammar is the same
+/// one `tools/capture_matmul_vmac.py` consumes.
+fn parse_asm_line(line: &str) -> Option<(usize, Vec<u8>, &str)> {
+    let colon = line.find(':')?;
+    let off_str = line[..colon].trim();
+    let off = usize::from_str_radix(off_str, 16).ok()?;
+    let mut rest = line[colon + 1..].trim_start();
+    let mut bytes = Vec::new();
+    loop {
+        let tok_end = rest.find(char::is_whitespace).unwrap_or(rest.len());
+        let tok = &rest[..tok_end];
+        if tok.len() == 2 && tok.chars().all(|c| c.is_ascii_hexdigit()) {
+            bytes.push(u8::from_str_radix(tok, 16).ok()?);
+            rest = rest[tok_end..].trim_start();
+        } else {
+            break;
+        }
+    }
+    if bytes.is_empty() {
+        return None;
+    }
+    if rest.starts_with('<') || rest.starts_with('.') {
+        return None;
+    }
+    Some((off, bytes, rest))
+}
+
+fn reference_path(rel: &str) -> PathBuf {
+    let mut p = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    p.push("../..");
+    p.push(rel);
+    p
+}
+
+#[test]
+fn vmac_lines_in_bf16_tune_asm_match_object_bytes() {
+    let asm_path = reference_path(
+        "reference/peano_asm/bf16_tune_matmul_bf16_f32_0a377372.asm",
+    );
+    let obj_path = reference_path(
+        "reference/peano_bulk/bf16_tune_matmul_bf16_f32_0a377372.o",
+    );
+    let asm = fs::read_to_string(&asm_path)
+        .unwrap_or_else(|e| panic!("read {}: {e}", asm_path.display()));
+    let obj = fs::read(&obj_path)
+        .unwrap_or_else(|e| panic!("read {}: {e}", obj_path.display()));
+    let text_off = find_text_offset(&obj);
+    assert!(text_off > 0, ".text section not found in {}", obj_path.display());
+
+    let mut tried = 0usize;
+    let mut hit = 0usize;
+    let mut skipped_unparsed = 0usize;
+    for line in asm.lines() {
+        let Some((off, bytes, mnem_text)) = parse_asm_line(line) else { continue };
+        if !mnem_text.contains("vmac.f") {
+            continue;
+        }
+        tried += 1;
+        let Some(built) = semantic_vmac_build(mnem_text) else {
+            // Full-VLIW shapes (12..16 B with extra slots) are not
+            // yet in the three recognised variants — expected skip.
+            skipped_unparsed += 1;
+            continue;
+        };
+        assert_eq!(built.len(), bytes.len(), "size mismatch at {off:#x}: {mnem_text}");
+        assert_eq!(
+            built, bytes,
+            "byte mismatch at {off:#x}: {mnem_text}",
+        );
+        let want = &obj[text_off + off..text_off + off + bytes.len()];
+        assert_eq!(
+            want, bytes,
+            "asm vs .o disagree at {off:#x} (asm {bytes:02x?} vs obj {want:02x?})",
+        );
+        hit += 1;
+    }
+    assert!(
+        hit >= 40,
+        "only {hit}/{tried} vmac lines matched (skipped={skipped_unparsed})",
+    );
+    eprintln!(
+        "vmac bytes-parity: hit={hit} tried={tried} skipped_unparsed={skipped_unparsed}",
+    );
+}
