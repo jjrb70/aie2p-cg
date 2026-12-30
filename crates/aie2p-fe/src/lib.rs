@@ -45,17 +45,26 @@ pub mod sem_real_elfs;
 pub mod sem_real_kernels;
 pub mod sem_vec_arith;
 pub mod matmul_compose;
-
-// Parametric vmac encoders — S12 Builder path. Const-template dispatch
-// (`semantic_template`) does not cover these; use `VmacBuilder::encode`
-// directly once the caller has parsed operands from the mnemonic line.
-pub use sem_vec_arith::{
-    VmacBuilder, VmacFPairedBcst128, VmacFPairedBcstShfl64, VmacFSolo,
-};
 pub mod typed_ops;
 pub mod vec_operand_patch;
 pub mod vec_regalloc;
 pub mod zol_patch;
+
+// Parametric vmac encoders — S12 Builder path. Const-template dispatch
+// (`semantic_template`) does not cover these; `semantic_vmac_build`
+// below parses a Peano objdump-style VLIW line and emits the bytes.
+pub use sem_vec_arith::{
+    VmacBuilder, VmacFPairedBcst128, VmacFPairedBcstShfl64, VmacFSolo,
+};
+
+/// Peano-style VLIW line (e.g. `vextbcst.128 x1, x11, #0x1; vmac.f dm4,
+/// dm4, x10, x1, r3`) → the byte-identical packet Peano would emit, or
+/// `None` if the line has no `vmac.f` slot or any operand is
+/// malformed. See [`sem_vec_arith::parse_vmac_line`] for the parsing
+/// grammar and the three variants it recognises.
+pub fn semantic_vmac_build(mnem_line: &str) -> Option<Vec<u8>> {
+    sem_vec_arith::parse_vmac_line(mnem_line).map(|b| b.encode())
+}
 
 /// Unified lookup across every semantic family. Returns the first matching
 /// byte-template whose `template_for(key)` recognises `key`.

@@ -269,6 +269,101 @@ impl From<VmacFPairedBcstShfl64> for VmacBuilder {
     fn from(v: VmacFPairedBcstShfl64) -> Self { Self::PairedBcstShfl64(v) }
 }
 
+/// Parse a Peano objdump-style VLIW line that contains a `vmac.f` slot
+/// (optionally co-issued with a `vextbcst.128` or `vextbcstshfl.64`)
+/// into the matching [`VmacBuilder`] variant.
+///
+/// Returns `None` if:
+///   - the line has no `vmac.f` piece,
+///   - any operand is malformed or missing,
+///   - a slot carries an unknown mnemonic (e.g. a full-VLIW 16-byte
+///     form with nopa/nopb/nops/nopxm slots — out of S12 scope),
+///   - both broadcast variants appear in the same packet.
+pub fn parse_vmac_line(line: &str) -> Option<VmacBuilder> {
+    let mut vmac = None;
+    let mut bcst128 = None;
+    let mut bcstshfl = None;
+    for piece in line.split(';') {
+        let piece = piece.trim();
+        if piece.is_empty() {
+            continue;
+        }
+        let (head, rest) = piece.split_once(char::is_whitespace)?;
+        let rest = rest.trim();
+        match head {
+            "vmac.f" => vmac = Some(parse_vmac_operands(rest)?),
+            "vextbcst.128" => bcst128 = Some(parse_bcst128_operands(rest)?),
+            "vextbcstshfl.64" => bcstshfl = Some(parse_bcstshfl_operands(rest)?),
+            _ => return None,
+        }
+    }
+    let (dm_dst, dm_src, x1, x2, r) = vmac?;
+    match (bcst128, bcstshfl) {
+        (None, None) => Some(VmacBuilder::Solo(VmacFSolo {
+            dm_dst, dm_src, x1, x2, r,
+        })),
+        (Some((bcst_dst, bcst_src, bcst_imm)), None) => {
+            Some(VmacBuilder::PairedBcst128(VmacFPairedBcst128 {
+                vmac_dm_dst: dm_dst, vmac_dm_src: dm_src,
+                vmac_x1: x1, vmac_x2: x2, vmac_r: r,
+                bcst_dst, bcst_src, bcst_imm,
+            }))
+        }
+        (None, Some((bcst_dst, bcst_src, bcst_sh, _mode))) => {
+            Some(VmacBuilder::PairedBcstShfl64(VmacFPairedBcstShfl64 {
+                vmac_dm_dst: dm_dst, vmac_dm_src: dm_src,
+                vmac_x1: x1, vmac_x2: x2, vmac_r: r,
+                bcst_dst, bcst_src, bcst_sh,
+            }))
+        }
+        (Some(_), Some(_)) => None,
+    }
+}
+
+fn parse_reg(tok: &str, prefix: &str) -> Option<u8> {
+    tok.trim().strip_prefix(prefix)?.parse().ok()
+}
+
+fn parse_vmac_operands(after_mnem: &str) -> Option<(u8, u8, u8, u8, u8)> {
+    let mut toks = after_mnem.split(',');
+    let dm_dst = parse_reg(toks.next()?, "dm")?;
+    let dm_src = parse_reg(toks.next()?, "dm")?;
+    let x1 = parse_reg(toks.next()?, "x")?;
+    let x2 = parse_reg(toks.next()?, "x")?;
+    let r = parse_reg(toks.next()?, "r")?;
+    if toks.next().is_some() {
+        return None;
+    }
+    Some((dm_dst, dm_src, x1, x2, r))
+}
+
+fn parse_bcst128_operands(after: &str) -> Option<(u8, u8, u8)> {
+    let mut toks = after.split(',');
+    let dst = parse_reg(toks.next()?, "x")?;
+    let src = parse_reg(toks.next()?, "x")?;
+    let imm_tok = toks.next()?.trim();
+    let imm_s = imm_tok
+        .strip_prefix("#0x")
+        .or_else(|| imm_tok.strip_prefix('#'))?;
+    let imm = u8::from_str_radix(imm_s, 16).ok()?;
+    if toks.next().is_some() {
+        return None;
+    }
+    Some((dst, src, imm))
+}
+
+fn parse_bcstshfl_operands(after: &str) -> Option<(u8, u8, u8, u8)> {
+    let mut toks = after.split(',');
+    let dst = parse_reg(toks.next()?, "x")?;
+    let src = parse_reg(toks.next()?, "x")?;
+    let sh = parse_reg(toks.next()?, "r")?;
+    let mode = parse_reg(toks.next()?, "r")?;
+    if toks.next().is_some() {
+        return None;
+    }
+    Some((dst, src, sh, mode))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -366,6 +461,51 @@ mod tests {
         for (op, want) in cases {
             assert_eq!(&op.encode(), want, "sample {:?}", op);
         }
+    }
+
+    /// Parsing real Peano objdump lines (taken verbatim from
+    /// `reference/fixtures_matmul_vmac.json`) must round-trip through
+    /// parse → encode back to the original packet bytes.
+    #[test]
+    fn parse_vmac_line_roundtrips_peano_samples() {
+        let cases: &[(&str, &[u8])] = &[
+            // Solo (bf16_tune_matmul_bf16_f32_0a377372.asm@0x31e)
+            ("vmac.f\tdm0, dm0, x10, x4, r3",
+             &[0x48, 0x81, 0x14, 0x18]),
+            // Paired bcst.128 — bcst-first (Peano's own order)
+            ("vextbcst.128\t x1, x11, #0x1; vmac.f\tdm4, dm4, x10, x1, r3",
+             &[0x62, 0x21, 0x94, 0x1c, 0x46, 0x07, 0xdc, 0x00]),
+            // Paired shfl.64 — bcst-first
+            ("vextbcstshfl.64\t x10, x7, r0, r29; vmac.f\tdm2, dm2, x8, x1, r3",
+             &[0x62, 0x21, 0x50, 0x1a, 0x66, 0x33, 0x38, 0x05]),
+            // Same paired packet, vmac-first — parser is order-insensitive
+            ("vmac.f\tdm4, dm4, x10, x1, r3; vextbcst.128\t x1, x11, #0x1",
+             &[0x62, 0x21, 0x94, 0x1c, 0x46, 0x07, 0xdc, 0x00]),
+        ];
+        for (line, want) in cases {
+            let got = parse_vmac_line(line)
+                .unwrap_or_else(|| panic!("parse_vmac_line rejected: {line}"))
+                .encode();
+            assert_eq!(got, *want, "line: {line}");
+        }
+    }
+
+    #[test]
+    fn parse_vmac_line_rejects_invalid_inputs() {
+        // no vmac slot at all
+        assert!(parse_vmac_line("vextbcst.128 x1, x2, #0x0").is_none());
+        // malformed operand
+        assert!(parse_vmac_line("vmac.f dmX, dm0, x0, x0, r3").is_none());
+        // too few operands
+        assert!(parse_vmac_line("vmac.f dm0, dm0, x0").is_none());
+        // too many operands
+        assert!(parse_vmac_line("vmac.f dm0, dm0, x0, x0, r3, dm9").is_none());
+        // unknown slot mnemonic
+        assert!(parse_vmac_line("vmac.f dm0, dm0, x0, x0, r3; foobar x1, x2").is_none());
+        // both broadcast variants in one packet
+        assert!(parse_vmac_line(
+            "vextbcst.128 x1, x2, #0x0; vextbcstshfl.64 x1, x2, r0, r29; vmac.f dm0, dm0, x0, x0, r3"
+        ).is_none());
     }
 
     /// `VmacBuilder::encode` must produce exactly what the inner
