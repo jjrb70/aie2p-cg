@@ -48,6 +48,7 @@ pub mod matmul_compose;
 pub mod typed_ops;
 pub mod vec_operand_patch;
 pub mod vec_regalloc;
+pub mod vmac_wire;
 pub mod zol_patch;
 
 // Parametric vmac encoders — S12 Builder path. Const-template dispatch
