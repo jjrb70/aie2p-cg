@@ -1,0 +1,92 @@
+{
+  "num_samples": 5,
+  "packet_len": 4,
+  "const_mask_hex": "ff1f09f8",
+  "operand_mask_hex": "00e0f607",
+  "opcode_bits_hex": "48010018",
+  "operand_popcount": 12,
+  "fields": {
+    "dm_dst": [
+      {
+        "bit_start": 24,
+        "bit_width": 3
+      }
+    ],
+    "dm_src": [
+      {
+        "bit_start": 21,
+        "bit_width": 3
+      }
+    ],
+    "x1": [
+      {
+        "bit_start": 17,
+        "bit_width": 4
+      }
+    ],
+    "x2": [
+      {
+        "bit_start": 13,
+        "bit_width": 3
+      }
+    ],
+    "r": [
+      {
+        "bit_start": 27,
+        "bit_width": 2
+      }
+    ]
+  },
+  "samples": [
+    {
+      "bytes_hex": "48811418",
+      "operands": {
+        "dm_dst": 0,
+        "dm_src": 0,
+        "x1": 10,
+        "x2": 4,
+        "r": 3
+      }
+    },
+    {
+      "bytes_hex": "4821301a",
+      "operands": {
+        "dm_dst": 2,
+        "dm_src": 1,
+        "x1": 8,
+        "x2": 1,
+        "r": 3
+      }
+    },
+    {
+      "bytes_hex": "48c17019",
+      "operands": {
+        "dm_dst": 1,
+        "dm_src": 3,
+        "x1": 8,
+        "x2": 6,
+        "r": 3
+      }
+    },
+    {
+      "bytes_hex": "4821861c",
+      "operands": {
+        "dm_dst": 4,
+        "dm_src": 4,
+        "x1": 3,
+        "x2": 1,
+        "r": 3
+      }
+    },
+    {
+      "bytes_hex": "48c10618",
+      "operands": {
+        "dm_dst": 0,
+        "dm_src": 0,
+        "x1": 3,
+        "x2": 6,
+        "r": 3
+      }
+    }
+  ]
+}

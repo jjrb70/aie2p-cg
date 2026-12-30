@@ -1,0 +1,780 @@
+{
+  "total_vmac_packets": 64,
+  "unique_bytes_count": 41,
+  "buckets": [
+    {
+      "coissued": [
+        "vextbcstshfl.64"
+      ],
+      "packet_len": 8,
+      "count": 28
+    },
+    {
+      "coissued": [
+        "vextbcst.128"
+      ],
+      "packet_len": 8,
+      "count": 22
+    },
+    {
+      "coissued": [],
+      "packet_len": 4,
+      "count": 5
+    },
+    {
+      "coissued": [
+        "vshuffle"
+      ],
+      "packet_len": 8,
+      "count": 2
+    },
+    {
+      "coissued": [
+        "vlda",
+        "vldb",
+        "nops",
+        "nopx",
+        "vextbcst.128"
+      ],
+      "packet_len": 16,
+      "count": 1
+    },
+    {
+      "coissued": [
+        "vlda",
+        "vldb",
+        "vextbcst.128"
+      ],
+      "packet_len": 12,
+      "count": 1
+    },
+    {
+      "coissued": [
+        "vlda",
+        "vldb",
+        "vextbcstshfl.64"
+      ],
+      "packet_len": 12,
+      "count": 1
+    },
+    {
+      "coissued": [
+        "nopa",
+        "nopb",
+        "nops",
+        "nopx",
+        "vextbcstshfl.64"
+      ],
+      "packet_len": 16,
+      "count": 1
+    },
+    {
+      "coissued": [
+        "mova",
+        "nopb",
+        "movs",
+        "nopx",
+        "vextbcst.128"
+      ],
+      "packet_len": 16,
+      "count": 1
+    },
+    {
+      "coissued": [
+        "padda",
+        "nopb",
+        "movs",
+        "nopx",
+        "vextbcst.128"
+      ],
+      "packet_len": 16,
+      "count": 1
+    },
+    {
+      "coissued": [
+        "nopa",
+        "nopb",
+        "nopx",
+        "vextbcstshfl.64"
+      ],
+      "packet_len": 14,
+      "count": 1
+    }
+  ],
+  "unique_packets": [
+    {
+      "bytes_hex": "6221501a66333805",
+      "len": 8,
+      "mnems": [
+        "vextbcstshfl.64",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcstshfl.64\t x10, x7, r0, r29",
+        "vmac.f\tdm2, dm2, x8, x1, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x108",
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x220"
+      ]
+    },
+    {
+      "bytes_hex": "62c1301b66738401",
+      "len": 8,
+      "mnems": [
+        "vextbcstshfl.64",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcstshfl.64\t x3, x0, r17, r29",
+        "vmac.f\tdm3, dm1, x8, x6, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x110",
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x228"
+      ]
+    },
+    {
+      "bytes_hex": "6221941c4607dc00",
+      "len": 8,
+      "mnems": [
+        "vextbcst.128",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcst.128\t x1, x11, #0x1",
+        "vmac.f\tdm4, dm4, x10, x1, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x118",
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x230"
+      ]
+    },
+    {
+      "bytes_hex": "62c1141846072403",
+      "len": 8,
+      "mnems": [
+        "vextbcst.128",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcst.128\t x6, x4, #0x1",
+        "vmac.f\tdm0, dm0, x10, x6, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x120",
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x238"
+      ]
+    },
+    {
+      "bytes_hex": "6221461966733c04",
+      "len": 8,
+      "mnems": [
+        "vextbcstshfl.64",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcstshfl.64\t x8, x7, r17, r29",
+        "vmac.f\tdm1, dm2, x3, x1, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x128",
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x240"
+      ]
+    },
+    {
+      "bytes_hex": "62c1661b66b38401",
+      "len": 8,
+      "mnems": [
+        "vextbcstshfl.64",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcstshfl.64\t x3, x0, r18, r29",
+        "vmac.f\tdm3, dm3, x3, x6, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x130",
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x248"
+      ]
+    },
+    {
+      "bytes_hex": "6221901c460bdc00",
+      "len": 8,
+      "mnems": [
+        "vextbcst.128",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcst.128\t x1, x11, #0x2",
+        "vmac.f\tdm4, dm4, x8, x1, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x138",
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x250"
+      ]
+    },
+    {
+      "bytes_hex": "62c11018460b2404",
+      "len": 8,
+      "mnems": [
+        "vextbcst.128",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcst.128\t x8, x4, #0x2",
+        "vmac.f\tdm0, dm0, x8, x6, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x140",
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x258"
+      ]
+    },
+    {
+      "bytes_hex": "62212619460f5c03",
+      "len": 8,
+      "mnems": [
+        "vextbcst.128",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcst.128\t x6, x11, #0x3",
+        "vmac.f\tdm1, dm1, x3, x1, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x148",
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x260"
+      ]
+    },
+    {
+      "bytes_hex": "6201671b66338501",
+      "len": 8,
+      "mnems": [
+        "vextbcstshfl.64",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcstshfl.64\t x3, x0, r20, r29",
+        "vmac.f\tdm3, dm3, x3, x8, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x150",
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x268"
+      ]
+    },
+    {
+      "bytes_hex": "62c1261966b3bc05",
+      "len": 8,
+      "mnems": [
+        "vextbcstshfl.64",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcstshfl.64\t x11, x7, r18, r29",
+        "vmac.f\tdm1, dm1, x3, x6, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x15c",
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x274"
+      ]
+    },
+    {
+      "bytes_hex": "6281661b6633bd01",
+      "len": 8,
+      "mnems": [
+        "vextbcstshfl.64",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcstshfl.64\t x3, x7, r20, r29",
+        "vmac.f\tdm3, dm3, x3, x4, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x164",
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x27c"
+      ]
+    },
+    {
+      "bytes_hex": "6221961c66738500",
+      "len": 8,
+      "mnems": [
+        "vextbcstshfl.64",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcstshfl.64\t x1, x0, r21, r29",
+        "vmac.f\tdm4, dm4, x11, x1, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x16c",
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x284"
+      ]
+    },
+    {
+      "bytes_hex": "6201171846034c04",
+      "len": 8,
+      "mnems": [
+        "vextbcst.128",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcst.128\t x8, x9, #0x0",
+        "vmac.f\tdm0, dm0, x11, x8, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x174",
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x28c"
+      ]
+    },
+    {
+      "bytes_hex": "62c1861c66733d03",
+      "len": 8,
+      "mnems": [
+        "vextbcstshfl.64",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcstshfl.64\t x6, x7, r21, r29",
+        "vmac.f\tdm4, dm4, x3, x6, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x180",
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x298"
+      ]
+    },
+    {
+      "bytes_hex": "6281061866b30502",
+      "len": 8,
+      "mnems": [
+        "vextbcstshfl.64",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcstshfl.64\t x4, x0, r22, r29",
+        "vmac.f\tdm0, dm0, x3, x4, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x188",
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x2a0"
+      ]
+    },
+    {
+      "bytes_hex": "620123194607cc01",
+      "len": 8,
+      "mnems": [
+        "vextbcst.128",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcst.128\t x3, x9, #0x1",
+        "vmac.f\tdm1, dm1, x1, x8, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x190",
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x2a8"
+      ]
+    },
+    {
+      "bytes_hex": "6261631b46079400",
+      "len": 8,
+      "mnems": [
+        "vextbcst.128",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcst.128\t x1, x2, #0x1",
+        "vmac.f\tdm3, dm3, x1, x11, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x198",
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x2b0"
+      ]
+    },
+    {
+      "bytes_hex": "62018d1c66b33d04",
+      "len": 8,
+      "mnems": [
+        "vextbcstshfl.64",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcstshfl.64\t x8, x7, r22, r29",
+        "vmac.f\tdm4, dm4, x6, x8, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x1a0",
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x2b8"
+      ]
+    },
+    {
+      "bytes_hex": "62610d1866b30103",
+      "len": 8,
+      "mnems": [
+        "vextbcstshfl.64",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcstshfl.64\t x6, x0, r6, r29",
+        "vmac.f\tdm0, dm0, x6, x11, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x1a8"
+      ]
+    },
+    {
+      "bytes_hex": "0b43c9a805e60200005b01683870db63",
+      "len": 16,
+      "mnems": [
+        "vlda",
+        "vldb",
+        "nops",
+        "nopx",
+        "vextbcst.128",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vlda\t x11, [p3], #0x40",
+        "vldb\t x0, [p0], #0x40",
+        "nops",
+        "nopx",
+        "vextbcst.128\t x11, x9, #0x2",
+        "vmac.f\tdm1, dm1, x4, x3, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x1b0"
+      ]
+    },
+    {
+      "bytes_hex": "6621681b420b14ea3b78a3c3",
+      "len": 12,
+      "mnems": [
+        "vlda",
+        "vldb",
+        "vextbcst.128",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vlda\t x4, [p6], #0x40",
+        "vldb\t x7, [p4], #0x40",
+        "vextbcst.128\t x4, x2, #0x2",
+        "vmac.f\tdm3, dm3, x4, x1, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x1c0"
+      ]
+    },
+    {
+      "bytes_hex": "6661901c62b339edfc7693cf",
+      "len": 12,
+      "mnems": [
+        "vlda",
+        "vldb",
+        "vextbcstshfl.64",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vlda\t x2, [p6], #0x1c0",
+        "vldb\t x9, [p3], #0x1c0",
+        "vextbcstshfl.64\t x10, x7, r6, r29",
+        "vmac.f\tdm4, dm4, x8, x3, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x1cc"
+      ]
+    },
+    {
+      "bytes_hex": "6221101866f30504",
+      "len": 8,
+      "mnems": [
+        "vextbcstshfl.64",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcstshfl.64\t x8, x0, r23, r29",
+        "vmac.f\tdm0, dm0, x8, x1, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x1d8",
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x2fe"
+      ]
+    },
+    {
+      "bytes_hex": "62612d19460fcc00",
+      "len": 8,
+      "mnems": [
+        "vextbcst.128",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcst.128\t x1, x9, #0x3",
+        "vmac.f\tdm1, dm1, x6, x11, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x1e0",
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x306"
+      ]
+    },
+    {
+      "bytes_hex": "62816c1b460f1403",
+      "len": 8,
+      "mnems": [
+        "vextbcst.128",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcst.128\t x6, x2, #0x3",
+        "vmac.f\tdm3, dm3, x6, x4, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x1e8",
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x30e"
+      ]
+    },
+    {
+      "bytes_hex": "6261951c66f3bd01",
+      "len": 8,
+      "mnems": [
+        "vextbcstshfl.64",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcstshfl.64\t x3, x7, r23, r29",
+        "vmac.f\tdm4, dm4, x10, x11, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x1f0",
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x316"
+      ]
+    },
+    {
+      "bytes_hex": "6281141866080000",
+      "len": 8,
+      "mnems": [
+        "vshuffle",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vshuffle\tx0, x0, x0, r2",
+        "vmac.f\tdm0, dm0, x10, x4, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x1f8"
+      ]
+    },
+    {
+      "bytes_hex": "6221301a6688bb03",
+      "len": 8,
+      "mnems": [
+        "vshuffle",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vshuffle\tx7, x7, x7, r2",
+        "vmac.f\tdm2, dm1, x8, x1, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x200"
+      ]
+    },
+    {
+      "bytes_hex": "62c1701966330004",
+      "len": 8,
+      "mnems": [
+        "vextbcstshfl.64",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcstshfl.64\t x8, x0, r0, r29",
+        "vmac.f\tdm1, dm3, x8, x6, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x208"
+      ]
+    },
+    {
+      "bytes_hex": "6221861c4603dc00",
+      "len": 8,
+      "mnems": [
+        "vextbcst.128",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcst.128\t x1, x11, #0x0",
+        "vmac.f\tdm4, dm4, x3, x1, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x210"
+      ]
+    },
+    {
+      "bytes_hex": "62c1061846032403",
+      "len": 8,
+      "mnems": [
+        "vextbcst.128",
+        "vmac.f"
+      ],
+      "pieces": [
+        "vextbcst.128\t x6, x4, #0x0",
+        "vmac.f\tdm0, dm0, x3, x6, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x218"
+      ]
+    },
+    {
+      "bytes_hex": "0b6bc0b8d9800100005b012000f02c00",
+      "len": 16,
+      "mnems": [
+        "nopa",
+        "nopb",
+        "nops",
+        "nopx",
+        "vextbcstshfl.64",
+        "vmac.f"
+      ],
+      "pieces": [
+        "nopa",
+        "nopb",
+        "nops",
+        "nopx",
+        "vextbcstshfl.64\t x6, x0, r6, r29",
+        "vmac.f\tdm0, dm0, x6, x11, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x2c0"
+      ]
+    },
+    {
+      "bytes_hex": "0b43c9a805e60200000b9a2300001a00",
+      "len": 16,
+      "mnems": [
+        "mova",
+        "nopb",
+        "movs",
+        "nopx",
+        "vextbcst.128",
+        "vmac.f"
+      ],
+      "pieces": [
+        "mova\tr26, #0x0",
+        "nopb",
+        "movs\tp3, r26",
+        "nopx",
+        "vextbcst.128\t x11, x9, #0x2",
+        "vmac.f\tdm1, dm1, x4, x3, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x2d0"
+      ]
+    },
+    {
+      "bytes_hex": "0b41dba8050a0100000b882000f08c69",
+      "len": 16,
+      "mnems": [
+        "padda",
+        "nopb",
+        "movs",
+        "nopx",
+        "vextbcst.128",
+        "vmac.f"
+      ],
+      "pieces": [
+        "padda\t [p3], #0x100",
+        "nopb",
+        "movs\tp0, r8",
+        "nopx",
+        "vextbcst.128\t x4, x2, #0x2",
+        "vmac.f\tdm3, dm3, x4, x1, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x2e0"
+      ]
+    },
+    {
+      "bytes_hex": "4e61901c379b5300002000f02c00",
+      "len": 14,
+      "mnems": [
+        "nopa",
+        "nopb",
+        "nopx",
+        "vextbcstshfl.64",
+        "vmac.f"
+      ],
+      "pieces": [
+        "nopa",
+        "nopb",
+        "nopx",
+        "vextbcstshfl.64\t x10, x7, r6, r29",
+        "vmac.f\tdm4, dm4, x8, x3, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x2f0"
+      ]
+    },
+    {
+      "bytes_hex": "48811418",
+      "len": 4,
+      "mnems": [
+        "vmac.f"
+      ],
+      "pieces": [
+        "vmac.f\tdm0, dm0, x10, x4, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x31e"
+      ]
+    },
+    {
+      "bytes_hex": "4821301a",
+      "len": 4,
+      "mnems": [
+        "vmac.f"
+      ],
+      "pieces": [
+        "vmac.f\tdm2, dm1, x8, x1, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x322"
+      ]
+    },
+    {
+      "bytes_hex": "48c17019",
+      "len": 4,
+      "mnems": [
+        "vmac.f"
+      ],
+      "pieces": [
+        "vmac.f\tdm1, dm3, x8, x6, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x326"
+      ]
+    },
+    {
+      "bytes_hex": "4821861c",
+      "len": 4,
+      "mnems": [
+        "vmac.f"
+      ],
+      "pieces": [
+        "vmac.f\tdm4, dm4, x3, x1, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x32a"
+      ]
+    },
+    {
+      "bytes_hex": "48c10618",
+      "len": 4,
+      "mnems": [
+        "vmac.f"
+      ],
+      "pieces": [
+        "vmac.f\tdm0, dm0, x3, x6, r3"
+      ],
+      "sources": [
+        "bf16_tune_matmul_bf16_f32_0a377372.asm@0x32e"
+      ]
+    }
+  ]
+}
