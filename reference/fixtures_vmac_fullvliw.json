@@ -1,0 +1,185 @@
+{
+  "total_full_vliw_vmac_packets": 7,
+  "variant_count": 7,
+  "variants": [
+    {
+      "slot_mnems": [
+        "vlda",
+        "vldb",
+        "vextbcst.128",
+        "vmac.f"
+      ],
+      "packet_len": 12,
+      "sample_count": 1,
+      "unique_byte_sequences": 1,
+      "samples": [
+        {
+          "bytes_hex": "6621681b420b14ea3b78a3c3",
+          "slots": [
+            "vlda\t x4, [p6], #0x40",
+            "vldb\t x7, [p4], #0x40",
+            "vextbcst.128\t x4, x2, #0x2",
+            "vmac.f\tdm3, dm3, x4, x1, r3"
+          ],
+          "source": "bf16_tune_matmul_bf16_f32_0a377372.asm@0x1c0"
+        }
+      ]
+    },
+    {
+      "slot_mnems": [
+        "vlda",
+        "vldb",
+        "vextbcstshfl.64",
+        "vmac.f"
+      ],
+      "packet_len": 12,
+      "sample_count": 1,
+      "unique_byte_sequences": 1,
+      "samples": [
+        {
+          "bytes_hex": "6661901c62b339edfc7693cf",
+          "slots": [
+            "vlda\t x2, [p6], #0x1c0",
+            "vldb\t x9, [p3], #0x1c0",
+            "vextbcstshfl.64\t x10, x7, r6, r29",
+            "vmac.f\tdm4, dm4, x8, x3, r3"
+          ],
+          "source": "bf16_tune_matmul_bf16_f32_0a377372.asm@0x1cc"
+        }
+      ]
+    },
+    {
+      "slot_mnems": [
+        "nopa",
+        "nopb",
+        "nopx",
+        "vextbcstshfl.64",
+        "vmac.f"
+      ],
+      "packet_len": 14,
+      "sample_count": 1,
+      "unique_byte_sequences": 1,
+      "samples": [
+        {
+          "bytes_hex": "4e61901c379b5300002000f02c00",
+          "slots": [
+            "nopa",
+            "nopb",
+            "nopx",
+            "vextbcstshfl.64\t x10, x7, r6, r29",
+            "vmac.f\tdm4, dm4, x8, x3, r3"
+          ],
+          "source": "bf16_tune_matmul_bf16_f32_0a377372.asm@0x2f0"
+        }
+      ]
+    },
+    {
+      "slot_mnems": [
+        "mova",
+        "nopb",
+        "movs",
+        "nopx",
+        "vextbcst.128",
+        "vmac.f"
+      ],
+      "packet_len": 16,
+      "sample_count": 1,
+      "unique_byte_sequences": 1,
+      "samples": [
+        {
+          "bytes_hex": "0b43c9a805e60200000b9a2300001a00",
+          "slots": [
+            "mova\tr26, #0x0",
+            "nopb",
+            "movs\tp3, r26",
+            "nopx",
+            "vextbcst.128\t x11, x9, #0x2",
+            "vmac.f\tdm1, dm1, x4, x3, r3"
+          ],
+          "source": "bf16_tune_matmul_bf16_f32_0a377372.asm@0x2d0"
+        }
+      ]
+    },
+    {
+      "slot_mnems": [
+        "nopa",
+        "nopb",
+        "nops",
+        "nopx",
+        "vextbcstshfl.64",
+        "vmac.f"
+      ],
+      "packet_len": 16,
+      "sample_count": 1,
+      "unique_byte_sequences": 1,
+      "samples": [
+        {
+          "bytes_hex": "0b6bc0b8d9800100005b012000f02c00",
+          "slots": [
+            "nopa",
+            "nopb",
+            "nops",
+            "nopx",
+            "vextbcstshfl.64\t x6, x0, r6, r29",
+            "vmac.f\tdm0, dm0, x6, x11, r3"
+          ],
+          "source": "bf16_tune_matmul_bf16_f32_0a377372.asm@0x2c0"
+        }
+      ]
+    },
+    {
+      "slot_mnems": [
+        "padda",
+        "nopb",
+        "movs",
+        "nopx",
+        "vextbcst.128",
+        "vmac.f"
+      ],
+      "packet_len": 16,
+      "sample_count": 1,
+      "unique_byte_sequences": 1,
+      "samples": [
+        {
+          "bytes_hex": "0b41dba8050a0100000b882000f08c69",
+          "slots": [
+            "padda\t [p3], #0x100",
+            "nopb",
+            "movs\tp0, r8",
+            "nopx",
+            "vextbcst.128\t x4, x2, #0x2",
+            "vmac.f\tdm3, dm3, x4, x1, r3"
+          ],
+          "source": "bf16_tune_matmul_bf16_f32_0a377372.asm@0x2e0"
+        }
+      ]
+    },
+    {
+      "slot_mnems": [
+        "vlda",
+        "vldb",
+        "nops",
+        "nopx",
+        "vextbcst.128",
+        "vmac.f"
+      ],
+      "packet_len": 16,
+      "sample_count": 1,
+      "unique_byte_sequences": 1,
+      "samples": [
+        {
+          "bytes_hex": "0b43c9a805e60200005b01683870db63",
+          "slots": [
+            "vlda\t x11, [p3], #0x40",
+            "vldb\t x0, [p0], #0x40",
+            "nops",
+            "nopx",
+            "vextbcst.128\t x11, x9, #0x2",
+            "vmac.f\tdm1, dm1, x4, x3, r3"
+          ],
+          "source": "bf16_tune_matmul_bf16_f32_0a377372.asm@0x1b0"
+        }
+      ]
+    }
+  ]
+}

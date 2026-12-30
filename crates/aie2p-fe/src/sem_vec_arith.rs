@@ -67,6 +67,77 @@ pub const VMUL_V16I32: &[u8] = &[
 // `sem_matmul::template_for("vmac")` still serves the 16-byte
 // full-VLIW form used by the mc_C8_T4 matmul (dm3, dm3, x0, x2, r1).
 
+/// Empirical slot-byte layout for the 12 / 14 / 16-byte "full-VLIW"
+/// `vmac.f` packets — derived from `tools/capture_vmac_fullvliw.py`
+/// output in `reference/fixtures_vmac_fullvliw.json` (2026-12-30).
+///
+/// Only 7 distinct full-VLIW shapes exist in all 543 Peano .asm
+/// corpus files, and every shape appears **exactly once** (every
+/// sample comes from `bf16_tune_matmul_bf16_f32_0a377372.asm`). That
+/// forecloses XOR-mask operand derivation: a 1-sample variant has
+/// no field variation to disambiguate.
+///
+/// What a per-shape byte-diff against the matching 8-B
+/// `VmacFPairedBcst128` / `VmacFPairedBcstShfl64` encoding **does**
+/// show:
+///
+/// | shape (bytes) | slot-mnem order (as Peano emits)                           | vmac bytes | bcst bytes | extra slot bytes |
+/// |---------------|------------------------------------------------------------|------------|------------|------------------|
+/// | 12            | vlda, vldb, vextbcst.128, vmac.f                           | 1..=3      | 5..=6      | 7 upper + 8..=11 |
+/// | 12            | vlda, vldb, vextbcstshfl.64, vmac.f                        | 1..=3      | 5..=6      | 7 upper + 8..=11 |
+/// | 14            | nopa, nopb, nopx, vextbcstshfl.64, vmac.f                  | 1..=3      | n/a¹       | 0 hdr + 4..=7 + 8..=13 |
+/// | 16            | mova, nopb, movs, nopx, vextbcst.128, vmac.f               | n/a²       | n/a²       | whole packet re-packed |
+/// | 16            | nopa, nopb, nops, nopx, vextbcstshfl.64, vmac.f            | n/a²       | n/a²       | whole packet re-packed |
+/// | 16            | padda, nopb, movs, nopx, vextbcst.128, vmac.f              | n/a²       | n/a²       | whole packet re-packed |
+/// | 16            | vlda, vldb, nops, nopx, vextbcst.128, vmac.f               | n/a²       | n/a²       | whole packet re-packed |
+///
+/// ¹ On the 14-B shape the vmac operand bits still sit at bytes 1..=3
+///   but the broadcast operand bytes migrate: the paired 8-B form
+///   placed them at bytes 5..=6, and the 14-B form puts the shape
+///   header (`nopa/nopb/nopx`) there instead. Only a sample count
+///   greater than 1 would let us bit-locate the new position.
+///
+/// ² On the 16-B shapes neither the vmac nor the bcst operand
+///   byte-positions survive. Byte 0 becomes `0x0b` (shape header) and
+///   every remaining byte is re-packed; a 1-sample fixture is not
+///   enough to recover the bit-field layout.
+///
+/// **Observed packet-header bytes** (byte 0 of each shape):
+///
+/// * 12 B (vlda,vldb,...) — `0x66`
+/// * 14 B (nopa,nopb,nopx,...) — `0x4e`
+/// * 16 B (any) — `0x0b`
+///
+/// **Observed byte-4 constant for the 12-B shapes** (bcst-flavour
+/// discriminator, same bit-2 toggle vs the paired form in both
+/// 1-sample cases):
+///
+/// * 12 B + vextbcst.128 — `0x42` (paired form had `0x46`)
+/// * 12 B + vextbcstshfl.64 — `0x62` (paired form had `0x66`)
+///
+/// **Honest gap.** Because every shape is a single Peano sample, the
+/// additional slot operand bit-fields (vlda/vldb address, mova/movs
+/// register, padda stride, nops/nopx/nopa/nopb — all zero-operand or
+/// large-operand) cannot be reverse-engineered here. Even the 12-B
+/// `[vlda, vldb, vextbcst.128, vmac.f]` form — the smallest and
+/// cleanest-looking of the seven — would require a hard-coded
+/// vlda+vldb byte-tail that only matches the one captured operand
+/// combination `x4,[p6],#0x40 ; x7,[p4],#0x40`. That is a template,
+/// not an encoder. Per the S12 "honest-gap" policy, no new
+/// `VmacFPaired*Full*` struct is committed in this change; the
+/// `parse_vmac_line` / `VmacBuilder` surface still rejects any line
+/// with slot mnemonics outside `{vmac.f, vextbcst.128,
+/// vextbcstshfl.64}`.
+///
+/// To promote any of these shapes to a real encoder, grow the Peano
+/// corpus with additional matmul kernels (varied vlda/vldb strides,
+/// different movs/mova operands) until each shape has ≥ 4 distinct
+/// samples, then re-run `tools/capture_vmac_fullvliw.py` and the
+/// `learn_vmac_*_mask.py` family.
+pub const FULL_VLIW_SLOT_LAYOUT: &str =
+    "see FULL_VLIW_SLOT_LAYOUT doc comment above and \
+     reference/fixtures_vmac_fullvliw.json";
+
 /// 4-byte solo `vmac.f` packet. Encoded little-endian; opcode-fixed
 /// bits are `0x18000148`, operand-mask is `0x0007f6e0`.
 ///
