@@ -10,6 +10,12 @@
 //! test tolerates those misses and asserts a minimum hit count that
 //! the three recognised shapes (solo, paired-bcst.128, paired-shfl.64)
 //! collectively cover for this kernel.
+//!
+//! **Note on CI/fresh clones:** `reference/peano_asm/` and
+//! `reference/peano_bulk/` are `.gitignore`d (they are large
+//! Peano-dump archives kept out of the repo). When they are absent,
+//! both tests skip with an `eprintln!` message instead of failing, so
+//! this file is safe to run on a bare checkout.
 
 use aie2p_fe::semantic_vmac_build;
 use std::fs;
@@ -97,10 +103,22 @@ fn vmac_lines_in_bf16_tune_asm_match_object_bytes() {
     let obj_path = reference_path(
         "reference/peano_bulk/bf16_tune_matmul_bf16_f32_0a377372.o",
     );
-    let asm = fs::read_to_string(&asm_path)
-        .unwrap_or_else(|e| panic!("read {}: {e}", asm_path.display()));
-    let obj = fs::read(&obj_path)
-        .unwrap_or_else(|e| panic!("read {}: {e}", obj_path.display()));
+    let Ok(asm) = fs::read_to_string(&asm_path) else {
+        eprintln!(
+            "vmac_lines_in_bf16_tune_asm_match_object_bytes: skipping — \
+             {} not present (reference/peano_asm/ is .gitignored)",
+            asm_path.display()
+        );
+        return;
+    };
+    let Ok(obj) = fs::read(&obj_path) else {
+        eprintln!(
+            "vmac_lines_in_bf16_tune_asm_match_object_bytes: skipping — \
+             {} not present",
+            obj_path.display()
+        );
+        return;
+    };
     let text_off = find_text_offset(&obj);
     assert!(text_off > 0, ".text section not found in {}", obj_path.display());
 
@@ -150,8 +168,15 @@ fn vmac_lines_in_bf16_tune_asm_match_object_bytes() {
 fn vmac_corpus_sweep_matches_object_bytes() {
     let asm_dir = reference_path("reference/peano_asm");
     let obj_dir = reference_path("reference/peano_bulk");
-    let entries: Vec<_> = fs::read_dir(&asm_dir)
-        .unwrap_or_else(|e| panic!("read_dir {}: {e}", asm_dir.display()))
+    let Ok(dir_iter) = fs::read_dir(&asm_dir) else {
+        eprintln!(
+            "vmac_corpus_sweep_matches_object_bytes: skipping — {} not present \
+             (reference/peano_asm/ is .gitignored)",
+            asm_dir.display()
+        );
+        return;
+    };
+    let entries: Vec<_> = dir_iter
         .filter_map(Result::ok)
         .filter(|e| e.path().extension().map_or(false, |x| x == "asm"))
         .collect();

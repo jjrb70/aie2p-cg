@@ -4,6 +4,9 @@ reference/peano_asm/
 *.o
 *.asm
 
+# Worktrees created by in-session Agent(isolation: "worktree").
+.claude/
+
 # Example build outputs
 examples/**/*.xclbin
 examples/**/*.prj/
