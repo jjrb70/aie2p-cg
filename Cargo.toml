@@ -8,6 +8,7 @@ members = [
     "crates/aie2p-elf",
     "crates/aie2p-fe",
     "crates/aie2p-xclbin",
+    "crates/aie2p-cdo",
     "crates/aie2p-cg",
 ]
 
