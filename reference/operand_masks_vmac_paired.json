@@ -1,0 +1,531 @@
+{
+  "vextbcst.128": {
+    "variant": "vextbcst.128",
+    "num_samples": 12,
+    "packet_len": 8,
+    "const_mask_hex": "ff1f00f8fff307f8",
+    "operand_mask_hex": "00e0ff07000cf807",
+    "opcode_bits_hex": "6201001846030400",
+    "operand_popcount": 24,
+    "fields": {
+      "bcst_dst": [
+        {
+          "bit_start": 55,
+          "bit_width": 4
+        }
+      ],
+      "bcst_imm": [
+        {
+          "bit_start": 42,
+          "bit_width": 2
+        }
+      ],
+      "bcst_src": [
+        {
+          "bit_start": 51,
+          "bit_width": 4
+        }
+      ],
+      "vmac_dm_dst": [
+        {
+          "bit_start": 21,
+          "bit_width": 3
+        },
+        {
+          "bit_start": 24,
+          "bit_width": 3
+        }
+      ],
+      "vmac_dm_src": [
+        {
+          "bit_start": 21,
+          "bit_width": 3
+        },
+        {
+          "bit_start": 24,
+          "bit_width": 3
+        }
+      ],
+      "vmac_r": [
+        {
+          "bit_start": 5,
+          "bit_width": 2
+        },
+        {
+          "bit_start": 27,
+          "bit_width": 2
+        },
+        {
+          "bit_start": 33,
+          "bit_width": 2
+        },
+        {
+          "bit_start": 40,
+          "bit_width": 2
+        }
+      ],
+      "vmac_x1": [
+        {
+          "bit_start": 17,
+          "bit_width": 4
+        }
+      ],
+      "vmac_x2": [
+        {
+          "bit_start": 13,
+          "bit_width": 4
+        }
+      ]
+    },
+    "samples": [
+      {
+        "bytes_hex": "6221941c4607dc00",
+        "operands": {
+          "vmac_dm_dst": 4,
+          "vmac_dm_src": 4,
+          "vmac_x1": 10,
+          "vmac_x2": 1,
+          "vmac_r": 3,
+          "bcst_dst": 1,
+          "bcst_src": 11,
+          "bcst_imm": 1
+        }
+      },
+      {
+        "bytes_hex": "62c1141846072403",
+        "operands": {
+          "vmac_dm_dst": 0,
+          "vmac_dm_src": 0,
+          "vmac_x1": 10,
+          "vmac_x2": 6,
+          "vmac_r": 3,
+          "bcst_dst": 6,
+          "bcst_src": 4,
+          "bcst_imm": 1
+        }
+      },
+      {
+        "bytes_hex": "6221901c460bdc00",
+        "operands": {
+          "vmac_dm_dst": 4,
+          "vmac_dm_src": 4,
+          "vmac_x1": 8,
+          "vmac_x2": 1,
+          "vmac_r": 3,
+          "bcst_dst": 1,
+          "bcst_src": 11,
+          "bcst_imm": 2
+        }
+      },
+      {
+        "bytes_hex": "62c11018460b2404",
+        "operands": {
+          "vmac_dm_dst": 0,
+          "vmac_dm_src": 0,
+          "vmac_x1": 8,
+          "vmac_x2": 6,
+          "vmac_r": 3,
+          "bcst_dst": 8,
+          "bcst_src": 4,
+          "bcst_imm": 2
+        }
+      },
+      {
+        "bytes_hex": "62212619460f5c03",
+        "operands": {
+          "vmac_dm_dst": 1,
+          "vmac_dm_src": 1,
+          "vmac_x1": 3,
+          "vmac_x2": 1,
+          "vmac_r": 3,
+          "bcst_dst": 6,
+          "bcst_src": 11,
+          "bcst_imm": 3
+        }
+      },
+      {
+        "bytes_hex": "6201171846034c04",
+        "operands": {
+          "vmac_dm_dst": 0,
+          "vmac_dm_src": 0,
+          "vmac_x1": 11,
+          "vmac_x2": 8,
+          "vmac_r": 3,
+          "bcst_dst": 8,
+          "bcst_src": 9,
+          "bcst_imm": 0
+        }
+      },
+      {
+        "bytes_hex": "620123194607cc01",
+        "operands": {
+          "vmac_dm_dst": 1,
+          "vmac_dm_src": 1,
+          "vmac_x1": 1,
+          "vmac_x2": 8,
+          "vmac_r": 3,
+          "bcst_dst": 3,
+          "bcst_src": 9,
+          "bcst_imm": 1
+        }
+      },
+      {
+        "bytes_hex": "6261631b46079400",
+        "operands": {
+          "vmac_dm_dst": 3,
+          "vmac_dm_src": 3,
+          "vmac_x1": 1,
+          "vmac_x2": 11,
+          "vmac_r": 3,
+          "bcst_dst": 1,
+          "bcst_src": 2,
+          "bcst_imm": 1
+        }
+      },
+      {
+        "bytes_hex": "62612d19460fcc00",
+        "operands": {
+          "vmac_dm_dst": 1,
+          "vmac_dm_src": 1,
+          "vmac_x1": 6,
+          "vmac_x2": 11,
+          "vmac_r": 3,
+          "bcst_dst": 1,
+          "bcst_src": 9,
+          "bcst_imm": 3
+        }
+      },
+      {
+        "bytes_hex": "62816c1b460f1403",
+        "operands": {
+          "vmac_dm_dst": 3,
+          "vmac_dm_src": 3,
+          "vmac_x1": 6,
+          "vmac_x2": 4,
+          "vmac_r": 3,
+          "bcst_dst": 6,
+          "bcst_src": 2,
+          "bcst_imm": 3
+        }
+      },
+      {
+        "bytes_hex": "6221861c4603dc00",
+        "operands": {
+          "vmac_dm_dst": 4,
+          "vmac_dm_src": 4,
+          "vmac_x1": 3,
+          "vmac_x2": 1,
+          "vmac_r": 3,
+          "bcst_dst": 1,
+          "bcst_src": 11,
+          "bcst_imm": 0
+        }
+      },
+      {
+        "bytes_hex": "62c1061846032403",
+        "operands": {
+          "vmac_dm_dst": 0,
+          "vmac_dm_src": 0,
+          "vmac_x1": 3,
+          "vmac_x2": 6,
+          "vmac_r": 3,
+          "bcst_dst": 6,
+          "bcst_src": 4,
+          "bcst_imm": 0
+        }
+      }
+    ]
+  },
+  "vextbcstshfl.64": {
+    "variant": "vextbcstshfl.64",
+    "num_samples": 15,
+    "packet_len": 8,
+    "const_mask_hex": "ff1f00f8ff3f42f8",
+    "operand_mask_hex": "00e0ff0700c0bd07",
+    "opcode_bits_hex": "6201001866330000",
+    "operand_popcount": 25,
+    "fields": {
+      "bcst_dst": [
+        {
+          "bit_start": 55,
+          "bit_width": 4
+        }
+      ],
+      "bcst_mode": [],
+      "bcst_sh": [
+        {
+          "bit_start": 46,
+          "bit_width": 5
+        }
+      ],
+      "bcst_src": [
+        {
+          "bit_start": 51,
+          "bit_width": 3
+        }
+      ],
+      "vmac_dm_dst": [
+        {
+          "bit_start": 24,
+          "bit_width": 3
+        }
+      ],
+      "vmac_dm_src": [
+        {
+          "bit_start": 21,
+          "bit_width": 3
+        }
+      ],
+      "vmac_r": [
+        {
+          "bit_start": 5,
+          "bit_width": 2
+        },
+        {
+          "bit_start": 27,
+          "bit_width": 2
+        },
+        {
+          "bit_start": 33,
+          "bit_width": 2
+        },
+        {
+          "bit_start": 37,
+          "bit_width": 2
+        },
+        {
+          "bit_start": 40,
+          "bit_width": 2
+        },
+        {
+          "bit_start": 44,
+          "bit_width": 2
+        }
+      ],
+      "vmac_x1": [
+        {
+          "bit_start": 17,
+          "bit_width": 4
+        }
+      ],
+      "vmac_x2": [
+        {
+          "bit_start": 13,
+          "bit_width": 4
+        }
+      ]
+    },
+    "samples": [
+      {
+        "bytes_hex": "6221501a66333805",
+        "operands": {
+          "vmac_dm_dst": 2,
+          "vmac_dm_src": 2,
+          "vmac_x1": 8,
+          "vmac_x2": 1,
+          "vmac_r": 3,
+          "bcst_dst": 10,
+          "bcst_src": 7,
+          "bcst_sh": 0,
+          "bcst_mode": 29
+        }
+      },
+      {
+        "bytes_hex": "62c1301b66738401",
+        "operands": {
+          "vmac_dm_dst": 3,
+          "vmac_dm_src": 1,
+          "vmac_x1": 8,
+          "vmac_x2": 6,
+          "vmac_r": 3,
+          "bcst_dst": 3,
+          "bcst_src": 0,
+          "bcst_sh": 17,
+          "bcst_mode": 29
+        }
+      },
+      {
+        "bytes_hex": "6221461966733c04",
+        "operands": {
+          "vmac_dm_dst": 1,
+          "vmac_dm_src": 2,
+          "vmac_x1": 3,
+          "vmac_x2": 1,
+          "vmac_r": 3,
+          "bcst_dst": 8,
+          "bcst_src": 7,
+          "bcst_sh": 17,
+          "bcst_mode": 29
+        }
+      },
+      {
+        "bytes_hex": "62c1661b66b38401",
+        "operands": {
+          "vmac_dm_dst": 3,
+          "vmac_dm_src": 3,
+          "vmac_x1": 3,
+          "vmac_x2": 6,
+          "vmac_r": 3,
+          "bcst_dst": 3,
+          "bcst_src": 0,
+          "bcst_sh": 18,
+          "bcst_mode": 29
+        }
+      },
+      {
+        "bytes_hex": "6201671b66338501",
+        "operands": {
+          "vmac_dm_dst": 3,
+          "vmac_dm_src": 3,
+          "vmac_x1": 3,
+          "vmac_x2": 8,
+          "vmac_r": 3,
+          "bcst_dst": 3,
+          "bcst_src": 0,
+          "bcst_sh": 20,
+          "bcst_mode": 29
+        }
+      },
+      {
+        "bytes_hex": "62c1261966b3bc05",
+        "operands": {
+          "vmac_dm_dst": 1,
+          "vmac_dm_src": 1,
+          "vmac_x1": 3,
+          "vmac_x2": 6,
+          "vmac_r": 3,
+          "bcst_dst": 11,
+          "bcst_src": 7,
+          "bcst_sh": 18,
+          "bcst_mode": 29
+        }
+      },
+      {
+        "bytes_hex": "6281661b6633bd01",
+        "operands": {
+          "vmac_dm_dst": 3,
+          "vmac_dm_src": 3,
+          "vmac_x1": 3,
+          "vmac_x2": 4,
+          "vmac_r": 3,
+          "bcst_dst": 3,
+          "bcst_src": 7,
+          "bcst_sh": 20,
+          "bcst_mode": 29
+        }
+      },
+      {
+        "bytes_hex": "6221961c66738500",
+        "operands": {
+          "vmac_dm_dst": 4,
+          "vmac_dm_src": 4,
+          "vmac_x1": 11,
+          "vmac_x2": 1,
+          "vmac_r": 3,
+          "bcst_dst": 1,
+          "bcst_src": 0,
+          "bcst_sh": 21,
+          "bcst_mode": 29
+        }
+      },
+      {
+        "bytes_hex": "62c1861c66733d03",
+        "operands": {
+          "vmac_dm_dst": 4,
+          "vmac_dm_src": 4,
+          "vmac_x1": 3,
+          "vmac_x2": 6,
+          "vmac_r": 3,
+          "bcst_dst": 6,
+          "bcst_src": 7,
+          "bcst_sh": 21,
+          "bcst_mode": 29
+        }
+      },
+      {
+        "bytes_hex": "6281061866b30502",
+        "operands": {
+          "vmac_dm_dst": 0,
+          "vmac_dm_src": 0,
+          "vmac_x1": 3,
+          "vmac_x2": 4,
+          "vmac_r": 3,
+          "bcst_dst": 4,
+          "bcst_src": 0,
+          "bcst_sh": 22,
+          "bcst_mode": 29
+        }
+      },
+      {
+        "bytes_hex": "62018d1c66b33d04",
+        "operands": {
+          "vmac_dm_dst": 4,
+          "vmac_dm_src": 4,
+          "vmac_x1": 6,
+          "vmac_x2": 8,
+          "vmac_r": 3,
+          "bcst_dst": 8,
+          "bcst_src": 7,
+          "bcst_sh": 22,
+          "bcst_mode": 29
+        }
+      },
+      {
+        "bytes_hex": "62610d1866b30103",
+        "operands": {
+          "vmac_dm_dst": 0,
+          "vmac_dm_src": 0,
+          "vmac_x1": 6,
+          "vmac_x2": 11,
+          "vmac_r": 3,
+          "bcst_dst": 6,
+          "bcst_src": 0,
+          "bcst_sh": 6,
+          "bcst_mode": 29
+        }
+      },
+      {
+        "bytes_hex": "6221101866f30504",
+        "operands": {
+          "vmac_dm_dst": 0,
+          "vmac_dm_src": 0,
+          "vmac_x1": 8,
+          "vmac_x2": 1,
+          "vmac_r": 3,
+          "bcst_dst": 8,
+          "bcst_src": 0,
+          "bcst_sh": 23,
+          "bcst_mode": 29
+        }
+      },
+      {
+        "bytes_hex": "6261951c66f3bd01",
+        "operands": {
+          "vmac_dm_dst": 4,
+          "vmac_dm_src": 4,
+          "vmac_x1": 10,
+          "vmac_x2": 11,
+          "vmac_r": 3,
+          "bcst_dst": 3,
+          "bcst_src": 7,
+          "bcst_sh": 23,
+          "bcst_mode": 29
+        }
+      },
+      {
+        "bytes_hex": "62c1701966330004",
+        "operands": {
+          "vmac_dm_dst": 1,
+          "vmac_dm_src": 3,
+          "vmac_x1": 8,
+          "vmac_x2": 6,
+          "vmac_r": 3,
+          "bcst_dst": 8,
+          "bcst_src": 0,
+          "bcst_sh": 0,
+          "bcst_mode": 29
+        }
+      }
+    ]
+  }
+}
